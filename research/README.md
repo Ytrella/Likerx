@@ -9,6 +9,8 @@
 - [ARCHIVE_SCHEMA_CHECK.md](ARCHIVE_SCHEMA_CHECK.md) — агрегированная проверка категорийного архива без приватных записей.
 - [PERMITTED_NATIVE_PLAYBACK.md](PERMITTED_NATIVE_PLAYBACK.md) — разрешённые каналы, нативный player и storage budget.
 
+- [P0_METADATA_AND_SYNC.md](P0_METADATA_AND_SYNC.md) — новый аудит метаданных, официальный DPA-конкурент, проверка безопасной политики синхронизации и ручной Share fallback.
+
 Проверки на Android, их исходники и отчёты: [experiments/](../experiments/README.md). Задания для разработчика: [specs/](../specs/README.md). Принятые и отвергнутые решения: [decisions/CONNECT.md](../decisions/CONNECT.md).
 
 Не хранить приватные выгрузки, реальные ID публикаций, cookies, credentials либо ключи.
