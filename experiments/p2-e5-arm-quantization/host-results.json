@@ -1,0 +1,500 @@
+{
+ "aliases_bit_identical": true,
+ "fixture_counts": {
+  "queries": 12,
+  "docs": 24,
+  "stress": 4
+ },
+ "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+ "models": {
+  "fp32.onnx": {
+   "size": 470268510,
+   "sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
+   "graph": {
+    "ir": 6,
+    "opsets": {
+     "ai.onnx": 11
+    },
+    "nodes": 1243,
+    "operators": {
+     "ai.onnx::Add": 172,
+     "ai.onnx::Cast": 1,
+     "ai.onnx::Concat": 48,
+     "ai.onnx::Constant": 284,
+     "ai.onnx::Div": 49,
+     "ai.onnx::Erf": 12,
+     "ai.onnx::Gather": 100,
+     "ai.onnx::MatMul": 96,
+     "ai.onnx::Mul": 50,
+     "ai.onnx::Pow": 25,
+     "ai.onnx::ReduceMean": 50,
+     "ai.onnx::Reshape": 48,
+     "ai.onnx::Shape": 97,
+     "ai.onnx::Slice": 1,
+     "ai.onnx::Softmax": 12,
+     "ai.onnx::Sqrt": 25,
+     "ai.onnx::Sub": 26,
+     "ai.onnx::Transpose": 48,
+     "ai.onnx::Unsqueeze": 99
+    },
+    "initializers": {
+     "INT64": 1,
+     "FLOAT": 197
+    },
+    "external": false,
+    "producer": "pytorch"
+   },
+   "infer": {
+    "inputs": {
+     "input_ids": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ],
+     "attention_mask": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ],
+     "token_type_ids": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ]
+    },
+    "outputs": {
+     "last_hidden_state": [
+      "tensor(float)",
+      [
+       "batch_size",
+       "sequence_length",
+       384
+      ]
+     ]
+    },
+    "startup_s": 1.343972788999963,
+    "measured": {
+     "1": {
+      "p50_batch_ms": 15.163487999984682,
+      "p95_batch_ms": 24.665732700009347,
+      "texts_per_s": 58.270112039066284
+     },
+     "8": {
+      "p50_batch_ms": 110.63650100004452,
+      "p95_batch_ms": 158.2174372000167,
+      "texts_per_s": 70.03201443020733
+     }
+    },
+    "peak_rss_mib": 1150.51171875,
+    "runtime": "1.23.2"
+   },
+   "single_vs_fp32": {
+    "row_count": 40,
+    "cosine_min": 1.0,
+    "cosine_mean": 1.0,
+    "p95_score_abs_error": 0.0,
+    "retrieval_top1_agreement": 12,
+    "retrieval_n": 12,
+    "top3_overlap_total": 36,
+    "diagnostic_expected_hit1": 3,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     9,
+     15,
+     12,
+     15,
+     11,
+     2,
+     21,
+     22
+    ]
+   },
+   "batch_vs_fp32": {
+    "row_count": 40,
+    "cosine_min": 1.0,
+    "cosine_mean": 1.0,
+    "p95_score_abs_error": 0.0,
+    "retrieval_top1_agreement": 12,
+    "retrieval_n": 12,
+    "top3_overlap_total": 36,
+    "diagnostic_expected_hit1": 3,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     9,
+     15,
+     12,
+     15,
+     11,
+     2,
+     21,
+     22
+    ]
+   },
+   "single_vs_batch": {
+    "row_count": 40,
+    "cosine_min": 1.0,
+    "cosine_mean": 1.0,
+    "p95_score_abs_error": 0.0,
+    "retrieval_top1_agreement": 12,
+    "retrieval_n": 12,
+    "top3_overlap_total": 36,
+    "diagnostic_expected_hit1": 3,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     9,
+     15,
+     12,
+     15,
+     11,
+     2,
+     21,
+     22
+    ]
+   }
+  },
+  "pr-arm.onnx": {
+   "size": 118346824,
+   "sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+   "graph": {
+    "ir": 6,
+    "opsets": {
+     "ai.onnx": 11
+    },
+    "nodes": 1630,
+    "operators": {
+     "ai.onnx::Add": 172,
+     "ai.onnx::Cast": 97,
+     "ai.onnx::Concat": 48,
+     "ai.onnx::Constant": 284,
+     "ai.onnx::DequantizeLinear": 3,
+     "ai.onnx::Div": 49,
+     "ai.onnx::DynamicQuantizeLinear": 96,
+     "ai.onnx::Erf": 12,
+     "ai.onnx::Gather": 100,
+     "ai.onnx::MatMulInteger": 96,
+     "ai.onnx::Mul": 242,
+     "ai.onnx::Pow": 25,
+     "ai.onnx::ReduceMean": 50,
+     "ai.onnx::Reshape": 48,
+     "ai.onnx::Shape": 97,
+     "ai.onnx::Slice": 1,
+     "ai.onnx::Softmax": 12,
+     "ai.onnx::Sqrt": 25,
+     "ai.onnx::Sub": 26,
+     "ai.onnx::Transpose": 48,
+     "ai.onnx::Unsqueeze": 99
+    },
+    "initializers": {
+     "INT64": 1,
+     "FLOAT": 197,
+     "UINT8": 6,
+     "INT8": 144
+    },
+    "external": false,
+    "producer": "onnx.quantize"
+   },
+   "infer": {
+    "inputs": {
+     "input_ids": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ],
+     "attention_mask": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ],
+     "token_type_ids": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ]
+    },
+    "outputs": {
+     "last_hidden_state": [
+      "tensor(float)",
+      [
+       "batch_size",
+       "sequence_length",
+       384
+      ]
+     ]
+    },
+    "startup_s": 0.6476835879998362,
+    "measured": {
+     "1": {
+      "p50_batch_ms": 7.732198999974571,
+      "p95_batch_ms": 17.544259850080813,
+      "texts_per_s": 106.98522312816311
+     },
+     "8": {
+      "p50_batch_ms": 47.29076299997814,
+      "p95_batch_ms": 55.18665069985218,
+      "texts_per_s": 171.1348644771404
+     }
+    },
+    "peak_rss_mib": 540.19921875,
+    "runtime": "1.23.2"
+   },
+   "single_vs_fp32": {
+    "row_count": 40,
+    "cosine_min": 0.9946001768112183,
+    "cosine_mean": 0.9965966939926147,
+    "p95_score_abs_error": 0.012974548153579235,
+    "retrieval_top1_agreement": 9,
+    "retrieval_n": 12,
+    "top3_overlap_total": 30,
+    "diagnostic_expected_hit1": 3,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     9,
+     15,
+     12,
+     23,
+     4,
+     3,
+     21,
+     22
+    ]
+   },
+   "batch_vs_fp32": {
+    "row_count": 40,
+    "cosine_min": 0.9875158071517944,
+    "cosine_mean": 0.9962566494941711,
+    "p95_score_abs_error": 0.011677521280944347,
+    "retrieval_top1_agreement": 9,
+    "retrieval_n": 12,
+    "top3_overlap_total": 31,
+    "diagnostic_expected_hit1": 3,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     9,
+     15,
+     12,
+     23,
+     4,
+     3,
+     21,
+     22
+    ]
+   },
+   "single_vs_batch": {
+    "row_count": 40,
+    "cosine_min": 0.9937942028045654,
+    "cosine_mean": 0.9966206550598145,
+    "p95_score_abs_error": 0.00990152359008789,
+    "retrieval_top1_agreement": 12,
+    "retrieval_n": 12,
+    "top3_overlap_total": 31,
+    "diagnostic_expected_hit1": 3,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     9,
+     15,
+     12,
+     23,
+     4,
+     3,
+     21,
+     22
+    ]
+   }
+  },
+  "self-s8.onnx": {
+   "size": 118101091,
+   "sha256": "8da4c9ba0ad59f58e8566839425d7fd6339d31414d0ce5cba2d7d0afb75dd8b6",
+   "graph": {
+    "ir": 6,
+    "opsets": {
+     "ai.onnx": 11
+    },
+    "nodes": 1510,
+    "operators": {
+     "ai.onnx::Add": 172,
+     "ai.onnx::Cast": 73,
+     "ai.onnx::Concat": 48,
+     "ai.onnx::Constant": 284,
+     "ai.onnx::DequantizeLinear": 3,
+     "ai.onnx::Div": 49,
+     "ai.onnx::DynamicQuantizeLinear": 48,
+     "ai.onnx::Erf": 12,
+     "ai.onnx::Gather": 100,
+     "ai.onnx::MatMul": 24,
+     "ai.onnx::MatMulInteger": 72,
+     "ai.onnx::Mul": 194,
+     "ai.onnx::Pow": 25,
+     "ai.onnx::ReduceMean": 50,
+     "ai.onnx::Reshape": 48,
+     "ai.onnx::Shape": 97,
+     "ai.onnx::Slice": 1,
+     "ai.onnx::Softmax": 12,
+     "ai.onnx::Sqrt": 25,
+     "ai.onnx::Sub": 26,
+     "ai.onnx::Transpose": 48,
+     "ai.onnx::Unsqueeze": 99
+    },
+    "initializers": {
+     "INT64": 1,
+     "FLOAT": 197,
+     "UINT8": 6,
+     "INT8": 144
+    },
+    "external": false,
+    "producer": "onnx.quantize"
+   },
+   "infer": {
+    "inputs": {
+     "input_ids": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ],
+     "attention_mask": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ],
+     "token_type_ids": [
+      "tensor(int64)",
+      [
+       "batch_size",
+       "sequence_length"
+      ]
+     ]
+    },
+    "outputs": {
+     "last_hidden_state": [
+      "tensor(float)",
+      [
+       "batch_size",
+       "sequence_length",
+       384
+      ]
+     ]
+    },
+    "startup_s": 0.4059339740001633,
+    "measured": {
+     "1": {
+      "p50_batch_ms": 7.180305000019871,
+      "p95_batch_ms": 9.094137450085782,
+      "texts_per_s": 138.35630206096198
+     },
+     "8": {
+      "p50_batch_ms": 46.832971999947404,
+      "p95_batch_ms": 54.63850520005734,
+      "texts_per_s": 172.99357240331832
+     }
+    },
+    "peak_rss_mib": 540.0,
+    "runtime": "1.23.2"
+   },
+   "single_vs_fp32": {
+    "row_count": 40,
+    "cosine_min": 0.9746239185333252,
+    "cosine_mean": 0.9880932569503784,
+    "p95_score_abs_error": 0.028112690895795822,
+    "retrieval_top1_agreement": 7,
+    "retrieval_n": 12,
+    "top3_overlap_total": 26,
+    "diagnostic_expected_hit1": 4,
+    "top1_ids": [
+     22,
+     17,
+     4,
+     3,
+     8,
+     15,
+     12,
+     23,
+     4,
+     4,
+     21,
+     22
+    ]
+   },
+   "batch_vs_fp32": {
+    "row_count": 40,
+    "cosine_min": 0.9682771563529968,
+    "cosine_mean": 0.9874200820922852,
+    "p95_score_abs_error": 0.03371667116880417,
+    "retrieval_top1_agreement": 8,
+    "retrieval_n": 12,
+    "top3_overlap_total": 25,
+    "diagnostic_expected_hit1": 4,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     8,
+     15,
+     12,
+     23,
+     4,
+     3,
+     21,
+     22
+    ]
+   },
+   "single_vs_batch": {
+    "row_count": 40,
+    "cosine_min": 0.9943985939025879,
+    "cosine_mean": 0.9969401359558105,
+    "p95_score_abs_error": 0.013411876745522022,
+    "retrieval_top1_agreement": 10,
+    "retrieval_n": 12,
+    "top3_overlap_total": 29,
+    "diagnostic_expected_hit1": 4,
+    "top1_ids": [
+     11,
+     17,
+     4,
+     3,
+     8,
+     15,
+     12,
+     23,
+     4,
+     3,
+     21,
+     22
+    ]
+   }
+  }
+ }
+}

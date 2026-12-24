@@ -1,0 +1,62 @@
+{
+ "backend": "Linux ORT under QEMU user; NOT Android; NOT a physical ARM timing",
+ "cases": [
+  {
+   "model": "pr-arm",
+   "cpu_profile": "cortex-a53",
+   "cosines": [
+    0.9977042078971863,
+    0.9985992312431335,
+    0.9977635741233826,
+    0.9985990524291992
+   ],
+   "max_abs": 0.012307927012443542,
+   "all_finite": true,
+   "shape": [
+    4,
+    384
+   ],
+   "ort_guest": "1.23.2 Linux AArch64 CPU EP",
+   "stdout": "ELF aarch64 ORT 1.23.2 CPU EP success: [4,18,384], output last_hidden_state",
+   "cpuinfo_warning": true
+  },
+  {
+   "model": "pr-arm",
+   "cpu_profile": "max_sve_off",
+   "cosines": [
+    0.9977042078971863,
+    0.9985992312431335,
+    0.9977635741233826,
+    0.9985990524291992
+   ],
+   "max_abs": 0.012307927012443542,
+   "all_finite": true,
+   "shape": [
+    4,
+    384
+   ],
+   "ort_guest": "1.23.2 Linux AArch64 CPU EP",
+   "stdout": "ELF aarch64 ORT 1.23.2 CPU EP success: [4,18,384], output last_hidden_state",
+   "cpuinfo_warning": true
+  },
+  {
+   "model": "self-s8",
+   "cpu_profile": "cortex-a53",
+   "cosines": [
+    1.0,
+    1.0,
+    1.0000001192092896,
+    1.0
+   ],
+   "max_abs": 3.3527612686157227e-08,
+   "all_finite": true,
+   "shape": [
+    4,
+    384
+   ],
+   "ort_guest": "1.23.2 Linux AArch64 CPU EP",
+   "stdout": "ELF aarch64 ORT 1.23.2 CPU EP success: [4,18,384], output last_hidden_state",
+   "cpuinfo_warning": true
+  }
+ ]
+}

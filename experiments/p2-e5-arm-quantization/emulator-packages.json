@@ -1,0 +1,37 @@
+[
+  [
+    "amd64",
+    "qemu-user",
+    "1:10.0.13+ds-0+deb13u1",
+    "pool/main/q/qemu/qemu-user_10.0.13+ds-0+deb13u1_amd64.deb",
+    "ca6ede739327a20ae5a3498230c8a3a9a072c586e131bc6bcc1201eb1725e336"
+  ],
+  [
+    "arm64",
+    "libc6",
+    "2.41-12+deb13u5",
+    "pool/main/g/glibc/libc6_2.41-12+deb13u5_arm64.deb",
+    "0966fc3da1a26cc57647c68b5736f791b6e7eb498173a7993f63b6c89b4ed4f5"
+  ],
+  [
+    "arm64",
+    "libstdc++6",
+    "14.2.0-19",
+    "pool/main/g/gcc-14/libstdc++6_14.2.0-19_arm64.deb",
+    "6669b0c52a2e7c6af9adfdabce3ff6e286065cdfbc7b85280862b5f799daebee"
+  ],
+  [
+    "arm64",
+    "libgcc-s1",
+    "14.2.0-19",
+    "pool/main/g/gcc-14/libgcc-s1_14.2.0-19_arm64.deb",
+    "1108bc87879833d6d9a145f22a4a15cddb34e065b4b5f4b97bee586adbac2851"
+  ],
+  [
+    "arm64",
+    "zlib1g",
+    "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.1-1+deb13u1_arm64.deb",
+    "0e41b3d7ad8ad7fcd36dd4d61ca91a70018478fc4af652e044f4be770784ddff"
+  ]
+]

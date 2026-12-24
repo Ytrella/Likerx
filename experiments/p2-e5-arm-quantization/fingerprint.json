@@ -1,0 +1,24 @@
+{
+ "contract": {
+  "family": "intfloat/multilingual-e5-small",
+  "artifact": "onnx/model_qint8_avx512_vnni.onnx",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "onnx_sha256": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+  "tokenizer_sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+  "tokenizer": "HF tokenizers 0.21.4 pinned JSON, built-in normalization and template specials",
+  "task": "asymmetric_retrieval",
+  "query_prefix": "query: ",
+  "document_prefix": "passage: ",
+  "max_tokens": 128,
+  "pad_id": 1,
+  "padding": "right, to longest in batch",
+  "token_type_ids": "int64 zeros",
+  "pool": "mean of final hidden states, attention-mask==1, include BOS/EOS",
+  "normalize": "L2, epsilon 1e-12",
+  "embedding_dimension": 384,
+  "ort": "1.23.2 CPU EP",
+  "calibration_batch": "separate batch1 and batch8 profiles"
+ },
+ "canonicalization": "Python json.dumps(sort_keys=True,ensure_ascii=True,separators=(comma,colon)), UTF-8",
+ "sha256": "1eecdd804ca3187761b5f5355a1753e17450604e378cbb5b48350478a003d444"
+}

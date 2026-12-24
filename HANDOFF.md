@@ -1,5 +1,9 @@
 # Likerx · передача исследований
 
+## 22:29 МСК — E5-small: ARM функциональная проверка
+
+**E5-small ARM кандидат (22:29):** [протокол](experiments/p2-e5-arm-quantization/REPORT.md). ARM-названный ONNX из закрытого неслитого PR #11 побайтно совпал с опубликованным main INT8 AVX512-VNNI, 118 346 824 B, SHA256 dd476dd0… . Linux AArch64 ORT 1.23.2 CPU под QEMU cortex-a53 и max (без SVE) реально выполнил [4,18,384] с min cosine 0,997704 vs x86; независимый повтор Dot совпал побайтно с первым A53. В 40 новых synthetic строках graph vs FP32 mean/min cosine 0,99660/0,99460, top1 согласие 9/12 (не релевантность; FP32 и INT8 оба 3/12 по заранее размеченной узкой задаче). Generic re-quantization тоже работает, fidelity ниже; не заменять исходный граф по имени файла. ARM эмуляция не физический Android, APK E5 не доставлялся, speed/PSS телефона не измерены. Готовы fingerprint, tokenizer/query:/passage: и golden fixtures для будущего A/B на одном телефоне. MiniLM по-прежнему baseline; сравнение реальных 30 подписей не обосновывает автокатегории.
+
 ## 22:26 МСК — реальная очередь и 16KiB native backend
 
 - **Настоящая native ORT очередь, не fixture:** [протокол](experiments/p2-android-real-queue/REPORT.md). Изолированный APK 13,87 MB, реальный DJL+MiniLM, без INTERNET, 4KiB gate. На x86 после настоящего JNI/ORT + SQLite 3 аварийных выхода и восстановление: 8 уникальных векторов, 2 checkpoints, dirty=0, integrity OK (независимый повтор Dot), v3/ZIP/DEX/SQL проверены. APK передан владельцу для нового smoke/reopen 4→8; физические JobScheduler/16 мин idle-work/нагрев/энергия ожидаются и не подтверждены. При низком заряде длинный прогон не делать.
