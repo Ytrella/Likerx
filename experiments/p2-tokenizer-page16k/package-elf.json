@@ -1,0 +1,68 @@
+{
+  "lib/arm64-v8a/liblikerx_tokenizer16.so": {
+    "sha256": "90804dbe541d23c606ba8194a6c07531d290f8cc346b00f78d3792724b80ebbc",
+    "size": 5928368,
+    "segments": [
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      },
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      },
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      },
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "lib/arm64-v8a/libonnxruntime.so": {
+    "sha256": "e40f09d07dc53726b8bfbf48a7907673b8f86718a057655a62790a39874a7302",
+    "size": 19347616,
+    "segments": [
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      },
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      },
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "lib/arm64-v8a/libonnxruntime4j_jni.so": {
+    "sha256": "2cc3f16ab527959a81b572adebcfb71a25ea4b8547c9b92d705b423e9c822d39",
+    "size": 100648,
+    "segments": [
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      },
+      {
+        "align": "0x4000",
+        "congruent16K": true,
+        "ok": true
+      }
+    ],
+    "ok": true
+  }
+}
