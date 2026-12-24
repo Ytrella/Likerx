@@ -1,5 +1,11 @@
 # Likerx · передача исследований
 
+## 25.12.2026 · новый публичный crosswalk и UI gate
+
+**Новый допустимый публичный crosswalk (25.12 00:36 МСК):** [MediaWiki exturlusage](experiments/p0-wikimedia-external-index/REPORT.md). Реальный документированный API, не обращения к TikTok. Первые 10 raw → 2 exact video IDs, 100 → 39 unique, 1000 raw → 450 exact relations / 430 distinct IDs / 378 citing articles. Bulk stage 4 serial HTTP 200, 24,13s, 1 248 raw доставлено и хвост 248 отброшен; префиксы совпали. Первый малый цикл остановлен собственным лимитом 16 запросов на 442 rows (181 unique), не rate-limit. 0 original captions, 0 медиа, 0 пользовательских запросов/IDs, 0 доказательств текущей доступности/даты лайка. 4/4 local tests независимо повторены Dot. Поле external_reference отдельно от editorial_context, post title и темы; не считать 430 попаданиями личной библиотеки. Ни один этап live авторизации/лайков не закрыт.
+
+**UI automation:** [ограничения Android](decisions/ANDROID_UI_AUTOMATION_GATE.md): accessibility rules разрешают ограниченную детерминированную автоматизацию при соблюдении политики, не произвольное самостоятельное управление/обход. Android permission не заменяет TikTok authorization. Не строить новый скрипт массового чтения до подтверждения права использования и стабильного источника; MediaProjection не обходит FLAG_SECURE.
+
 ## 25.12.2026 · новый приоритет Connect — P0
 
 **Смена стратегии Founder/William 25.12.2026 00:26 МСК — имеет приоритет над прежними разделами:** Opus больше не участвует; Dot — главный исследователь Connect: P0 получение библиотеки лайков/избранного/коллекций/истории и P0 содержимое по ID, P1 надёжность/auth/фон/Android. Astra разрабатывает основное приложение. AI/OCR/ASR/semantic search временно остановлены, предыдущие результаты сохранены; не повторять старые тесты. [Актуальная AUTOMATION_MATRIX](AUTOMATION_MATRIX.md). Отдельного нового результата Opus в проверенных GitHub branches/ChatGPT history не найдено; прежний исторический v10 известен, но автоматический live импорт не подтверждён.

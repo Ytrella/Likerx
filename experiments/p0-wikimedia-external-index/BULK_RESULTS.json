@@ -1,0 +1,106 @@
+{
+  "wiki": "en.wikipedia.org",
+  "scope": {
+    "action": "query",
+    "format": "json",
+    "formatversion": "2",
+    "list": "exturlusage",
+    "euprop": "ids|title|url",
+    "eunamespace": "0",
+    "euquery": "www.tiktok.com/@",
+    "euprotocol": "https",
+    "maxlag": "5"
+  },
+  "mode": "independent larger batch; not additive with pilot",
+  "at_utc": "2026-12-24T21:35:12.298772+00:00",
+  "last_http_status": 200,
+  "stop_reason": "1000_analyzed",
+  "api_page_row_counts": [
+    288,
+    366,
+    301,
+    293
+  ],
+  "api_page_body_bytes": [
+    36023,
+    43577,
+    35421,
+    33944
+  ],
+  "raw_rows_delivered": 1248,
+  "tail_rows_not_analyzed": 248,
+  "analysis": {
+    "raw_rows": 1000,
+    "raw_type_counts": {
+      "profile_only": 538,
+      "exact_video_id": 450,
+      "other_or_noncanonical": 12
+    },
+    "exact_id_rows": 450,
+    "exact_rows_with_article_title_pageid_ns0": 450,
+    "distinct_exact_ids_with_page_provenance": 430,
+    "distinct_citing_articles": 378,
+    "distinct_id_article_pairs": 450,
+    "IDs_cited_by_multiple_articles": 18,
+    "articles_citing_multiple_IDs": 48,
+    "IDs_with_multiple_URL_handles": 0,
+    "duplicates_beyond_unique_id": 20
+  },
+  "prefixes_for_rerun_comparison": {
+    "10": {
+      "raw_rows": 10,
+      "raw_type_counts": {
+        "profile_only": 8,
+        "exact_video_id": 2
+      },
+      "exact_id_rows": 2,
+      "exact_rows_with_article_title_pageid_ns0": 2,
+      "distinct_exact_ids_with_page_provenance": 2,
+      "distinct_citing_articles": 2,
+      "distinct_id_article_pairs": 2,
+      "IDs_cited_by_multiple_articles": 0,
+      "articles_citing_multiple_IDs": 0,
+      "IDs_with_multiple_URL_handles": 0,
+      "duplicates_beyond_unique_id": 0
+    },
+    "100": {
+      "raw_rows": 100,
+      "raw_type_counts": {
+        "profile_only": 59,
+        "exact_video_id": 41
+      },
+      "exact_id_rows": 41,
+      "exact_rows_with_article_title_pageid_ns0": 41,
+      "distinct_exact_ids_with_page_provenance": 39,
+      "distinct_citing_articles": 31,
+      "distinct_id_article_pairs": 41,
+      "IDs_cited_by_multiple_articles": 2,
+      "articles_citing_multiple_IDs": 8,
+      "IDs_with_multiple_URL_handles": 0,
+      "duplicates_beyond_unique_id": 2
+    },
+    "442": {
+      "raw_rows": 442,
+      "raw_type_counts": {
+        "profile_only": 250,
+        "exact_video_id": 191,
+        "other_or_noncanonical": 1
+      },
+      "exact_id_rows": 191,
+      "exact_rows_with_article_title_pageid_ns0": 191,
+      "distinct_exact_ids_with_page_provenance": 181,
+      "distinct_citing_articles": 164,
+      "distinct_id_article_pairs": 191,
+      "IDs_cited_by_multiple_articles": 8,
+      "articles_citing_multiple_IDs": 19,
+      "IDs_with_multiple_URL_handles": 0,
+      "duplicates_beyond_unique_id": 10
+    }
+  },
+  "elapsed_s": 24.13,
+  "media_requests": 0,
+  "tiktok_requests": 0,
+  "personal_data_inputs": 0,
+  "article_body_requests": 0,
+  "public_titles_or_IDs_persisted": 0
+}
