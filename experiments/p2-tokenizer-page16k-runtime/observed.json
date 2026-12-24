@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-24T19:47:25.154470+00:00",
+  "architecture": "x86_64",
+  "os": "Linux",
+  "host_page_bytes": 4096,
+  "kvm_exists": false,
+  "kvm_read_write": false,
+  "vmx_or_svm_visible": false,
+  "tools_on_path": {
+    "emulator": false,
+    "adb": false,
+    "sdkmanager": false,
+    "avdmanager": false,
+    "qemu-system-aarch64": false,
+    "qemu-aarch64": false,
+    "launch_cvd": false
+  },
+  "emulator_in_standard_sdk_roots": false,
+  "adb_in_standard_sdk_roots": false,
+  "system_images_in_standard_sdk_roots": 0,
+  "avd_descriptors_in_default_avd_home": 0,
+  "workspace_free_GiB": 18.5,
+  "tmp_free_GiB": 4.87,
+  "google_catalog": {
+    "url": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-4.xml",
+    "package": "system-images;android-35;google_apis_ps16k;arm64-v8a",
+    "revision": 5,
+    "zip_bytes": 1778788352,
+    "archive": "arm64-v8a-ps16k-35_r05.zip"
+  }
+}
