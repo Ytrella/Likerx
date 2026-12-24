@@ -1,0 +1,26 @@
+PASS launch + metadata failure + embed failure: no post verdict
+PASS same symptoms plus exact original visually seen
+PASS explicit TikTok UI labels apply only to this viewer context
+PASS invalid content ID cannot be asserted from requested ID
+PASS wrong target/returned IDs and leading zeros are separate
+PASS reject undocumented source or scope misuse
+PASS generic HTTP failures never classify the post itself
+PASS embed errors classify only their surface; code 2005 alone not stable
+PASS exact public metadata is not playback; no fields is not deletion
+PASS external citation or historical archive says nothing about present public visibility
+PASS own post no longer public has no categorical reason
+PASS expiry of asset separates cover/read grant, never delete original
+PASS later permission loss invalidates playable, even after it gets stale
+PASS embed ready/rendered/playing are different
+PASS new contradictory notice replaces earlier one; tie conflicts
+PASS different metadata sources: actual fields survive an independent miss
+PASS timestamps required: future ignored, TTL boundary closed, no resurrections
+PASS region/epoch change never inherits a published or private judgment
+PASS 0.5 exact ID not available: routed original != observed readable post; unknown lookup/embedded error
+PASS photo visible is not video playback; album kind is orthogonal to availability
+PASS positive HTTP envelope is not a successful inner lookup
+PASS 0.5 inner exact fields/pause/typed error override outer 200
+PASS 0.5 distinguishes exact but uninformative payload from unmatched id or bad envelope
+PASS 0.5 stale positive never resurrects and fresh independent fields survive native source pause
+PASS echoed native id does not self-certify a successful current exact-item lookup
+pass=25; fixture=synthetic; networkCalls=0

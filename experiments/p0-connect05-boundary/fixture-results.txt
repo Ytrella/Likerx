@@ -1,0 +1,12 @@
+source_sha256=2574de38ce7a5bc7fb754e01f54f32647dba5c6f67b3311a65bb4026b718c9a0
+fixture_models=synthetic, org.json JVM not Android
+PASS exact ID with all fixture fields
+PASS ID-only result not proof metadata coverage
+PASS explicit empty caption can be returned separately
+PASS missing duration and cover default to empty or zero
+PASS distinct synthetic nonzero statuses collapse to null
+PASS HTML shell has no metadata
+PASS single-quoted equivalent script markup not recognized
+PASS wrong ID rejected
+PASS incomplete carousel throws, not absence proof
+passed=9

@@ -1,0 +1,27 @@
+{
+  "schema": "likerx-research.stage-observation/v1",
+  "build": "Connect 0.5",
+  "source": "owner_observation_relayed_to_researcher",
+  "evidence_scope": "physical_test_aggregate_only",
+  "observed_at_utc": null,
+  "attempts": null,
+  "exact_item_bindings": 0,
+  "original_tiktok_route": "opened_intended_post_reported",
+  "metadata_in_probe": "not_working_reported",
+  "embedded_player_in_probe": "not_working_reported",
+  "remote_http_status": null,
+  "remote_player_code": null,
+  "specific_media_kind": null,
+  "confirmed_in_app_motion": null,
+  "explicit_original_notice": null,
+  "local_media_this_attempt": "not_tested_or_unknown",
+  "materialize_per_item_events": false,
+  "reason": "Owner reports the intended video plays externally. The actual item key, exact count, date, platform notice and causes were not provided to this experiment. Uncounted subjective estimate must not become a percentage.",
+  "original_external_motion": "working_video_reported",
+  "in_probe_controls": {
+    "official_player": "not_working_reported",
+    "tiktok_data": "not_working_reported",
+    "watch": "not_working_reported"
+  },
+  "estimated_unavailable_fraction": null
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "real localhost HTTP; synthetic catalog; owned silent technical container; separate compile+JVM check",
+  "python": "3.12.16",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "tiktok_post_or_cdn_requests": 0,
+  "real_tiktok_files": 0,
+  "android_device_run": false,
+  "media3_adapter_bound_to_transport_on_android": false,
+  "http_tests": [
+    "test_429_stops_all_new_work (__main__.Test.test_429_stops_all_new_work) ... ok",
+    "test_bad_status_and_representation (__main__.Test.test_bad_status_and_representation) ... ok",
+    "test_bounds_and_eof (__main__.Test.test_bounds_and_eof) ... ok",
+    "test_decode_from_verified_ranges (__main__.Test.test_decode_from_verified_ranges) ... ok",
+    "test_expired_source_and_distinct_rights (__main__.Test.test_expired_source_and_distinct_rights) ... ok",
+    "test_known_id_is_not_authorization (__main__.Test.test_known_id_is_not_authorization) ... ok",
+    "test_lying_mime_and_valid_hash_are_not_a_container (__main__.Test.test_lying_mime_and_valid_hash_are_not_a_container) ... ok",
+    "test_redirect_not_followed (__main__.Test.test_redirect_not_followed) ... ok",
+    "test_replaced_lease_and_clock_regression (__main__.Test.test_replaced_lease_and_clock_regression) ... ok",
+    "test_retry_after_http_date (__main__.Test.test_retry_after_http_date) ... ok",
+    "test_revoke_while_transport_sends (__main__.Test.test_revoke_while_transport_sends) ... ok",
+    "test_revoked_cached_range (__main__.Test.test_revoked_cached_range) ... ok",
+    "test_source_not_endpoint_or_external_url (__main__.Test.test_source_not_endpoint_or_external_url) ... ok",
+    "test_sparse_seek_without_whole_download (__main__.Test.test_sparse_seek_without_whole_download) ... ok",
+    "test_unusable_retry_after_needs_manual_clear (__main__.Test.test_unusable_retry_after_needs_manual_clear) ... ok",
+    "",
+    "----------------------------------------------------------------------",
+    "Ran 15 tests in 1.100s",
+    "",
+    "OK"
+  ],
+  "http_observations": [
+    "actual: 1 owned technical container, H264 64x48, 8 decoded frames, 0 audio, ranges 7",
+    "seek: whole 1780 range payload bytes 500 requests 2"
+  ],
+  "compile_and_jvm": [
+    "datasource.aar: OK",
+    "extractor.aar: OK",
+    "common.aar: OK",
+    "exoplayer.aar: OK",
+    "ecj.jar: OK",
+    "android.zip: OK",
+    "Window: 13 host checks passed incl. beyond EOF, bounded declared length, overflow and 64 KiB reads",
+    "Actual Media3 1.8.0 API: custom factory, MP4 extractor, error handling policy and DataSource compiled; not an Android runtime test."
+  ]
+}
