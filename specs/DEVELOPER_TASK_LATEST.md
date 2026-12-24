@@ -1,5 +1,10 @@
 # Likerx — компактная передача разработчику (24.12.2026)
 
+
+## 25.12.2026 · физический ORT queue smoke/reopen
+
+**Физический smoke/reopen подтверждён 25.12.2026 00:20 МСК:** ORT Queue Lab 0.1, model=1, ABI/page=1, 8/25 000, checkpoint 2, background 0, mode 1, code 12, последний batch 4, wall 485 ms, encode 248 ms, max thermal status 0. Владелец выполнил 1→2→3, закрыл, открыл и ещё раз 3. Это реальный локальный JNI/ORT + SQLite с сохранением прогресса при обычном закрытии; не force-stop/process death/reboot, не 16 минут, не end-to-end 25k. Не повторять этот smoke. [Протокол](../experiments/p2-android-real-queue/PHYSICAL_SMOKE.md).
+
 ## 24.12.2026 · 16 KiB runtime — ограничение среды
 
 **16 KiB runtime — BLOCKED_ENV:** [предварительная проверка](../experiments/p2-tokenizer-page16k-runtime/REPORT.md). Официальный Google ARM64 API35 ps16k rev5 доступен в каталоге, но текущий cloud только x86_64, Linux page 4096, /dev/kvm и SDK/emulator/adb отсутствуют; штатный x86_64 launcher отвергает ARM64 AVD API≥28. 1,78 GB образ не скачивали, Android запусков 0. Публикация 0.4 подтверждает ELF/ZIP и host parity, не Android runtime. Следующий тест при появлении совместимого ARM64 QA-стенда: guest ABI arm64, PAGE_SIZE 16384, 256×2 и 40/40 parity + произвольная строка. Не отправлять владельцу новый APK/запрос на второй телефон и не повторять принятый 0.2 benchmark.
