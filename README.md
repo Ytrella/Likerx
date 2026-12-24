@@ -12,6 +12,7 @@
 | [Эксперимент Android](experiments/ANDROID_CONNECT_EXPERIMENT_02.md) / [диагностика](experiments/WEBVIEW_DIAGNOSTIC_TECHNICAL_REPORT.md) / [физический тест](experiments/WEBVIEW_PHYSICAL_TEST_04.md) | Протоколы и их ограничения |
 | [WebView v0.1](experiments/webview-v01/) / [v0.2](experiments/webview-v02/) | Исходники отдельных пробников, не компоненты Likerx |
 | [Исторический изолированный v10](experiments/archive-v10/README.md) | Патч, состояние и 41/41 исторический тест до разделения ролей; не применять автоматически |
+| [Новые P0](research/P0_AUTHORIZED_SOURCES_AND_GECKO.md) / [архив](research/ARCHIVE_SCHEMA_CHECK.md) / [P2](research/PERMITTED_NATIVE_PLAYBACK.md) / [P3](experiments/p3-scale/REPORT.md) | Уточнённые источники, native media и масштабный индекс; критерии приёмки в specs |
 | [Предыдущее ТЗ](specs/LIKERX_CONNECT_DEVELOPER_BRIEF.md) | Исторический материал. При расхождениях использовать актуальное ТЗ и HANDOFF |
 
 Вносите в ветку только обезличенные результаты и воспроизводимые условия. Архивы владельца, ссылки на личные записи, учётные данные, cookies, токены, ключи, приватные логи и снимки личного кабинета сюда не помещают. Файл [research/HANDOFF.md](research/HANDOFF.md) — указатель на корневой HANDOFF, не вторая версия статуса.

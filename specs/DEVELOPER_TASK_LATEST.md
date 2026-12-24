@@ -34,3 +34,11 @@ transaction:
 ## Подробные исследования
 
 [HANDOFF.md](../HANDOFF.md), [физический тест v0.2](../experiments/WEBVIEW_PHYSICAL_TEST_04.md), [полный отчёт по диагностике](../experiments/WEBVIEW_DIAGNOSTIC_TECHNICAL_REPORT.md), [ANDROID_CONNECT_EXPERIMENT_02.md](../experiments/ANDROID_CONNECT_EXPERIMENT_02.md), [LIKERX_CONNECT_DEEP_RESEARCH.md](../research/LIKERX_CONNECT_DEEP_RESEARCH.md), [протокол классификации](../research/LIKERX_OFFLINE_CLASSIFICATION_PILOT.md).
+
+## Обновление исследовательского цикла 24.12.2026
+
+- [P0_NEXT_EXPERIMENT.md](P0_NEXT_EXPERIMENT.md) — ручная проверка профиля, GeckoView только при изолированной несовместимости, разрешённый источник пока не доказан. Категорийный реальный архив только даты/ссылки; [проверка схемы](../research/ARCHIVE_SCHEMA_CHECK.md). Инкрементальные локальные изменения трактовать как наблюдения, не полную историю действий.
+- [P2_MEDIA_TASK.md](P2_MEDIA_TASK.md) — локальный разрешённый playback; стенд уже собран, физическая приёмка ожидается. Готова схема SAF/медиапривязки, не автоматический TikTok download.
+- [P3_SCALE_TASK.md](P3_SCALE_TASK.md) — конкретное ТЗ независимого ARM-пилота. 100k синтетических записей 54,97 MiB SQLite+int8 против 164,45 MiB SQLite+f32, overlap 98,28% с f32; повтор подтверждён. Готово к реализации в изолированном стенде, не доказана скорость Android/качество классификации.
+
+Не переписывать основной Likerx на основании модели стенда; разработчик самостоятельно выбирает интеграцию после приёмки и проверки своих текущих изменений.

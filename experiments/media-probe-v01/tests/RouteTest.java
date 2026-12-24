@@ -1,0 +1,6 @@
+package lab.connect.mediaprobe;
+public final class RouteTest {
+ static int n;
+ static void expect(String a,String m,boolean g,String scheme,boolean authority,int count,String out){String s=Route.decide(a,m,g,scheme,authority,count);if(!s.equals(out))throw new AssertionError(out+" != "+s);n++;}
+ public static void main(String[] args){String s="android.intent.action.SEND", mm="android.intent.action.SEND_MULTIPLE";expect(s,"text/plain",false,null,false,0,"TEXT");expect(s,"text/plain",true,"content",true,1,"TEXT_WITH_ATTACHMENT");expect(s,"video/mp4",true,"content",true,1,"VIDEO");expect(mm,"video/mp4",true,"content",true,1,"VIDEO");expect(mm,"video/mp4",true,"content",true,2,"MULTIPLE");expect(s,"video/mp4",true,"content",true,2,"MULTIPLE");expect(s,"video/mp4",false,"content",true,1,"NO_GRANT");expect(s,"video/mp4",true,"https",true,1,"UNSAFE_URI");expect(s,"video/mp4",true,"file",true,1,"UNSAFE_URI");expect(s,"video/mp4",true,"content",false,1,"UNSAFE_URI");expect(s,"video/mp4",true,null,false,0,"NO_FILE");expect(s,"image/jpeg",true,"content",true,1,"UNSUPPORTED");expect("android.intent.action.VIEW","video/mp4",true,"content",true,1,"UNSUPPORTED");System.out.println(n+"/"+n+" route case assertions passed");}
+}
