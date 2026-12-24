@@ -107,7 +107,13 @@ async function exportCopy(){
    const parts=[JSON.stringify(header).slice(0,-1)+',"rows":[']
    for(let i=0;i<rows.length;i+=1000){
      if(i)parts.push(',')
-     parts.push(JSON.stringify(rows.slice(i,i+1000)).slice(1,-1))
+     // A portable copy carries the visible library, never source state or pending jobs.
+     const visible=rows.slice(i,i+1000).map(row=>{
+       if(!row._cx)return row
+       const {_cx,...rest}=row
+       return rest
+     })
+     parts.push(JSON.stringify(visible).slice(1,-1))
    }
    const blob=new Blob([...parts,']}'],{type:'application/json'})
    if(blob.size>backupLimit||rows.length>150000)throw Error('Копия превышает 80 МБ или 150 000 карточек')
@@ -197,6 +203,7 @@ async function boot(){
    modal('Хранилище недоступно','<p>Не удалось открыть библиотеку. Открой сайт в обычной вкладке и разреши хранение данных. Пока показаны примеры.</p>')
  }
  render()
+ if(loaded)window.dispatchEvent(new Event('likerx-open'))
  if(loaded&&location.hash.startsWith('#share=')){
     let share=''
     try{share=decodeURIComponent(location.hash.slice(7))}catch{}

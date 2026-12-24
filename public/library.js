@@ -354,11 +354,54 @@ const storage=(()=>{
    profile=next
    return plan
  }
- const put=(r,old)=>run('readwrite',(s,info)=>{
-   if(old&&old!==r.id){info.delete('import-v2');s.put({id:old,deleted:true});s.add(r)}else s.put(r)
+ // Connect never holds a database transaction across a provider call. A job
+ // acknowledgement and its library writes must either both commit or both roll back.
+ async function connect(name,withRows,apply){
+   const key=['connect-v1',name]
+   let result
+   await run('readwrite',(posts,info,abort)=>{
+     const req=info.get(key)
+     req.onsuccess=()=>{
+       const finish=rows=>{
+         try{
+           const change=apply(req.result,rows)
+           if(!change||change.then)throw Error('Invalid synchronous checkpoint')
+           if(change.state===null)info.delete(key)
+           else if(change.state)info.put(change.state,key)
+           if(change.writes?.length){
+             info.delete('import-v2')
+             for(const row of change.writes)posts.put(row)
+           }
+           result=change.reply
+         }catch(e){abort(e)}
+       }
+       if(withRows)readRows(posts,info,abort,finish)
+       else finish()
+     }
+   })
+   return result
+ }
+ const put=(r,old,base)=>run('readwrite',(s,info,abort)=>{
+   if(old&&old!==r.id){info.delete('import-v2');s.put({id:old,deleted:true});s.add(r)}
+   else if(base){
+     // The editor may have opened before a background sync changed this record.
+     const read=s.get(r.id)
+     read.onsuccess=()=>{
+       try{
+         const latest=read.result
+         if(latest?.deleted)throw Error('Record changed')
+         if(latest?._cx){
+           const edits=Object.fromEntries(Object.entries(r).filter(([k,v])=>k!=='_cx'&&v!==base[k]))
+           r={...latest,...edits}
+         }
+         s.put(r)
+       }catch(e){abort(e)}
+     }
+   }else s.put(r)
+   return {get result(){return r}}
  })
  const merge=(id,r)=>run('readwrite',(s,info)=>{info.delete('import-v2');s.put(r);s.put({id,deleted:true})})
- return {open,importRows,put,merge,mutate,snapshot,refresh,receipt,profile:()=>profile}
+ return {open,importRows,put,merge,mutate,snapshot,refresh,receipt,connect,profile:()=>profile}
 })()
 function pendingOrder(rows,now=Date.now()){
  return rows.flatMap((r,i)=>r.folder<0&&!r.checked&&!r.locked&&!(r.retryAt>now)?[i]:[])

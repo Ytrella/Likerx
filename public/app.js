@@ -65,7 +65,7 @@ async function updateRow(i,next){
  if(demo){
    const copy=records.slice();copy[i]=next
    localStorage.setItem(sampleKey(),JSON.stringify(copy))
- }else await storage.put(next,records[i].id)
+ }else next=await storage.put(next,records[i].id,records[i])||next
  records[i]=next
 }
 const videoLinks=(r,i)=>!r.url?'':'<div class="tools">'+(/^\d+$/.test(r.id)?'<button class=action onclick="play('+i+',this)">Смотреть</button>':'')+'<a class=action target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'">В TikTok</a></div>'+localMembership(i)

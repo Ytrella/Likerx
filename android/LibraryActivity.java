@@ -17,11 +17,13 @@ public final class LibraryActivity extends Activity {
   private static final String HOME="https://appassets.androidplatform.net";
   private static final int OPEN=1,SAVE=2;
   private WebView web;
+  private DocumentSource source;
   private ValueCallback<Uri[]> chooser;
   private final BackupWriter writer=new BackupWriter();
   private boolean choosing;
   @Override public void onCreate(Bundle b){
     super.onCreate(b);
+    source=new DocumentSource(this);
     web=new WebView(this);
     web.setBackgroundColor(0xff090a0d);
     setContentView(web);
@@ -35,6 +37,7 @@ public final class LibraryActivity extends Activity {
     s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
     CookieManager.getInstance().setAcceptCookie(false);
     web.addJavascriptInterface(writer,"LocalWriter");
+    web.addJavascriptInterface(source,"LocalSource");
     web.setWebChromeClient(new WebChromeClient(){
       @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams params){
         if(chooser!=null)chooser.onReceiveValue(null);
@@ -48,7 +51,23 @@ public final class LibraryActivity extends Activity {
     });
     web.setWebViewClient(new WebViewClient(){
       @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest req){
+        if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&(HOME+"/connect/document").equals(req.getUrl().toString()))
+          return source.document();
         return serve(req.getUrl());
+      }
+      @Override public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail detail){
+        if(web==w){
+          chooser=null;choosing=false;web=null;
+          writer.finish();
+          if(w.getParent() instanceof ViewGroup)((ViewGroup)w.getParent()).removeView(w);
+          w.destroy();
+          if(!isFinishing()&&!isDestroyed())new android.app.AlertDialog.Builder(LibraryActivity.this)
+            .setTitle("Окно библиотеки закрылось")
+            .setMessage("Android WebView прервал работу. Если сохранение файла прервалось, создай копию заново.")
+            .setPositiveButton("Открыть снова",(d,x)->recreate())
+            .setNegativeButton("Закрыть",(d,x)->finish()).setOnCancelListener(d->finish()).show();
+        }
+        return true;
       }
       @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){
         if(req.isForMainFrame())toast("В этой сборке доступна локальная библиотека");
@@ -57,7 +76,10 @@ public final class LibraryActivity extends Activity {
     });
     web.loadUrl(HOME+"/");
   }
-  private void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
+  void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
+  void connectEvent(String command){
+    if(web!=null)web.evaluateJavascript("window.connectPulse && window.connectPulse("+org.json.JSONObject.quote(command)+")",null);
+  }
   private void signal(boolean ok){
     if(web!=null)web.evaluateJavascript("window.backupTarget("+ok+")",null);
   }
@@ -65,7 +87,9 @@ public final class LibraryActivity extends Activity {
     super.onActivityResult(request,result,data);
     Uri uri=result==RESULT_OK&&data!=null?data.getData():null;
     if(uri!=null&&!"content".equals(uri.getScheme()))uri=null;
-    if(request==OPEN&&chooser!=null){
+    if(request==DocumentSource.PICK){
+      source.selected(uri);
+    }else if(request==OPEN&&chooser!=null){
       chooser.onReceiveValue(uri==null?null:new Uri[]{uri});chooser=null;
     }else if(request==SAVE&&choosing){
       choosing=false;
@@ -138,13 +162,18 @@ public final class LibraryActivity extends Activity {
     return new WebResourceResponse(mime,"UTF-8",code,code==200?"OK":"Unavailable",headers,body);
   }
   @Override public void onBackPressed(){
+    if(web==null){finish();return;}
     web.evaluateJavascript("window.localBack && localBack()",v->{if(!"true".equals(v))moveTaskToBack(true);});
   }
-  @Override protected void onPause(){web.onPause();super.onPause();}
-  @Override protected void onResume(){super.onResume();web.onResume();}
+  @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
+  @Override protected void onResume(){super.onResume();source.check();if(web!=null)web.onResume();}
   @Override protected void onDestroy(){
     if(chooser!=null)chooser.onReceiveValue(null);
-    writer.finish();web.removeJavascriptInterface("LocalWriter");web.destroy();web=null;
+    writer.finish();
+    if(web!=null){
+      web.removeJavascriptInterface("LocalWriter");web.removeJavascriptInterface("LocalSource");
+      web.destroy();web=null;
+    }
     super.onDestroy();
   }
 }

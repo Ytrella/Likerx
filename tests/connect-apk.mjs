@@ -1,0 +1,174 @@
+// Integration of the exact packaged assets, IndexedDB, restart and JS bridge.
+// Native SAF/Keystore are replaced by an in-process document and a grant epoch.
+// The optional input stays outside the repo. Never print document contents.
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {createRequire} from 'node:module'
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+const {chromium}=createRequire(import.meta.url)('playwright')
+const [apk,archive]=process.argv.slice(2)
+const root='https://appassets.androidplatform.net'
+const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
+const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:8000000})
+const assets=new Map(execFileSync('unzip',['-Z1',apk],{encoding:'utf8'}).split('\n')
+ .filter(p=>p.startsWith('assets/')).map(p=>[p.slice(7),zip(p)]))
+for(const path of ['engine','bridge','dot-contract','file-source'])assert.ok(assets.get(path+'.js').equals(readFileSync('connect/'+path+'.js')))
+for(const name of ['library.js','ui.css','studio.js'])assert.ok(assets.get(name).equals(readFileSync('public/'+name)))
+assert.ok(assets.get('app.js').toString()===readFileSync('public/app.js','utf8').replace('let page=-10,','let page=-3,'))
+assert.ok(assets.get('intake.js').toString()===readFileSync('public/intake.js','utf8').replaceAll('demo=!records.length','demo=false'))
+assert.ok(assets.get('connect.js').equals(readFileSync('android/connect.js')))
+assert.ok(![...assets.keys()].some(p=>/\.json$|\.zip$|fixture|benchmark|\.p12$|tests\//.test(p)))
+const dex=zip('classes.dex')
+for(const name of ['Lapp/likerx/local/LibraryActivity;','Lapp/likerx/local/DocumentSource;','Lapp/likerx/local/GrantStore;','onRenderProcessGone','AndroidKeyStore'])assert.ok(dex.includes(name))
+const link=n=>'https://www.tiktok.com/share/video/'+(7000000000000000000n+BigInt(n))+'/'
+let body=archive?readFileSync(archive):Buffer.from(JSON.stringify({
+ 'Like List':Array.from({length:2050},(_,i)=>link(i)),'Favorite Videos':[link(2050)]
+}))
+let ctx,reads=0,errors=0,outside=0
+async function open(epoch){
+ ctx=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM||undefined,
+   viewport:{width:390,height:815},isMobile:true,hasTouch:true,serviceWorkers:'block',
+   args:['--disable-background-networking']})
+ const p=ctx.pages()[0]
+ p.setDefaultTimeout(15000)
+ p.on('pageerror',()=>{errors++})
+ await p.addInitScript(epoch=>{
+   window.epoch=epoch
+   window.LocalSource={grant:()=>window.epoch,manage:()=>{window.menuSeen=true}}
+   window.chunks=[]
+   window.LocalWriter={choose:()=>queueMicrotask(()=>window.backupTarget(true)),start:()=>true,
+    append:x=>{window.chunks.push(x);return true},finish:()=>{window.saved=true;return true}}
+ },epoch)
+ await ctx.route('**/*',route=>{
+   const u=new URL(route.request().url()),f=u.pathname.slice(1)||'index.html'
+   if(u.origin!==root){outside++;return route.abort()}
+   if(f==='auth/status')return route.fulfill({json:{account:null,ready:false}})
+   if(f==='connect/document'){reads++;return route.fulfill({body,contentType:'application/octet-stream'})}
+   if(!assets.has(f)){errors++;return route.abort()}
+   const type=({html:'text/html; charset=utf-8',js:'application/javascript',css:'text/css',ttf:'font/ttf',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[f.split('.').pop()]
+   return route.fulfill({body:assets.get(f),contentType:type,headers:{'Content-Security-Policy':"default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'"}})
+ })
+ await p.goto(root+'/')
+ await p.waitForFunction(()=>loaded&&window.connectPulse)
+ return p
+}
+async function finished(p){
+ await p.waitForFunction(()=>!demo&&records.length>1024)
+ await p.evaluate(async()=>{
+   const start=performance.now()
+   for(;;){
+     const stage=await storage.connect('document',false,s=>({reply:s?.stage}))
+     if(stage==='idle')return
+     if(performance.now()-start>12000)throw Error('Not idle: '+stage)
+     await new Promise(requestAnimationFrame)
+   }
+ })
+}
+try{
+ let p=await open(0)
+ assert.equal(reads,0)
+ const btn=p.locator('header .import')
+ await btn.click()
+ await p.locator('dialog input[type=file]').first().waitFor()
+ await p.evaluate(()=>dlg.close())
+ const r=await btn.boundingBox()
+ await p.mouse.move(r.x+r.width/2,r.y+r.height/2)
+ await p.mouse.down()
+ await p.waitForFunction(()=>window.menuSeen)
+ await p.mouse.up()
+ assert.equal(await p.locator('dialog').isVisible(),false)
+ const partial=await p.evaluate(async()=>{
+   await window.connectPulse()
+   window.epoch=123
+   const provider=LikerxFileSource({grant:()=>window.epoch,open:async()=>{
+     const file=await (await fetch('/connect/document')).blob()
+     return new File([file],(await file.slice(0,2).text())==='PK'?'export.zip':'export.json')
+   }})
+   const core=LikerxConnect.create({transaction:storage.connect,library:LikerxBridge.bridge(storage.connect)})
+   const h=core.register('document',provider)
+   const out=await h.run({steps:2})
+   return [out.stage,out.progress.added,(await storage.snapshot()).rows.length]
+ })
+ assert.deepEqual(partial,['scan',1024,1024])
+ await ctx.close();ctx=null
+ p=await open(123)
+ await finished(p)
+ const counts=await p.evaluate(()=>[records.length,new Set(records.map(x=>x.id)).size,
+    records.filter(x=>x.sources.like!=null).length,records.filter(x=>x.sources.favorite!=null).length])
+ assert.equal(counts[0],counts[1])
+ assert.ok(counts[0]>1024)
+ if(!archive)assert.deepEqual(counts,[2051,2051,2050,1])
+ await p.evaluate(async()=>{
+   const r=records.find(r=>r.sources.like!=null&&r.sources.favorite==null)
+   const idx=records.indexOf(r)
+   window.selected=r.id
+   await updateRow(idx,{...r,locked:true,folder:4,title:'Manual'})
+   await change(v=>v.lists.push({name:'A',ids:[],sources:[r.id]},{name:'B',ids:[],sources:[r.id]}))
+   await window.connectPulse('check')
+ })
+ const stats=await p.evaluate(()=>storage.connect('document',false,s=>({reply:s.progress})))
+ assert.equal(stats.received,0)
+ const single=await p.evaluate(()=>records.find(x=>x.id===window.selected).url)
+ body=Buffer.from(JSON.stringify({'Favorite Videos':[single]}))
+ await p.evaluate(()=>window.connectPulse('check'))
+ await finished(p)
+ const changed=await p.evaluate(async()=>{
+   const row=records.find(x=>x.id===window.selected)
+   const stat=await storage.connect('document',false,s=>({reply:s.progress}))
+   return [row.sources.favorite!=null,row.sources.like!=null,row.locked,row.folder,row.title,stat.changed,stat.favorites]
+ })
+ assert.deepEqual(changed,[true,true,true,4,'Manual',1,1])
+ await ctx.close();ctx=null
+ p=await open(123)
+ await finished(p)
+ await p.evaluate(()=>exportCopy())
+ await p.waitForFunction(()=>window.saved)
+ const copy=JSON.parse(Buffer.concat((await p.evaluate(()=>window.chunks)).map(x=>Buffer.from(x,'base64'))).toString())
+ assert.equal(copy.count,counts[0])
+ assert.ok(copy.rows.every(x=>!x._cx))
+ const manual=copy.rows.find(x=>x.title==='Manual')
+ assert.ok(manual?.locked&&manual.folder===4&&manual.sources.favorite!=null)
+ assert.ok(copy.profile.lists.length===2&&copy.profile.lists.every(x=>x.sources.includes(manual.id)))
+ const disconnected=await p.evaluate(async()=>{
+   window.epoch=0
+   await connectPulse('drop')
+   return storage.connect('document',false,s=>({reply:s===undefined}))
+ })
+ assert.equal(disconnected,true)
+ // Inject failure after the checkpoint and first write are both scheduled
+ // in real IndexedDB. The UI profile and previous projection must survive.
+ const rollback=await p.evaluate(async()=>{
+   const [a,b]=records.slice(0,2)
+   let aborted=false
+   try{
+     await storage.connect('atomic',true,()=>({
+       state:{checkpoint:1},writes:[{...a,title:'rollback'}, {...b,unsupported:()=>{}}]
+     }))
+   }catch{aborted=true}
+   const unchanged=await storage.connect('atomic',true,(s,rows)=>({
+     reply:!s&&rows.find(x=>x.id===a.id).title===a.title
+   }))
+   return aborted&&unchanged
+ })
+ assert.equal(rollback,true)
+ // Explicit Android re-grant, then an edit based on an already open card.
+ const prior=await p.evaluate(()=>{
+   const previous=records.find(x=>x.sources.favorite==null)
+   window.previous=previous
+   return previous.url
+ })
+ body=Buffer.from(JSON.stringify({'Favorite Videos':[prior]}))
+ const picked=await p.evaluate(async()=>{
+   window.epoch=456
+   await connectPulse('picked')
+   const base=window.previous
+   const updated=await storage.put({...base,folder:5,locked:true},base.id,base)
+   return updated.folder===5&&updated.sources.favorite!=null&&state().lists.length===2
+ })
+ assert.equal(picked,true)
+ assert.equal(errors,0);assert.equal(outside,0)
+ console.log({initial:partial[1],total:counts[0],unique:counts[1],likes:counts[2],favorites:counts[3],
+   reads,repeat:stats.received,increment:changed[5],manual:true,collections:2,copySanitized:true,disconnected,rollback,picked,errors,outside})
+}finally{if(ctx)await ctx.close();rmSync(profile,{recursive:true,force:true})}
