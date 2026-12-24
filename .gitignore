@@ -1,1 +1,8 @@
 /dist/
+/node_modules/
+/TikTok_Data*.zip
+/user_data_tiktok*.json
+/Likerx-*.json
+*.apk
+*.p12
+.env

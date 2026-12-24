@@ -4,7 +4,7 @@ function importBox(){
  '<p>Выбери ZIP из TikTok, JSON с лайками и избранным или отдельный TXT со списком лайков.</p>'+
  '<input aria-label="Выгрузка TikTok" type=file accept=".txt,.json,.zip,text/plain,application/json,application/zip,application/x-zip-compressed" onchange="readFile(this)">'+
  '<div id=result></div><button onclick="pasteBox()">Вставить ссылку или список</button>'+
- '<details><summary style="padding:14px 0">Резервная копия</summary><p class=muted>В копии сохранятся ссылки, подписи, папки и жанры. При восстановлении уже добавленные ролики останутся без изменений.</p>'+
+ '<details><summary style="padding:14px 0">Резервная копия</summary><p class=muted>В копии сохранятся ссылки, подписи, папки и жанры. При восстановлении дополнятся отметки и пустые данные. Ручные правки сохранятся.</p>'+
  (demo?'':'<button class=action onclick="exportCopy()">Скачать копию</button>')+
  '<label>Восстановить из Likerx JSON<input type=file accept=".json,application/json" onchange="readFile(this,true)"></label></details>'+
  '<p class=muted>Архив обрабатывается на устройстве. Библиотека хранится в этом браузере. Перед очисткой его данных скачай копию.</p>')
@@ -31,9 +31,10 @@ function inspectLinks(){
  previewRows($('#result'),rows,parseShared.stats)
 }
 function previewRows(out,rows,stats={},verify=false){
- const incoming=uniqueRows(rows,demo?[]:records)
+ const {added,updated}=planImport(demo?[]:records,rows)
+ const incoming=added.concat(updated)
  const duplicates=rows.length-incoming.length+(stats.duplicates||0)
- out.innerHTML='<p>Новых · '+incoming.length+'<br>Повторов · '+duplicates+'<br>Пропущено ссылок · '+(stats.skipped||0)+'</p>'
+ out.innerHTML='<p>Новых · '+added.length+(updated.length?'<br>Дополнится · '+updated.length:'')+'<br>Повторов · '+duplicates+'<br>Пропущено ссылок · '+(stats.skipped||0)+'</p>'
  if(rows.some(r=>r.sources)){
    const count=k=>rows.filter(r=>r.sources?.[k]!=null).length
    out.insertAdjacentHTML('beforeend','<p>Лайки · '+count('like')+' · Избранное · '+count('favorite')+'</p>')
@@ -51,15 +52,15 @@ function previewRows(out,rows,stats={},verify=false){
    check.querySelector('input').onchange=e=>save.disabled=!e.target.checked
    out.append(check)
  }
- save.className='action active wide';save.textContent='Добавить в библиотеку'
+ save.className='action active wide';save.textContent=updated.length?'Объединить с библиотекой':'Добавить в библиотеку'
  save.onclick=async()=>{
    save.disabled=true
-   const start=Date.now()*1000
-   const next=incoming.map((r,i)=>({...r,folder:r.folder??-1,added:start-i}))
    try{
-     await storage.add(next)
-     records=next.concat(demo?[]:records);demo=false;$('#demo').hidden=true
-     dlg.close();go(next.length===1&&row.folder>=0?row.folder:next.some(r=>r.folder<0)?-1:-3)
+     const result=await storage.importRows(rows)
+     records=result.rows;demo=false;$('#demo').hidden=true
+     const next=result.added
+     dlg.close();go(next.length===1&&next[0].folder>=0?next[0].folder:next.some(r=>r.folder<0)?-1:-3)
+     tip('Добавлено · '+next.length+' · дополнено · '+result.updated.length)
    }catch{problem();save.disabled=false}
  }
  out.append(save)
@@ -131,6 +132,7 @@ function sortBox(only){
       }
       const aliases=link.id!==r.id?[...(r.aliases||[]),r.id]:(r.aliases||[])
       const enriched={...r,aliases,id:link.id,url:link.url,author:data.author||r.author,cover:coverUrl(data.cover)||r.cover,duration:data.duration||r.duration,caption:data.caption||r.caption}
+      if(coverUrl(data.cover))delete enriched.coverDeferred
       const next=data.caption?assignCaption({...enriched,retryAt:0,failures:0},data.caption):{...enriched,checked:false,retryAt:Date.now()+3600000,failures:(r.failures||0)+1}
       if(!data.caption)noText++
       if(next.folder>=0&&r.folder<0)placed++

@@ -19,7 +19,7 @@ function go(n){
 }
 function search(){if(!q.hidden){closeFind();return}openFind(true)}
 function cover(i){
- const src=!demo&&coverUrl(records[i].cover)
+ const src=!demo&&!records[i].coverDeferred&&coverUrl(records[i].cover)
  if(src)return '<img width="78" height="56" loading="lazy" referrerpolicy="no-referrer" alt="" src="'+esc(src)+'" onerror="this.hidden=true">'
  if(!demo)return icon(1)
  const n=demo?(sampleFolders[i]<0?i===11?5:1:sampleFolders[i]):records[i].folder

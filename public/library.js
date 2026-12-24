@@ -69,7 +69,12 @@ function cleanRecord(raw){
  const r={...item,date:chars(raw.date,20),folder:Number.isInteger(raw.folder)&&cats[raw.folder]?raw.folder:-1,
    title:chars(raw.title),locked:raw.locked===true,checked:raw.checked===true,added:Number(raw.added)||0}
  if(raw.sources)r.sources=Object.fromEntries(['like','favorite'].filter(k=>typeof raw.sources[k]==='string').map(k=>[k,chars(raw.sources[k],20)]))
- if(coverUrl(raw.cover))r.cover=coverUrl(raw.cover)
+ const cover=coverUrl(raw.cover)
+ if(cover){
+   r.cover=cover
+   // Restoring a backup must not contact a CDN on behalf of its author.
+   if(cover.startsWith('https:'))r.coverDeferred=true
+ }
  if(raw.author)r.author=chars(raw.author,100)
  if(raw.caption)r.caption=chars(raw.caption,2000)
  if(Number.isInteger(raw.duration)&&raw.duration>0)r.duration=raw.duration
@@ -89,6 +94,50 @@ function parseBackup(text){
 function uniqueRows(rows,existing){
  const seen=new Set(existing.flatMap(r=>[r.id,...(r.aliases||[])]))
  return rows.filter(r=>{if(seen.has(r.id))return false;seen.add(r.id);return true})
+}
+// Adapted from Dot's enrich/plan in experiments/archive-v10/CONNECT-v10.patch.
+// In v10 an empty date still denotes membership. Only a missing key means absent.
+function enrichImport(old,incoming){
+ let next=old
+ for(const name of ['like','favorite']){
+   const date=incoming.sources?.[name],known=old.sources?.[name]
+   if(typeof date==='string'&&(known==null||(!known&&date))){
+     next={...next,sources:{...next.sources,[name]:date}}
+   }
+ }
+ for(const field of ['date','author','caption','duration']){
+   if(!old[field]&&incoming[field])next={...next,[field]:incoming[field]}
+ }
+ if(!old.cover&&incoming.cover){
+   next={...next,cover:incoming.cover}
+   if(incoming.coverDeferred)next.coverDeferred=true
+ }
+ return next
+}
+function planImport(existing,incoming,start=Date.now()*1000){
+ const byId=new Map(existing.map(row=>[row.id,row]))
+ const aliases=new Map()
+ const added=new Map(),updated=new Map()
+ function remember(row){
+   for(const alias of row.aliases||[])if(!aliases.has(alias))aliases.set(alias,row.id)
+ }
+ for(const row of existing)remember(row)
+ for(const row of incoming){
+   // Never resolve an unknown short link over the network during an import.
+   const id=byId.has(row.id)?row.id:aliases.get(row.id)
+   if(id==null){
+     const fresh={...row,folder:row.folder??-1,added:start-added.size}
+     added.set(row.id,fresh);byId.set(row.id,fresh);remember(fresh)
+     continue
+   }
+   const old=byId.get(id),next=enrichImport(old,row)
+   if(next===old)continue
+   byId.set(id,next)
+   if(added.has(id))added.set(id,next)
+   else updated.set(id,next)
+ }
+ const rows=[...byId.values()].sort((a,b)=>b.added-a.added)
+ return {added:[...added.values()],updated:[...updated.values()],rows}
 }
 const sampleTitles=['Атомные привычки — Джеймс Клир','1984 — Джордж Оруэлл','Дюна — Фрэнк Герберт','Обзор мыши WLmouse Beast X Mini Pro','Наушники ZiiGaat Doscinco для CS2','Oud Wood — Tom Ford','Fahrenheit — Dior','Техника подтягиваний','Mazda 6 2.5 Turbo — обзор салона','BMW M5 F90 — обвес CS','Зимние куртки свободного кроя','Кроссовки для бега','Беспроводные наушники для тренировок']
 const sampleFolders=[0,0,0,1,1,2,2,3,4,4,5,-1,-1]
@@ -113,10 +162,15 @@ const storage=(()=>{
  function run(mode,work){
   return new Promise((ok,fail)=>{
    const tx=db.transaction(['posts','info'],mode),store=tx.objectStore('posts'),info=tx.objectStore('info')
-   tx.onabort=()=>fail(tx.error||Error('Не удалось записать библиотеку'))
+   let cause
+   tx.onabort=()=>fail(cause||tx.error||Error('Не удалось записать библиотеку'))
+   const abort=err=>{
+     cause=err
+     try{tx.abort()}catch{fail(err)}
+   }
    let value
    tx.oncomplete=()=>ok(value?.result)
-   try{value=work(store,info)}catch(err){tx.abort();fail(err)}
+   try{value=work(store,info,abort)}catch(err){abort(err)}
   })
  }
  async function open(){
@@ -141,12 +195,27 @@ const storage=(()=>{
    }
    return (await run('readonly',s=>s.getAll())).sort((a,b)=>b.added-a.added)
  }
- const add=rows=>run('readwrite',s=>{for(const r of rows)s.add(r)})
+ // Recompute against the latest committed data inside the write transaction.
+ // A preview can be stale if a second tab saved an edit or imported the file.
+ async function importRows(rows){
+   let plan
+   await run('readwrite',(posts,info,abort)=>{
+     const all=posts.getAll()
+     all.onsuccess=()=>{
+       try{
+         plan=planImport(all.result,rows)
+         for(const row of plan.added)posts.add(row)
+         for(const row of plan.updated)posts.put(row)
+       }catch(err){abort(err)}
+     }
+   })
+   return plan
+ }
  const put=(r,old)=>run('readwrite',s=>{
    if(old&&old!==r.id){s.delete(old);s.add(r)}else s.put(r)
  })
  const merge=(id,r)=>run('readwrite',s=>{s.put(r);s.delete(id)})
- return {open,add,put,merge}
+ return {open,importRows,put,merge}
 })()
 function pendingOrder(rows,now=Date.now()){
  return rows.flatMap((r,i)=>r.folder<0&&!r.checked&&!r.locked&&!(r.retryAt>now)?[i]:[])
@@ -157,7 +226,7 @@ function mergeShort(full,short){
  if(full.locked&&short.locked&&protectedKeys.some(k=>JSON.stringify(full[k])!==JSON.stringify(short[k])))return null
  if(full.books?.length&&short.books?.length&&JSON.stringify(full.books)!==JSON.stringify(short.books))return null
  const chosen=short.locked&&!full.locked?short:full
- return {...full,...(short.sources?{sources:{...short.sources,...full.sources}}:{}),folder:chosen.folder,locked:chosen.locked,title:chosen.title||full.title||short.title,
+ return {...enrichImport(full,short),folder:chosen.folder,locked:chosen.locked,title:chosen.title||full.title||short.title,
   books:full.books?.length?full.books:short.books,date:full.date||short.date,
   aliases:[...new Set([...(full.aliases||[]),short.id])]}
 }
