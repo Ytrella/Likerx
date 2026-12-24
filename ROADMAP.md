@@ -1,3 +1,5 @@
+> **22:06 МСК:** **Подтверждено на физическом Android 14 (22:06 МСК):** AI Lab 0.2 запускается, MiniLM INT8 / ORT 1.23.2 arm64 CPU 2 threads, min cosine 0,998141 (порог 0,99). 9 024 операций за 120 с, 75,14 коротких текстов/с; PSS до/макс. наблюдаемый 97,39/207,14 MiB. Расчёт 23k/100k — 5,10/22,18 мин только для инференса. Это фиксированные повторяемые токены, не реальные уникальные видео, не токенизация, I/O, классификация или WorkManager. [Физический протокол](experiments/p2-android-ai/PHYSICAL_TEST.md). Следом tokenizer parity, качество на реальных описаниях, измерение end-to-end и фоновой очереди; не повторять тот же тест.
+
 > **Корректировка 21:19:** Opus — Connect/автоматизация, Dot — metadata, AI, OCR/ASR/search и Android. WebView закрыт. Новый этап и результаты в [WILLIAM_REPORT.md](WILLIAM_REPORT.md). Приоритет Dot: publisher metadata с проверенным точным совпадением → ARM-инференс → OCR/ASR/семантический индекс → передача Astra.
 
 # Likerx · порядок следующих проверок
@@ -35,4 +37,4 @@
 
 - Новый [контракт L0–L5](experiments/p2-enrichment-contract/REPORT.md), [publisher metadata](experiments/publisher-metadata-proof/REPORT.md), [расширенный текст](experiments/p2-expanded-text/REPORT.md), [ASR](experiments/p2-asr/REPORT.md), [OCR](experiments/p2-ocr-real/REPORT.md), [hybrid scale](experiments/p2-hybrid-scale/REPORT.md), [AI Android](experiments/p2-android-ai/REPORT.md), [Archive Android](experiments/p0-archive-android/REPORT.md). Физический запуск AI v0.1 не прошёл; проверить причину отдельно.
 
-**21:30 МСК, AI Lab v0.2:** найдена проверяемая причина старта v0.1: manifest ссылался на отсутствующий в DEX launcher (`lab.likerx.aibench.LabActivity` вместо `lab.likerx.ai.LabActivity`). [Исправленный APK и регрессионный протокол](experiments/p2-android-ai-startup/REPORT.md) — старый check exit 1, v0.2 exit 0, подпись v2/v3 проверена; отдельный package, физическое открытие/ORT ещё не подтверждено.
+**21:30 МСК, AI Lab v0.2:** найдена проверяемая причина старта v0.1: manifest ссылался на отсутствующий в DEX launcher (`lab.likerx.aibench.LabActivity` вместо `lab.likerx.ai.LabActivity`). [Исправленный APK и регрессионный протокол](experiments/p2-android-ai-startup/REPORT.md) — старый check exit 1, v0.2 exit 0, подпись v2/v3 проверена; отдельный package, первоначально ожидалась физическая приёмка; 22:06 получен успешный результат v0.2.
