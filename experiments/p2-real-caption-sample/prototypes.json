@@ -1,0 +1,13 @@
+{
+ "self_development":["Личные привычки, мотивация, самодисциплина и достижение личных целей.","Personal growth, motivation, habits, self-discipline and setting goals."],
+ "fashion":["Одежда, подбор образов, стиль, обувь и модные аксессуары.","Clothes, outfits, styling advice, footwear and fashion accessories."],
+ "perfume":["Парфюмерия, духи, одеколон, ноты аромата и обзор запаха.","Perfume, cologne, fragrance notes and scent reviews."],
+ "tech":["Технологии: гаджеты, компьютеры, электроника и программное обеспечение.","Technology: gadgets, computers, electronics and software."],
+ "sport":["Спорт, тренировка, физические упражнения, соревнования и спортивная техника.","Sports, workouts, exercise routines, athletic competitions and techniques."],
+ "nutrition":["Питание: еда, рацион, продукты, нутриенты и составление меню.","Nutrition: food, diet, ingredients, nutrients and meal planning."],
+ "books":["Книги, литературные произведения, книжный обзор, чтение и авторы.","Books, literature, book reviews, reading and authors."],
+ "auto":["Автомобили, вождение, марки машин, двигатели и обслуживание автомобиля.","Cars, driving, car models, engines and automotive maintenance."],
+ "business":["Бизнес: предпринимательство, продажи, управление компанией и коммерция.","Business: entrepreneurship, sales, company management and commerce."],
+ "learning":["Учёба, урок, курс, образовательные навыки и методы обучения.","Studying, lessons, courses, academic skills and learning methods."],
+ "entertainment":["Развлечения, комедия, юмор, игры, фильмы и шоу.","Entertainment, comedy, humor, games, films and shows."]
+}

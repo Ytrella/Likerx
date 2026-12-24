@@ -1,0 +1,1 @@
+Prespecified addendum before scoring or reading individual row values: repeat the frozen aggregate metrics on reference annotations marked not uncertain, in addition to all 30. The coordinator shared aggregate annotation counts after PROTOCOL.md was frozen. No new prompt, model, threshold, or exclusion in the primary analysis. No script or category breakdown of outcome.

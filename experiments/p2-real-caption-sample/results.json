@@ -1,0 +1,180 @@
+{
+  "models": {
+    "e5": {
+      "all": {
+        "abstained": 29,
+        "accepted": 1,
+        "accepted_exact": 1,
+        "accepted_has_gold": 1,
+        "coverage": 0.03333333333333333,
+        "false_accepted_unknown": 0,
+        "far": 0.0,
+        "fn": 27,
+        "fp": 0,
+        "known": 26,
+        "known_accepted": 1,
+        "micro_f1": 0.06896551724137931,
+        "micro_p": 1.0,
+        "micro_r": 0.03571428571428571,
+        "multilabel_exact": 0,
+        "n": 30,
+        "n_gold_labels": 28,
+        "n_multilabel": 2,
+        "rank": {
+          "at1": {
+            "known_any_hit": 12,
+            "recovered_gold_labels": 12
+          },
+          "at3": {
+            "known_any_hit": 19,
+            "recovered_gold_labels": 19
+          },
+          "at5": {
+            "known_any_hit": 24,
+            "recovered_gold_labels": 25
+          }
+        },
+        "tp": 1,
+        "uniform_top1": 0.0979020979020979,
+        "unknown": 4
+      },
+      "reference_certain": {
+        "abstained": 23,
+        "accepted": 1,
+        "accepted_exact": 1,
+        "accepted_has_gold": 1,
+        "coverage": 0.041666666666666664,
+        "false_accepted_unknown": 0,
+        "far": null,
+        "fn": 25,
+        "fp": 0,
+        "known": 24,
+        "known_accepted": 1,
+        "micro_f1": 0.07407407407407407,
+        "micro_p": 1.0,
+        "micro_r": 0.038461538461538464,
+        "multilabel_exact": 0,
+        "n": 24,
+        "n_gold_labels": 26,
+        "n_multilabel": 2,
+        "rank": {
+          "at1": {
+            "known_any_hit": 12,
+            "recovered_gold_labels": 12
+          },
+          "at3": {
+            "known_any_hit": 17,
+            "recovered_gold_labels": 17
+          },
+          "at5": {
+            "known_any_hit": 22,
+            "recovered_gold_labels": 23
+          }
+        },
+        "tp": 1,
+        "uniform_top1": 0.09848484848484848,
+        "unknown": 0
+      }
+    },
+    "minilm": {
+      "all": {
+        "abstained": 28,
+        "accepted": 2,
+        "accepted_exact": 2,
+        "accepted_has_gold": 2,
+        "coverage": 0.06666666666666667,
+        "false_accepted_unknown": 0,
+        "far": 0.0,
+        "fn": 26,
+        "fp": 0,
+        "known": 26,
+        "known_accepted": 2,
+        "micro_f1": 0.13333333333333333,
+        "micro_p": 1.0,
+        "micro_r": 0.07142857142857142,
+        "multilabel_exact": 0,
+        "n": 30,
+        "n_gold_labels": 28,
+        "n_multilabel": 2,
+        "rank": {
+          "at1": {
+            "known_any_hit": 13,
+            "recovered_gold_labels": 13
+          },
+          "at3": {
+            "known_any_hit": 18,
+            "recovered_gold_labels": 19
+          },
+          "at5": {
+            "known_any_hit": 21,
+            "recovered_gold_labels": 22
+          }
+        },
+        "tp": 2,
+        "uniform_top1": 0.0979020979020979,
+        "unknown": 4
+      },
+      "reference_certain": {
+        "abstained": 22,
+        "accepted": 2,
+        "accepted_exact": 2,
+        "accepted_has_gold": 2,
+        "coverage": 0.08333333333333333,
+        "false_accepted_unknown": 0,
+        "far": null,
+        "fn": 24,
+        "fp": 0,
+        "known": 24,
+        "known_accepted": 2,
+        "micro_f1": 0.14285714285714285,
+        "micro_p": 1.0,
+        "micro_r": 0.07692307692307693,
+        "multilabel_exact": 0,
+        "n": 24,
+        "n_gold_labels": 26,
+        "n_multilabel": 2,
+        "rank": {
+          "at1": {
+            "known_any_hit": 13,
+            "recovered_gold_labels": 13
+          },
+          "at3": {
+            "known_any_hit": 18,
+            "recovered_gold_labels": 19
+          },
+          "at5": {
+            "known_any_hit": 19,
+            "recovered_gold_labels": 20
+          }
+        },
+        "tp": 2,
+        "uniform_top1": 0.09848484848484848,
+        "unknown": 0
+      }
+    }
+  },
+  "paired_top1": {
+    "all": {
+      "both_right": 9,
+      "both_wrong": 10,
+      "e5_only": 3,
+      "minilm_only": 4
+    },
+    "reference_certain": {
+      "both_right": 9,
+      "both_wrong": 8,
+      "e5_only": 3,
+      "minilm_only": 4
+    }
+  },
+  "script_counts": {
+    "cyrillic-only": 3,
+    "latin-only": 17,
+    "mixed-script": 10
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.21.4"
+  }
+}
