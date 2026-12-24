@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0d"><title>Likerx</title>
+<link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials"><link rel="icon" href="/icon192.png">
+<link rel="preload" as="font" type="font/ttf" href="/oswald.ttf" crossorigin><link rel="preload" as="font" type="font/ttf" href="/oswald-regular.ttf" crossorigin><link rel="stylesheet" href="/ui.css"></head><body>
+<header><div class="wrap bar">
+<button class="logo" onclick="route('home')" aria-label="Likerx — главная"><img src="/icon192.png" alt="">Likerx</button>
+<nav aria-label="Основное меню"></nav>
+<div class="commands"><button aria-label="Поиск" onclick="openFind()" data-icon="search"></button>
+<button class="import" aria-label="Импорт" onclick="importBox()" data-icon="plus"><span>Импорт</span></button>
+</div>
+</div></header>
+<div class="wrap body"><div id="title"></div>
+<div id="find" hidden><div class="searchline"><span data-icon="search"></span><input id="q" type="search" autocomplete="off" placeholder="Поиск" aria-label="Поисковый запрос"><button aria-label="Закрыть поиск" onclick="closeFind()" data-icon="close"></button></div><div id="scopes" class="tabs"></div></div>
+<main><p>Открываю библиотеку…</p></main>
+<div class="foot"><span id="demo">Демо-библиотека · </span>Тестовая версия Likerx</div></div>
+<dialog></dialog><div id="toast" role="status"></div>
+<script src="/import.js"></script><script src="/genres.js"></script><script src="/classify.js"></script><script src="/library.js"></script><script src="/app.js"></script><script src="/playback.js"></script><script src="/studio.js"></script><script src="/intake.js"></script><script src="/profile.js"></script>
+</body></html>
