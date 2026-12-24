@@ -20,3 +20,9 @@ Founder явно утвердил отдельный пользовательс�
 
 ## Воспроизведение build
 `ANDROID_JAR=/.../android.jar BUILD_TOOLS=/.../build-tools ECJ=/.../ecj.jar OUT_DIR=/... bash build.sh`. Для новой локальной подписи SHA изменится. Host check: `java -jar "$ECJ" -11 -d /tmp/lx-check src/lab/connect/shareinbox/LinkKey.java LinkKeyCheck.java && java -cp /tmp/lx-check lab.connect.shareinbox.LinkKeyCheck` (папка /tmp/lx-check должна существовать). Никаких APK в публичном repo, только исходники.
+
+
+### Физический результат 02:12
+
+**25.12.2026 02:12 МСК, физический Android:** Founder сообщил «Все гучи» и прислал числовой экран Share Inbox 0.2. PackageManager: SEND/MULTIPLE text да/да, video да/да (4/4 регистрация). Последний вход 02:11:45 SEND_MULTIPLE/text: 2 текста, URI 0, новых ссылок 1, дубли 1, пропущено 0, файлов 0. Библиотека 1, ссылок 1, short pending 0, media 0. Подтверждена реальная доставка группового системного Share Intent, локальная запись и дедуп exact-ID двух вариантов контрольной ссылки. Надпись «Открытие передано установленному TikTok» подтверждает package handoff, не само совпадение видео. На скрине не доказан вход непосредственно из TikTok ShareSheet, приём одиночного SEND и video payload (регистрация ≠ получение), сохранение после kill/reboot и short resolver; не выдавать 0 файлов за успешный video import. Этот flow дополнительный; P0 live auto likes/прямой video source остаются нерешёнными. Astra пока не задействовать.
+Скриншот содержит пользовательский интерфейс; в публичный GitHub сохранены только числовые наблюдения, без изображения, сессионных данных и личного списка.
