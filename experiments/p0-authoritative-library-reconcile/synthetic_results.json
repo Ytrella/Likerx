@@ -1,0 +1,359 @@
+{
+  "type": "synthetic only, not live provider data",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "architecture": "x86_64",
+  "page_cap": 256,
+  "runs": [
+    {
+      "n": 10,
+      "final_present": 10,
+      "rows_staged_at_end": 0,
+      "peak_process_mib": 15.0,
+      "pre_work_peak_process_mib": 14,
+      "sqlite_bytes": 69632,
+      "phases": {
+        "initial": {
+          "rows": 10,
+          "pages": 1,
+          "max_page_rows": 10,
+          "mode": "complete",
+          "added": 10,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.96,
+          "prepare_and_apply_ms": 1.59
+        },
+        "regional": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 1,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.3,
+          "prepare_and_apply_ms": 0.56
+        },
+        "regional_repeat": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 0,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.22,
+          "prepare_and_apply_ms": 0.49
+        },
+        "authoritative": {
+          "rows": 11,
+          "pages": 1,
+          "max_page_rows": 11,
+          "mode": "complete",
+          "added": 1,
+          "removed": 1,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.26,
+          "prepare_and_apply_ms": 0.51
+        },
+        "explicit_tombstone": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "delta",
+          "added": 0,
+          "removed": 1,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.18,
+          "prepare_and_apply_ms": 0.46
+        }
+      }
+    },
+    {
+      "n": 100,
+      "final_present": 91,
+      "rows_staged_at_end": 0,
+      "peak_process_mib": 15.0,
+      "pre_work_peak_process_mib": 14,
+      "sqlite_bytes": 98304,
+      "phases": {
+        "initial": {
+          "rows": 100,
+          "pages": 1,
+          "max_page_rows": 100,
+          "mode": "complete",
+          "added": 100,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 1.86,
+          "prepare_and_apply_ms": 2.66
+        },
+        "regional": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 1,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.59,
+          "prepare_and_apply_ms": 0.77
+        },
+        "regional_repeat": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 0,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.26,
+          "prepare_and_apply_ms": 0.84
+        },
+        "authoritative": {
+          "rows": 92,
+          "pages": 1,
+          "max_page_rows": 92,
+          "mode": "complete",
+          "added": 1,
+          "removed": 10,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 2.19,
+          "prepare_and_apply_ms": 2.4
+        },
+        "explicit_tombstone": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "delta",
+          "added": 0,
+          "removed": 1,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.51,
+          "prepare_and_apply_ms": 0.69
+        }
+      }
+    },
+    {
+      "n": 1000,
+      "final_present": 901,
+      "rows_staged_at_end": 0,
+      "peak_process_mib": 15.0,
+      "pre_work_peak_process_mib": 14,
+      "sqlite_bytes": 303104,
+      "phases": {
+        "initial": {
+          "rows": 1000,
+          "pages": 4,
+          "max_page_rows": 256,
+          "mode": "complete",
+          "added": 1000,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 9.37,
+          "prepare_and_apply_ms": 10.49
+        },
+        "regional": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 1,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.26,
+          "prepare_and_apply_ms": 0.48
+        },
+        "regional_repeat": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 0,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.21,
+          "prepare_and_apply_ms": 0.37
+        },
+        "authoritative": {
+          "rows": 902,
+          "pages": 4,
+          "max_page_rows": 256,
+          "mode": "complete",
+          "added": 1,
+          "removed": 100,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 7.13,
+          "prepare_and_apply_ms": 7.89
+        },
+        "explicit_tombstone": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "delta",
+          "added": 0,
+          "removed": 1,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 1.47,
+          "prepare_and_apply_ms": 1.66
+        }
+      }
+    },
+    {
+      "n": 25000,
+      "final_present": 22501,
+      "rows_staged_at_end": 0,
+      "peak_process_mib": 19.88,
+      "pre_work_peak_process_mib": 14,
+      "sqlite_bytes": 6066176,
+      "phases": {
+        "initial": {
+          "rows": 25000,
+          "pages": 98,
+          "max_page_rows": 256,
+          "mode": "complete",
+          "added": 25000,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 256.26,
+          "prepare_and_apply_ms": 273.24
+        },
+        "regional": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 1,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.34,
+          "prepare_and_apply_ms": 0.72
+        },
+        "regional_repeat": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 0,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.16,
+          "prepare_and_apply_ms": 0.32
+        },
+        "authoritative": {
+          "rows": 22502,
+          "pages": 88,
+          "max_page_rows": 256,
+          "mode": "complete",
+          "added": 1,
+          "removed": 2500,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 221.23,
+          "prepare_and_apply_ms": 235.13
+        },
+        "explicit_tombstone": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "delta",
+          "added": 0,
+          "removed": 1,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.34,
+          "prepare_and_apply_ms": 0.98
+        }
+      }
+    },
+    {
+      "n": 50000,
+      "final_present": 45001,
+      "rows_staged_at_end": 0,
+      "peak_process_mib": 21.0,
+      "pre_work_peak_process_mib": 14,
+      "sqlite_bytes": 12062720,
+      "phases": {
+        "initial": {
+          "rows": 50000,
+          "pages": 196,
+          "max_page_rows": 256,
+          "mode": "complete",
+          "added": 50000,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 502.31,
+          "prepare_and_apply_ms": 541.77
+        },
+        "regional": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 1,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.49,
+          "prepare_and_apply_ms": 0.92
+        },
+        "regional_repeat": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "partial",
+          "added": 0,
+          "removed": 0,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.3,
+          "prepare_and_apply_ms": 0.62
+        },
+        "authoritative": {
+          "rows": 45002,
+          "pages": 176,
+          "max_page_rows": 256,
+          "mode": "complete",
+          "added": 1,
+          "removed": 5000,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 436.47,
+          "prepare_and_apply_ms": 485.75
+        },
+        "explicit_tombstone": {
+          "rows": 1,
+          "pages": 1,
+          "max_page_rows": 1,
+          "mode": "delta",
+          "added": 0,
+          "removed": 1,
+          "absent_without_baseline": 0,
+          "history_new": 0,
+          "ingest_commit_ms": 0.22,
+          "prepare_and_apply_ms": 0.56
+        }
+      }
+    }
+  ]
+}

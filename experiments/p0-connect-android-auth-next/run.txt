@@ -1,0 +1,16 @@
+test_bounded_hold_and_int64 (test_receipt_gate.ReceiptTests.test_bounded_hold_and_int64) ... ok
+test_different_generation_does_not_inherit_data (test_receipt_gate.ReceiptTests.test_different_generation_does_not_inherit_data) ... ok
+test_documented_ready_without_subject_can_match_prior_receipt (test_receipt_gate.ReceiptTests.test_documented_ready_without_subject_can_match_prior_receipt) ... ok
+test_expiry_blocks_even_previously_queued (test_receipt_gate.ReceiptTests.test_expiry_blocks_even_previously_queued) ... ok
+test_forever_lost_response_never_recovered_by_guess (test_receipt_gate.ReceiptTests.test_forever_lost_response_never_recovered_by_guess) ... ok
+test_quarantine_times_out_no_false_notification (test_receipt_gate.ReceiptTests.test_quarantine_times_out_no_false_notification) ... ok
+test_region_approval_scope_and_sandbox_block (test_receipt_gate.ReceiptTests.test_region_approval_scope_and_sandbox_block) ... ok
+test_reopen_idempotency (test_receipt_gate.ReceiptTests.test_reopen_idempotency) ... ok
+test_reordered_delivery_requires_authoritative_receipt (test_receipt_gate.ReceiptTests.test_reordered_delivery_requires_authoritative_receipt) ... ok
+test_revoke_then_delayed_ready_or_response (test_receipt_gate.ReceiptTests.test_revoke_then_delayed_ready_or_response) ... ok
+test_wrong_app_or_subject (test_receipt_gate.ReceiptTests.test_wrong_app_or_subject) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.009s
+
+OK

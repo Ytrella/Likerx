@@ -1,0 +1,50 @@
+{
+  "evaluations": {
+    "external_control": {
+      "cold_lookups": 10,
+      "conflicting_source_ids": 0,
+      "fresh_receipts": {
+        "missing": 10
+      },
+      "n": 10,
+      "nonnull_from_editorial_source": {
+        "author": 0,
+        "canonical_url": 0,
+        "caption": 0,
+        "editorial_context": 0,
+        "media_ref": 0,
+        "published_at": 0,
+        "thumbnail_ref": 0,
+        "title": 0
+      },
+      "states": {
+        "unknown": 10
+      },
+      "warm_lookups": 0
+    },
+    "source_positive": {
+      "cold_lookups": 10,
+      "conflicting_source_ids": 0,
+      "fresh_receipts": {
+        "match": 10
+      },
+      "n": 10,
+      "nonnull_from_editorial_source": {
+        "author": 10,
+        "canonical_url": 10,
+        "caption": 0,
+        "editorial_context": 10,
+        "media_ref": 0,
+        "published_at": 0,
+        "thumbnail_ref": 0,
+        "title": 0
+      },
+      "states": {
+        "metadata_partial": 10
+      },
+      "warm_lookups": 0
+    }
+  },
+  "source_revision": "71439526",
+  "source_type": "published editorial catalog; NOT original captions; NO TikTok requests or media"
+}

@@ -1,0 +1,21 @@
+{
+  "revision": "5678f5371670cb3a89d5ebac499f131789803e36",
+  "scope": "offline synthetic parser characterization only",
+  "unique_posts_a_b": [
+    10,
+    10
+  ],
+  "positive_memberships_a_b": [
+    11,
+    12
+  ],
+  "new_favorite_memberships": 1,
+  "new_rows_after_flat_dedupe": 0,
+  "changed_first_winner_ids_if_groups_reordered": 1,
+  "txt_expected_likes": 1,
+  "txt_emitted_likes": 2,
+  "txt_spurious_likes": 1,
+  "assertions": "pass",
+  "tiktok_requests": 0,
+  "account_sessions": 0
+}

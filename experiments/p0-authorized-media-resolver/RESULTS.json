@@ -1,0 +1,36 @@
+{
+  "runtime": "3.12.16",
+  "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+  "test_summary": "Ran 18 tests in 0.368s",
+  "case_names": [
+    "test_active_replacement",
+    "test_active_revoke_and_clock_rollback",
+    "test_ambiguity_duplicates_and_mismatch",
+    "test_bad_keys_schema",
+    "test_missing_changed_symlink",
+    "test_no_filename_guess_or_cross_id_digest",
+    "test_one_actual_silent_fixture",
+    "test_owned_file_independent_of_online_absence",
+    "test_path_replacement_and_in_place_mutation",
+    "test_policy_is_not_decoder",
+    "test_scale",
+    "test_scopes_and_status",
+    "test_seek_and_concurrency",
+    "test_state_revoke_during_staging",
+    "test_strict_ids",
+    "test_type_untrusted_size_and_pause",
+    "test_unknown_time",
+    "test_untrusted_manifest_cannot_grant"
+  ],
+  "observations": [
+    "ACTUAL local technical file only: 937 bytes; offline ffprobe 1 video stream + ffmpeg 2 frames decoded to checksums; 0 audio; no TikTok post",
+    "SYNTHETIC manifest IDs 10 eligible slots 2 not eligible 8 file opens 0",
+    "SYNTHETIC manifest IDs 100 eligible slots 20 not eligible 80 file opens 0",
+    "SYNTHETIC manifest IDs 1000 eligible slots 200 not eligible 800 file opens 0"
+  ],
+  "scope": "host_only_synthetic_ids_and_self_generated_no_audio_fixture",
+  "tiktok_requests": 0,
+  "tiktok_files_acquired": 0,
+  "physical_android_run": false
+}

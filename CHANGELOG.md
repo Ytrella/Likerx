@@ -1,5 +1,19 @@
 # Журнал исследовательской ветки
 
+## 25.12.2026 · новый приоритет Connect — P0
+
+**Смена стратегии Founder/William 25.12.2026 00:26 МСК — имеет приоритет над прежними разделами:** Opus больше не участвует; Dot — главный исследователь Connect: P0 получение библиотеки лайков/избранного/коллекций/истории и P0 содержимое по ID, P1 надёжность/auth/фон/Android. Astra разрабатывает основное приложение. AI/OCR/ASR/semantic search временно остановлены, предыдущие результаты сохранены; не повторять старые тесты. [Актуальная AUTOMATION_MATRIX](AUTOMATION_MATRIX.md). Отдельного нового результата Opus в проверенных GitHub branches/ChatGPT history не найдено; прежний исторический v10 известен, но автоматический live импорт не подтверждён.
+
+- [Новый P0 content resolver](experiments/p0-content-resolver-module/REPORT.md): 14/14 локально. Реальный старый разрешённый cache по 10/100/1000/2475 ID: 8/31/31/31 metadata, captions 8/30/30/30, остальные unknown (не deleted); warm 0 source calls. Независимый пересчёт Dot совпал. Это не retrieval TikTok; все временные личные inputs удалены.
+- [Library reconciliation](experiments/p0-authoritative-library-reconcile/REPORT.md): 21/21, реальные локальные prefixes +10/+90/+900/+1475, повтор +0, снижение до 10 removed=0; synthetic 25k/50k, 25k reconcile 221ms/2500 removals, 50k 436ms/5000 removals, region change no removals, explicit tombstone exactly one, peak RSS 21MiB host. Actual user like/unlike event ещё не подтверждён.
+- [Auth/DPA receipt](experiments/p0-connect-android-auth-next/REPORT.md): 11/11 offline, ready payload может не содержать user_openid, match только ранее доверенная связка request_id + consent generation или точная create receipt; quarantine unmatched. Нет real auth, РФ gate остаётся закрыт. QR, Mini Apps не дают scope лайков.
+- [Sources](experiments/p0-content-acquisition-sources/REPORT.md): 23 exact public IDs PT editorial index, 10/10 source-positive и 0/10 independent public controls, 0 captions; не массовый TikTok provider. [Web index](experiments/p0-web-index/REPORT.md): tool domain non-retryable robots block, 10 public-key terms in 4 grouped calls, ни одного поля, stop; не масштабировать. Стандартный Brave API storage restrictions и $5/1k gross, Google new signups closed, Bing retired; no paid setup.
+- [File resolver](experiments/p0-authorized-media-resolver/REPORT.md) 18/18 host: exact ID + grant/hash/revoke/expiry/availability; 2 кадра собственного technical silent файла decoded offline. 10/100/1000 synthetic manifest classification без file opens; не реальный массовый media source. Android local playback ранее подтверждён; direct originals пока BLOCKED.
+
+- [Дополнительные проекты](experiments/p0-connect-alternative-library-next/REPORT.md): 8 OSS/public projects + 2 extensions, Lightpile claims favorites/named collections через запросы сайта, права для consumer Likerx РФ не подтверждены. JackB296 periodic own creator check ≠ лайки; Karakeep импорт Favorites JSON; FaveSave noncommercial. Upstream Tiktok-dl 7 frozen modules, synthetic characterization: 11→12 relation vs 10→10 per-ID dedup, перестановка секций меняет relation, Comments misparsed. Независимый повтор агента; не переносить этот код. Не запускать session automation без documented authority.
+
+**Вердикт:** готово для изолированных пилотов Astra: локальный источник/field evidence, reconciliation и conditional DPA safety gate, permission-scoped media binding. Не включать автоматический Connect или платный provider без фактического разрешённого source и успешных контрольных этапов. Следом продолжить новые разрешённые библиотечные источники/проектные анализы; 10→100→1k live только при доказанном допуске; все тесты с реальными архивами/фикстурами отделить от live. Main/dev не менялись.
+
 
 ## 25.12.2026 · физический ORT queue smoke/reopen
 

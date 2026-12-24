@@ -1,0 +1,24 @@
+{
+  "phase": "public search index tool probe; no TikTok requests",
+  "document_requests": 1,
+  "document_https_status": 200,
+  "source_revision": 30867562,
+  "document_sha256": "699b03cefadb385fa028952f519567679c6fe5a6076024fab850e1c973fe9630",
+  "distinct_public_ids": 95,
+  "sample_public_ids": 10,
+  "sample_id_digest": "e8d0d505f13b73196145477c77c89ecb66a2f0653fad825e90bf10a48ebbfb5f",
+  "search_tool_groups": [
+    3,
+    3,
+    3,
+    1
+  ],
+  "groups_with_domain_robots_non_retryable_error": 4,
+  "metadata_records_returned": 0,
+  "per_id_availability": "not assessed",
+  "expanded_100_or_1000": false,
+  "tiktok_network_requests_by_module": 0,
+  "owner_private_ids_sent": 0,
+  "paid_service_activated": false,
+  "status": "blocked_tool_domain_access"
+}

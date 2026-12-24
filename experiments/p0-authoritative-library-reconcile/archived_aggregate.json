@@ -1,0 +1,105 @@
+{
+  "source": "authorized local legacy archive; no network; partial only",
+  "distinct_ids_as_provided": 2475,
+  "date_semantics": "source_observed_at, timezone unspecified; not an event timestamp",
+  "rows": [
+    {
+      "prefix_rows": 10,
+      "likes": {
+        "observed_rows_in_prefix": 10,
+        "new": 10,
+        "last_known_present": 10
+      },
+      "favorites": {
+        "observed_rows_in_prefix": 0,
+        "new": 0,
+        "last_known_present": 0
+      },
+      "new_relations": 10,
+      "removed": 0,
+      "last_known_present": 10
+    },
+    {
+      "prefix_rows": 100,
+      "likes": {
+        "observed_rows_in_prefix": 74,
+        "new": 64,
+        "last_known_present": 74
+      },
+      "favorites": {
+        "observed_rows_in_prefix": 26,
+        "new": 26,
+        "last_known_present": 26
+      },
+      "new_relations": 90,
+      "removed": 0,
+      "last_known_present": 100
+    },
+    {
+      "prefix_rows": 1000,
+      "likes": {
+        "observed_rows_in_prefix": 974,
+        "new": 900,
+        "last_known_present": 974
+      },
+      "favorites": {
+        "observed_rows_in_prefix": 26,
+        "new": 0,
+        "last_known_present": 26
+      },
+      "new_relations": 900,
+      "removed": 0,
+      "last_known_present": 1000
+    },
+    {
+      "prefix_rows": 2475,
+      "likes": {
+        "observed_rows_in_prefix": 2449,
+        "new": 1475,
+        "last_known_present": 2449
+      },
+      "favorites": {
+        "observed_rows_in_prefix": 26,
+        "new": 0,
+        "last_known_present": 26
+      },
+      "new_relations": 1475,
+      "removed": 0,
+      "last_known_present": 2475
+    },
+    {
+      "prefix_rows": 2475,
+      "likes": {
+        "observed_rows_in_prefix": 2449,
+        "new": 0,
+        "last_known_present": 2449
+      },
+      "favorites": {
+        "observed_rows_in_prefix": 26,
+        "new": 0,
+        "last_known_present": 26
+      },
+      "new_relations": 0,
+      "removed": 0,
+      "last_known_present": 2475
+    },
+    {
+      "prefix_rows": 10,
+      "likes": {
+        "observed_rows_in_prefix": 10,
+        "new": 0,
+        "last_known_present": 2449
+      },
+      "favorites": {
+        "observed_rows_in_prefix": 0,
+        "new": 0,
+        "last_known_present": 26
+      },
+      "new_relations": 0,
+      "removed": 0,
+      "last_known_present": 2475
+    }
+  ],
+  "wall_ms": 162.99,
+  "personal_ids_emitted": 0
+}

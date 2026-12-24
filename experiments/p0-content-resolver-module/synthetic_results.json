@@ -1,0 +1,87 @@
+{
+  "type": "synthetic engineering fixtures only; no real posts or source availability inference",
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "arch": "x86_64",
+  "source_policy": "1 worker, two approved local inputs; zero pacing; fully synced per-item SQLite transactions",
+  "scale": [
+    {
+      "n": 10,
+      "attempts": 20,
+      "independent_sources": 2,
+      "synthetic_input_duplicates": 1,
+      "identical_source_duplicates": 1,
+      "checkpoint_committed_before_restart": 10,
+      "states": {
+        "metadata_partial": 8,
+        "link_only_unknown": 2
+      },
+      "field_nonnull": {
+        "canonical_url": 2,
+        "caption": 6,
+        "author": 2,
+        "title": 4,
+        "published_at": 0,
+        "thumbnail_ref": 0,
+        "media_ref": 0,
+        "editorial_context": 0
+      },
+      "cold_seconds": 0.004134,
+      "warm_seconds": 0.00135,
+      "warm_new_lookups": 0,
+      "sqlite_bytes": 40960
+    },
+    {
+      "n": 100,
+      "attempts": 200,
+      "independent_sources": 2,
+      "synthetic_input_duplicates": 10,
+      "identical_source_duplicates": 10,
+      "checkpoint_committed_before_restart": 100,
+      "states": {
+        "metadata_partial": 80,
+        "link_only_unknown": 20
+      },
+      "field_nonnull": {
+        "canonical_url": 20,
+        "caption": 60,
+        "author": 20,
+        "title": 40,
+        "published_at": 0,
+        "thumbnail_ref": 0,
+        "media_ref": 0,
+        "editorial_context": 0
+      },
+      "cold_seconds": 0.023316,
+      "warm_seconds": 0.003396,
+      "warm_new_lookups": 0,
+      "sqlite_bytes": 114688
+    },
+    {
+      "n": 1000,
+      "attempts": 2000,
+      "independent_sources": 2,
+      "synthetic_input_duplicates": 100,
+      "identical_source_duplicates": 100,
+      "checkpoint_committed_before_restart": 1000,
+      "states": {
+        "metadata_partial": 800,
+        "link_only_unknown": 200
+      },
+      "field_nonnull": {
+        "canonical_url": 200,
+        "caption": 600,
+        "author": 200,
+        "title": 400,
+        "published_at": 0,
+        "thumbnail_ref": 0,
+        "media_ref": 0,
+        "editorial_context": 0
+      },
+      "cold_seconds": 0.226573,
+      "warm_seconds": 0.035653,
+      "warm_new_lookups": 0,
+      "sqlite_bytes": 700416
+    }
+  ]
+}

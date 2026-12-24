@@ -1,0 +1,26 @@
+test_absent_never_seen_is_not_a_reported_unlike (test_reconcile.Cases.test_absent_never_seen_is_not_a_reported_unlike) ... ok
+test_conflicting_duplicate_checks (test_reconcile.Cases.test_conflicting_duplicate_checks) ... ok
+test_dates_must_match_source_kind_and_valid_calendar (test_reconcile.Cases.test_dates_must_match_source_kind_and_valid_calendar) ... ok
+test_digest_mismatch_and_truncation_cannot_remove (test_reconcile.Cases.test_digest_mismatch_and_truncation_cannot_remove) ... ok
+test_exact_id_never_number_and_leading_zeros (test_reconcile.Cases.test_exact_id_never_number_and_leading_zeros) ... ok
+test_expired_cursor_410_requires_fresh_revision (test_reconcile.Cases.test_expired_cursor_410_requires_fresh_revision) ... ok
+test_expiry_mid_finalize_rolls_back (test_reconcile.Cases.test_expiry_mid_finalize_rolls_back) ... ok
+test_history_is_per_watch_event_and_immutable (test_reconcile.Cases.test_history_is_per_watch_event_and_immutable) ... ok
+test_interrupted_restart_exact_cursor_and_same_page_replay (test_reconcile.Cases.test_interrupted_restart_exact_cursor_and_same_page_replay) ... ok
+test_kind_scope_isolation_collections_accounts_origins (test_reconcile.Cases.test_kind_scope_isolation_collections_accounts_origins) ... ok
+test_local_cli_demo_and_replay (test_reconcile.Cases.test_local_cli_demo_and_replay) ... ok
+test_network_stop_codes_no_unlike (test_reconcile.Cases.test_network_stop_codes_no_unlike) ... ok
+test_page_chain_missing_duplicate_mutation_cycle_cross_partition (test_reconcile.Cases.test_page_chain_missing_duplicate_mutation_cycle_cross_partition) ... ok
+test_partial_adds_no_invented_action_or_publication_date (test_reconcile.Cases.test_partial_adds_no_invented_action_or_publication_date) ... ok
+test_partial_regional_filtered_untrusted_no_absence (test_reconcile.Cases.test_partial_regional_filtered_untrusted_no_absence) ... ok
+test_permissions_do_not_come_from_source_revoke_purge (test_reconcile.Cases.test_permissions_do_not_come_from_source_revoke_purge) ... ok
+test_randomized_reference_trace (test_reconcile.Cases.test_randomized_reference_trace) ... ok
+test_result_compatible_with_existing_resolver (test_reconcile.Cases.test_result_compatible_with_existing_resolver) ... ok
+test_revocation_stops_stream_between_batches_and_within_batch (test_reconcile.Cases.test_revocation_stops_stream_between_batches_and_within_batch) ... ok
+test_stale_sequence_duplicate_revision_and_limits (test_reconcile.Cases.test_stale_sequence_duplicate_revision_and_limits) ... ok
+test_tombstones_need_origin_authority_and_contiguity (test_reconcile.Cases.test_tombstones_need_origin_authority_and_contiguity) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.344s
+
+OK

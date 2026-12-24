@@ -1,0 +1,48 @@
+{
+  "external_public_control": {
+    "field_counts": {
+      "author": 0,
+      "canonical_url": 0,
+      "creator_caption": 0,
+      "duration": 0,
+      "editorial_context": 0,
+      "hashtags": 0,
+      "media_ref": 0,
+      "preview_ref": 0,
+      "published_at_source_text": 0,
+      "subtitles": 0
+    },
+    "matched": 0,
+    "not_in_this_index": 10,
+    "requested_known_public_ids": 10
+  },
+  "index": {
+    "conflicting_ids_excluded": 0,
+    "distinct_eligible_rows": 23,
+    "rejected_missing_or_nonunique": 1,
+    "revision": "71439526",
+    "sha256": "574699ddfb982ef3023b15818254ee191d5547a76097898441566314c22c3afc",
+    "size_bytes": 190063,
+    "table_rows": 24
+  },
+  "media_requests": 0,
+  "platform_requests": 0,
+  "source_positive_control": {
+    "field_counts": {
+      "author": 10,
+      "canonical_url": 10,
+      "creator_caption": 0,
+      "duration": 0,
+      "editorial_context": 10,
+      "hashtags": 0,
+      "media_ref": 0,
+      "preview_ref": 0,
+      "published_at_source_text": 10,
+      "subtitles": 0
+    },
+    "matched": 10,
+    "not_in_this_index": 0,
+    "requested_known_public_ids": 10
+  },
+  "user_records_read": 0
+}
