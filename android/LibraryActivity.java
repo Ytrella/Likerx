@@ -57,7 +57,6 @@ public final class LibraryActivity extends Activity {
         if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&req.getUrl().toString().startsWith(HOME+"/connect/")&&
             req.getUrl().getPath().matches("/connect/(document|inbox(/[0-9a-f]{64})?)"))
           return source.document(req.getUrl().getPath());
-        if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&req.getUrl().toString().startsWith(HOME+"/public/")&&req.getUrl().getPath().matches("/public/[0-9]{5,24}"))return media.lookup(req.getUrl().getLastPathSegment());
         return serve(req.getUrl());
       }
       @Override public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail detail){
@@ -80,6 +79,11 @@ public final class LibraryActivity extends Activity {
       }
     });
     web.loadUrl(HOME+"/");
+  }
+  void deliver(int ticket,String json){
+    runOnUiThread(()->{
+      if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxAnswer&&window.lxAnswer("+ticket+","+org.json.JSONObject.quote(json)+")",null);
+    });
   }
   void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
   void connectEvent(String command){
@@ -174,7 +178,7 @@ public final class LibraryActivity extends Activity {
   @Override protected void onPause(){source.pause();if(web!=null)web.onPause();super.onPause();}
   @Override protected void onResume(){super.onResume();source.check();if(web!=null)web.onResume();}
   @Override protected void onDestroy(){
-    media.close();
+    media.shutdown();
     if(chooser!=null)chooser.onReceiveValue(null);
     writer.finish();
     if(web!=null){

@@ -1,5 +1,10 @@
 package app.likerx.local;
 import android.app.*;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.Player;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.VideoSize;
 import android.content.*;
 import android.net.Uri;
 import android.webkit.*;
@@ -65,6 +70,14 @@ public final class Publication {
         String raw=grants.read("video_"+id);
         if(raw!=null){show(id,Uri.parse(raw));return;}
       }catch(Exception e){host.toast("Привязка файла недоступна. Выбери видео заново");return;}
+      if(!online){
+        new AlertDialog.Builder(host).setTitle("Видео не привязано")
+          .setMessage("В библиотеке есть ссылка, но нет файла. Выбери видео на телефоне или открой оригинал.")
+          .setPositiveButton("В TikTok",(d,w)->external(link(id)))
+          .setNeutralButton("Мой файл",(d,w)->choose(id))
+          .setNegativeButton("Плеер TikTok",(d,w)->show(id,null)).show();
+        return;
+      }
       show(id,null);
     });
   }
@@ -75,15 +88,43 @@ public final class Publication {
       .setNegativeButton("Закрыть",null)
       .setNeutralButton("Мой файл",(d,w)->choose(id));
     if(file!=null){
-      VideoView v=new VideoView(host);
       FrameLayout frame=new FrameLayout(host);
-      frame.addView(v,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
-      MediaController control=new MediaController(host);v.setMediaController(control);
+      SurfaceView surface=new SurfaceView(host);
+      frame.addView(surface,new FrameLayout.LayoutParams(-1,-1,Gravity.CENTER));
+      TextView feedback=new TextView(host);feedback.setText("Открываю локальное видео…");
+      frame.addView(feedback);
       dialog=builder.setView(frame).create();
-      dialog.setOnDismissListener(d->v.stopPlayback());
       dialog.show();dialog.getWindow().setLayout(-1,-1);
-      v.setOnErrorListener((p,a,b)->{host.toast("Файл недоступен или формат не поддерживается. Выбери другой файл");return true;});
-      try{v.setVideoURI(file);v.start();}catch(RuntimeException e){host.toast("Нет доступа к видео. Выбери файл заново");}
+      try{
+        ExoPlayer exo=new ExoPlayer.Builder(host).build();
+        dialog.setOnDismissListener(d->exo.release());
+        exo.addListener(new Player.Listener(){
+          public void onRenderedFirstFrame(){feedback.setText("");}
+          public void onVideoSizeChanged(VideoSize size){
+            frame.post(()->{
+              if(size.height<=0||size.width<=0)return;
+              float scale=Math.min((float)frame.getWidth()/size.width,(float)frame.getHeight()/size.height);
+              if(scale>0)surface.setLayoutParams(new FrameLayout.LayoutParams((int)(scale*size.width),(int)(scale*size.height),Gravity.CENTER));
+            });
+          }
+          public void onPlayerError(PlaybackException e){feedback.setText("Media3 · "+e.getErrorCodeName()+" · Выбери файл заново");}
+        });
+        frame.setOnClickListener(v->{
+          if(exo.getPlaybackState()==Player.STATE_ENDED)exo.seekTo(0);
+          if(exo.isPlaying())exo.pause();else exo.play();
+        });
+        exo.setVideoSurfaceView(surface);
+        exo.setMediaItem(MediaItem.fromUri(file));
+        exo.prepare();exo.play();
+      }catch(RuntimeException|LinkageError error){
+        dialog.dismiss();
+        VideoView fallback=new VideoView(host);
+        dialog=builder.setView(fallback).create();
+        dialog.setOnDismissListener(d->fallback.stopPlayback());
+        dialog.show();dialog.getWindow().setLayout(-1,-1);
+        fallback.setVideoURI(file);fallback.start();
+        host.toast("Media3 не запустился. Системный плеер");
+      }
       return;
     }
     // Separate remote player. No app bridge, local resources or authentication.
@@ -93,7 +134,7 @@ public final class Publication {
     final String url="https://www.tiktok.com/player/v1/"+id+"?description=1&controls=1";
     TextView message=new TextView(host);message.setText("Загружаю плеер TikTok…");
     LinearLayout group=new LinearLayout(host);group.setOrientation(LinearLayout.VERTICAL);
-    group.addView(message);group.addView(player,new LinearLayout.LayoutParams(-1,0,1));
+    group.addView(message);group.addView(player,new LinearLayout.LayoutParams(-1,(int)(host.getResources().getDisplayMetrics().heightPixels*0.65f)));
     AlertDialog box=builder.setView(group).create();dialog=box;
     box.setOnDismissListener(d->{group.removeView(player);player.destroy();});
     player.setWebViewClient(new WebViewClient(){
@@ -143,36 +184,39 @@ public final class Publication {
     ByteArrayOutputStream out=new ByteArrayOutputStream();img.compress(Bitmap.CompressFormat.JPEG,76,out);img.recycle();
     return out.size()>74000?"":"data:image/jpeg;base64,"+Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP);
   }
-  synchronized WebResourceResponse lookup(String id){
+  private final java.util.concurrent.ExecutorService worker=java.util.concurrent.Executors.newSingleThreadExecutor();
+  void shutdown(){worker.shutdownNow();close();}
+  @JavascriptInterface public void inspect(String id,int ticket){
+    if(valid(id)&&!worker.isShutdown())worker.execute(()->host.deliver(ticket,lookup(id)));
+  }
+  private String lookup(String id){
     JSONObject answer=new JSONObject();
+    String stage="page";
     try{
       long now=System.currentTimeMillis();
-      if(!valid(id)||now<limits.getLong("next",0))throw new IOException("pause");
-      limits.edit().putLong("next",now+2000).apply();
-      JSONObject detail=null;
-      try{
-        String raw=new String(read("https://www.tiktok.com/@/video/"+id+"/",2500000),StandardCharsets.UTF_8);
-        detail=PublicData.parse(raw,id);
-      }catch(IOException e){throw e;}catch(Exception ignored){}
-      if(detail==null){
-      JSONObject x=new JSONObject(new String(read("https://www.tiktok.com/oembed?url="+URLEncoder.encode(link(id),"UTF-8"),180000),StandardCharsets.UTF_8));
-      if(!id.equals(x.optString("embed_product_id"))&&!x.optString("html").contains("data-video-id=\""+id+"\""))throw new IOException("id");
-      answer.put("id",id);answer.put("caption",x.optString("title",""));
-      String author=Uri.parse(x.optString("author_url")).getLastPathSegment();
-      answer.put("author",author!=null&&author.startsWith("@")?author.substring(1):x.optString("author_name",""));
-        answer.put("thumbnail_url",x.optString("thumbnail_url"));
-      }else answer=detail;
+      if(now<limits.getLong("next",0))return answer.put("id",id).put("error","pause").put("until",limits.getLong("next",0)).toString();
+      limits.edit().putLong("next",now+12000).apply();
+      String raw=new String(read("https://www.tiktok.com/@/video/"+id+"/",2500000),StandardCharsets.UTF_8);
+      stage="parse";
+      JSONObject detail=PublicData.parse(raw,id);
+      if(detail==null)return answer.put("id",id).put("state","temporary").put("error","no_public_data").toString();
+      answer=detail;
       String image=answer.optString("thumbnail_url");
       answer.remove("thumbnail_url");
-      try{answer.put("cover",cover(image));}catch(Exception e){
-        if("HTTP 429".equals(e.getMessage())||"HTTP 403".equals(e.getMessage()))limits.edit().putLong("next",System.currentTimeMillis()+900000).apply();
-      }
+      stage="cover";
+      if(!image.isEmpty())answer.put("cover",cover(image));
     }catch(Exception e){
       String msg=String.valueOf(e.getMessage());
-      if(msg.equals("HTTP 429")||msg.equals("HTTP 403"))limits.edit().putLong("next",System.currentTimeMillis()+900000).apply();
-      try{answer.put("error",msg.matches("HTTP [0-9]{3}|pause|id")?msg:"network");}catch(Exception ignored){}
+      long until=0;
+      if(msg.equals("HTTP 429")||msg.equals("HTTP 403")||msg.equals("HTTP 401")){
+        until=System.currentTimeMillis()+900000;
+        limits.edit().putLong("next",until).apply();
+      }
+      try{
+        if(!answer.has("state"))answer.put("state",e instanceof IOException&&!msg.startsWith("HTTP")&&!stage.equals("parse")?"network":"temporary");
+        answer.put("id",id).put("error",stage+" · "+(msg.matches("HTTP [0-9]{3}|id")?msg:e.getClass().getSimpleName())).put("until",until);
+      }catch(Exception ignored){}
     }
-    return new WebResourceResponse("application/json","UTF-8",200,"OK",Collections.singletonMap("Cache-Control","no-store"),
-      new ByteArrayInputStream(answer.toString().getBytes(StandardCharsets.UTF_8)));
+    return answer.toString();
   }
 }

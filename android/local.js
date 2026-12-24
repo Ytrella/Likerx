@@ -29,6 +29,7 @@ async function saveBackup(blob,name){
 }
 function localBack(){
  if(dlg.open)dlg.close()
+ else if(page===-20)libTab(1)
  else if(searchMode)closeFind()
  else if(page!==sections.library)route('library')
  else return false
@@ -56,36 +57,11 @@ function localBack(){
    const image=coverUrl(r.cover)
    modal('Публикация',(image.startsWith('data:')?'<img style="max-height:30vh;max-width:100%;object-fit:contain" src="'+image+'">':'')+
     '<p>'+esc(info)+'</p>'+(r.title||r.folder===0?'<h2>'+esc(originalTitle(r))+'</h2>':'')+
-    '<p>'+esc(r.caption||(numeric(r)?'В выгрузке нет описания. Можно запросить его у TikTok.':'Короткая ссылка без ID. Открой оригинал в TikTok.'))+'</p>'+
-    controls(i)+(numeric(r)?'<div class=tools>'+action('detailsFor('+i+')','Данные из TikTok')+action('Publication.play(records['+i+'].id,true)','Плеер TikTok')+'</div>':'')+
-    '<p id=lookup role=status>'+esc(note)+'</p>'+action('folderEditor('+i+','+j+')',cats[r.folder]||'Выбрать папку')+
-    (r.caption&&!r.locked&&r.folder<0?action('suggest('+i+')','Разобрать подпись'):'')+localMembership(i)+
+    '<p>'+esc(r.caption||(numeric(r)?'Описание пока недоступно.':'Короткая ссылка без ID. Открой оригинал в TikTok.'))+'</p>'+
+    controls(i)+(numeric(r)?'<div class=tools>'+action('detailsFor('+i+')','Проверить снова')+action('Publication.play(records['+i+'].id,true)','Плеер TikTok')+'</div>':'')+
+    '<p id=lookup data-post="'+esc(r.id)+'" role=status>'+esc(note||publicStatus(r))+'</p>'+action('folderEditor('+i+','+j+')',cats[r.folder]||'Выбрать папку')+
+    (r.caption&&!r.locked&&r.folder<0&&!lxHidden(r)?action('suggest('+i+')','Разобрать подпись'):'')+localMembership(i)+
     '<small>'+esc(r.id)+'</small>')
- }
- window.detailsFor=async i=>{
-   const r=records[i],status=$('#lookup')
-   if(!r||!status||status.dataset.busy)return
-   status.dataset.busy='1';status.textContent='Запрашиваю данные выбранной публикации…'
-   try{
-     const response=await fetch('/public/'+r.id,{cache:'no-store',credentials:'omit'})
-     const data=await response.json()
-     if(data.error){
-       status.textContent=({pause:'Пауза между запросами. После ограничения TikTok подожди 15 минут.',id:'ID в ответе отличается. Данные не сохранены.',network:'Не удалось получить публичную страницу. Проверь соединение и доступность TikTok.'})[data.error]||'TikTok вернул '+data.error+'. Открой оригинал для проверки.'
-       return
-     }
-     if(data.id!==r.id)throw Error()
-     const idx=records.findIndex(x=>x.id===r.id)
-     if(idx<0)return
-     const next={...records[idx]}
-     if(data.caption)next.caption=chars(data.caption,2000)
-     if(data.author)next.author=chars(data.author,100)
-     if(data.duration>0)next.duration=data.duration
-     if(coverUrl(data.cover).startsWith('data:')){next.cover=data.cover;next.coverDeferred=false}
-     try{await updateRow(idx,next)}catch{status.textContent='Не удалось сохранить данные. Проверь свободное место.';return}
-     if(status.isConnected)edit(idx,0,[!next.caption?'TikTok не вернул подпись.':'',!next.cover?'Обложка недоступна.':''].join(' ').trim()||'Данные сохранены')
-     render()
-   }catch{status.textContent='Не получен ответ с совпадающим ID. Карточка сохранена без изменений.'}
-   finally{delete status.dataset.busy}
  }
  window.suggest=async i=>{
    const row=records[i]
@@ -96,7 +72,7 @@ function localBack(){
  }
  sortBox=async i=>{
    if(i!=null)return edit(i)
-   const picks=records.map((r,n)=>r.caption&&!r.locked&&r.folder<0?n:-1).filter(n=>n>=0)
+   const picks=records.map((r,n)=>r.caption&&!r.locked&&r.folder<0&&!lxHidden(r)?n:-1).filter(n=>n>=0)
    if(!picks.length)return modal('Разбор по подписям','<p>В очереди пока нет описаний. Открой публикацию и нажми «Данные из TikTok».</p>')
    let count=0
    try{
@@ -116,7 +92,7 @@ function localBack(){
  drawScreen=()=>{
    base()
    if(page===-15&&!searchMode){
-     const rows=records.flatMap((r,i)=>r.sources?.favorite!=null?[i]:[])
+     const rows=records.flatMap((r,i)=>r.sources?.favorite!=null&&!lxHidden(r)?[i]:[])
      if(rows.length){
        const bar=main.querySelector('.tabs')
        if(bar){

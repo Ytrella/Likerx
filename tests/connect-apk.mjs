@@ -9,22 +9,29 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const [apk,...args]=process.argv.slice(2)
-const folder=args.includes('--folder'),archive=args.find(x=>x!=='--folder')
+const pilot=args[0]==='--pilot'?args[1]:null
+const folder=args.includes('--folder'),archive=pilot?null:args.find(x=>x!=='--folder')
 const root='https://appassets.androidplatform.net'
 const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
 const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:8000000})
 const assets=new Map(execFileSync('unzip',['-Z1',apk],{encoding:'utf8'}).split('\n')
  .filter(p=>p.startsWith('assets/')).map(p=>[p.slice(7),zip(p)]))
 for(const path of ['engine','bridge','dot-contract','file-source'])assert.ok(assets.get(path+'.js').equals(readFileSync('connect/'+path+'.js')))
-for(const name of ['library.js','ui.css','studio.js'])assert.ok(assets.get(name).equals(readFileSync('public/'+name)))
-assert.ok(assets.get('app.js').toString()===readFileSync('public/app.js','utf8').replace('let page=-10,','let page=-3,'))
+for(const name of ['library.js','ui.css','studio.js','app.js']){
+ let expected=readFileSync('public/'+name,'utf8').replace('let page=-10,','let page=-3,')
+ if(name==='library.js')expected=expected.replace('const r=records[i]\n','const r=records[i]\n   if(globalThis.lxHidden?.(r))continue\n')
+ expected=expected.replace('for(const r of records){if(r.folder','for(const r of records){if(globalThis.lxHidden?.(r))continue;if(r.folder')
+   .replace('records.filter(r=>r.folder<0)','records.filter(r=>r.folder<0&&!globalThis.lxHidden?.(r))')
+ assert.ok(assets.get(name).toString()===expected,name)
+}
+assert.ok(assets.get('availability.js').equals(readFileSync('android/availability.js')))
 assert.ok(assets.get('intake.js').toString()===readFileSync('public/intake.js','utf8').replaceAll('demo=!records.length','demo=false'))
 assert.ok(assets.get('connect.js').equals(readFileSync('android/connect.js')))
 assert.ok(![...assets.keys()].some(p=>/\.json$|\.zip$|fixture|benchmark|\.p12$|tests\//.test(p)))
 const dex=zip('classes.dex')
 for(const name of ['Lapp/likerx/local/LibraryActivity;','Lapp/likerx/local/DocumentSource;','Lapp/likerx/local/GrantStore;','onRenderProcessGone','AndroidKeyStore'])assert.ok(dex.includes(name))
 const link=n=>'https://www.tiktok.com/share/video/'+(7000000000000000000n+BigInt(n))+'/'
-let body=archive?readFileSync(archive):Buffer.from(JSON.stringify({
+let body=pilot?Buffer.alloc(0):archive?readFileSync(archive):Buffer.from(JSON.stringify({
  'Like List':Array.from({length:2050},(_,i)=>link(i)),'Favorite Videos':[link(2050)]
 }))
 const files=new Map()
@@ -139,6 +146,12 @@ async function upgradeTest(){
  await ctx.close();ctx=null
  assets.clear();for(const [k,v] of current)assets.set(k,v)
  p=await open(123)
+ await p.evaluate(()=>{
+   Publication.inspect=async(id,ticket)=>{
+     const data=await fetch('/public/'+id).then(r=>r.json())
+     lxAnswer(ticket,JSON.stringify({...data,state:'available'}))
+   }
+ })
  await finished(p)
  assert.ok(await p.evaluate(()=>records.length===2475&&state().topic===1&&state().lists[0].sources[0]===records[0].id&&records[0].locked))
  for(const name of ['home','feed','learn','profile','library'])await p.evaluate(name=>route(name),name)
@@ -150,18 +163,50 @@ async function upgradeTest(){
  await button('В TikTok').click()
  await button('Мой файл').click()
  assert.ok(await p.evaluate(()=>calls.length===3&&calls[0][1]===records[0].id&&calls[1][1]===records[0].url&&calls[2][1]===records[0].id))
- await button('Данные из TikTok').click()
+ await p.evaluate(()=>{window.delta+=20000})
+ await button('Проверить снова').click()
  await p.waitForFunction(()=>records[0].author&&records[0].cover)
  await p.evaluate(()=>edit(1))
- await button('Данные из TikTok').click()
+ await p.evaluate(()=>{window.delta+=20000})
+ await button('Проверить снова').click()
  await p.waitForFunction(()=>records[1].caption?.length>0)
  await p.reload();await p.waitForFunction(()=>loaded)
  assert.ok(await p.evaluate(()=>records[1].caption.length>0&&records[0].folder===4&&records[0].title==='Manual'&&records[0].cover.startsWith('data:image')&&state().lists.length===1))
  assert.equal(errors+outside,0)
- console.log('PASS 0.4 -> 0.5 real ZIP, 2475 rows, 26 favorites, 5 routes, controls, 2 metadata responses, persisted edits/profile')
+ console.log('PASS upgrade with offline bridge real ZIP, 2475 rows, 26 favorites, 5 routes, controls, 2 metadata responses, persisted edits/profile')
 }
 try{
- if(upgrade>=0)await upgradeTest()
+ if(pilot){
+   const read=name=>JSON.parse(readFileSync(join(pilot,name)))
+   const p=await open(0)
+   await p.evaluate(async ({rows,data})=>{
+     records=(await storage.importRows(rows)).rows
+     demo=false
+     render()
+     window.tested=[]
+     const later=window.setTimeout
+     window.setTimeout=(fn,ms,...a)=>later(fn,ms>=1500&&ms<30000?30:ms,...a)
+     Publication.inspect=(id,ticket)=>{
+       tested.push(id)
+       window.delta+=20000
+       const answer=data.find(d=>d.id===id)||{id,state:'unchecked'}
+       later(()=>window.lxAnswer(ticket,JSON.stringify(answer)),0)
+     }
+     window.lxSchedule()
+   },{rows:read('rows'),data:read('data')})
+   await p.waitForFunction(()=>records.filter(r=>r.availability).length===10)
+   assert.deepEqual(await p.evaluate(()=>[tested.length,new Set(tested).size]),[10,10])
+   await p.reload()
+   await p.waitForFunction(()=>loaded)
+   const counts=await p.evaluate(async()=>{
+     const x=(await storage.snapshot()).rows
+     unavailable()
+     return [x.length,selectRows(records,-3).length,main.querySelectorAll('.item').length,x.map(r=>r.availability.state).sort()]
+   })
+   assert.deepEqual(counts,[10,7,3,[...Array(4).fill('available'),'missing','private','private',...Array(3).fill('unchecked')]])
+   assert.equal(errors+outside,0)
+   console.log('Offline bridge replay, restart, stored/visible/hidden',counts)
+ }else if(upgrade>=0)await upgradeTest()
  else if(folder)await folderTest()
  else{
  let p=await open(0)

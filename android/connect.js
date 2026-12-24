@@ -39,7 +39,7 @@
    const copy=await storage.snapshot()
    if(dlg.open)return
    dirty=false
-   records=copy.rows;demo=false;$('#demo').hidden=true
+   records=copy.rows;window.lxSchedule?.();demo=false;$('#demo').hidden=true
    render()
  }
  async function pulse(show=false){
