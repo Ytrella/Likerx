@@ -16,5 +16,5 @@
 ## Дополнения 24.12.2026
 
 - Не переносить сессию Firefox Android в APK: стандартный native messaging отсутствует, встроенный GeckoView самостоятельный. Не использовать publication-time cursor для обнаружения новых лайков; при двух снимках не выводить факт промежуточного unlike/re-like. [Исследование](../research/P0_AUTHORIZED_SOURCES_AND_GECKO.md).
-- Разделить метаданные и локальную медиапривязку; не создавать массовый downloader и не трактовать share URL как медиафайл. Проверка [Media Lab](../experiments/media-probe-v01/README.md) до внедрения, [P2](../specs/P2_MEDIA_TASK.md).
+- Разделить метаданные и локальную медиапривязку; не создавать массовый downloader и не трактовать share URL как медиафайл. Базовое отображение движущегося локального видео подтверждено [физическим тестом](../experiments/media-probe-v01/PHYSICAL_TEST.md), дополнительные проверки SAF и Media3 — [P2](../specs/P2_MEDIA_TASK.md).
 - Сначала exact int8 scan + FTS, не ANN и не сервер по одному x86 эксперименту; выбор алгоритма после ARM и реальной разметки. [Измерения](../experiments/p3-scale/REPORT.md).

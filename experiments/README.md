@@ -44,5 +44,5 @@ CHROMIUM_BIN=/path/to/chrome-headless-shell python3 experiments/webview-v02/test
 ## Следующий независимый цикл
 
 - [Snapshot semantics](snapshot-semantics/check_snapshot_semantics.py): 3/3 локальных контрпримера, почему cursor публикации и два снапшота не дают журнал лайков.
-- [Media Lab](media-probe-v01/README.md): 13/13 маршрутизация, 6/6 static; физический Android ожидается.
+- [Media Lab](media-probe-v01/README.md): 13/13 маршрутизация, 6/6 static; [движущееся видео на Android подтверждено](media-probe-v01/PHYSICAL_TEST.md), SAF persistence и Share ожидаются.
 - [P3 scale](p3-scale/REPORT.md): исходники/метрики x86, 25k и 100k синтетических записей, smoke 3/3; повтор чисел подтверждён, ARM/реальные эмбеддинги ещё не проверены.
