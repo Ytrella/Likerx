@@ -1,3 +1,5 @@
+> **Корректировка 21:19:** Opus — Connect/автоматизация, Dot — metadata, AI, OCR/ASR/search и Android. WebView закрыт. Новый этап и результаты в [WILLIAM_REPORT.md](WILLIAM_REPORT.md). Приоритет Dot: publisher metadata с проверенным точным совпадением → ARM-инференс → OCR/ASR/семантический индекс → передача Astra.
+
 # Likerx · порядок следующих проверок
 
 | Шаг и статус | Следующее действие | Условие перехода |
@@ -30,3 +32,7 @@
 - **P0:** разрешённый автоматический импорт лайков, воспроизводимый Android-эксперимент, разрешённые оригиналы и согласованный интерфейс интеграции. Не переходить к полному Connect до подтверждения.
 - **P1 (отложено до P0, кроме независимого локального пилота):** инкрементальная синхронизация, избранное и коллекции, метаданные, защищённый локальный кеш разрешённых файлов, OCR/ASR/визуально-текстовая классификация, семантический поиск, пользовательское исправление категорий. Цель охвата классификации продукта ≥90% на валидной выборке; ранний пилот не доказывает её.
 - **P2 (отложено):** оптимизация, расчёт себестоимости 1k/10k/100k записей, Beta, монетизация и публичный выпуск. Не покупать серверы и не менять визуал раньше доказательства P0.
+
+- Новый [контракт L0–L5](experiments/p2-enrichment-contract/REPORT.md), [publisher metadata](experiments/publisher-metadata-proof/REPORT.md), [расширенный текст](experiments/p2-expanded-text/REPORT.md), [ASR](experiments/p2-asr/REPORT.md), [OCR](experiments/p2-ocr-real/REPORT.md), [hybrid scale](experiments/p2-hybrid-scale/REPORT.md), [AI Android](experiments/p2-android-ai/REPORT.md), [Archive Android](experiments/p0-archive-android/REPORT.md). Физический запуск AI v0.1 не прошёл; проверить причину отдельно.
+
+**21:30 МСК, AI Lab v0.2:** найдена проверяемая причина старта v0.1: manifest ссылался на отсутствующий в DEX launcher (`lab.likerx.aibench.LabActivity` вместо `lab.likerx.ai.LabActivity`). [Исправленный APK и регрессионный протокол](experiments/p2-android-ai-startup/REPORT.md) — старый check exit 1, v0.2 exit 0, подпись v2/v3 проверена; отдельный package, физическое открытие/ORT ещё не подтверждено.

@@ -54,3 +54,15 @@ CHROMIUM_BIN=/path/to/chrome-headless-shell python3 experiments/webview-v02/test
 - [Archive Inbox](archive-inbox/REPORT.md): 28 host-тестов уже доставленного файла; Android не измерен.
 - [Text](p2-text-benchmark/REPORT.md): четыре алгоритма, RU/EN synthetic x86.
 - [OCR](p2-ocr-bench/REPORT.md): Tesseract 3 конфигурации, синтетические карточки, x86.
+
+## 21:18 · новые стенды
+- [publisher-metadata-proof](publisher-metadata-proof/REPORT.md)
+- [p0-archive-android](p0-archive-android/REPORT.md)
+- [p2-expanded-text](p2-expanded-text/REPORT.md)
+- [p2-android-ai](p2-android-ai/REPORT.md)
+- [p2-asr](p2-asr/REPORT.md)
+- [p2-enrichment-contract](p2-enrichment-contract/REPORT.md)
+- [p2-hybrid-scale](p2-hybrid-scale/REPORT.md)
+- [p2-ocr-real](p2-ocr-real/REPORT.md)
+
+- [AI Lab startup regression](p2-android-ai-startup/REPORT.md) — конкретная ошибка manifest/DEX, v0.2 собран; физический запуск ждём.

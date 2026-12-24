@@ -1,0 +1,5065 @@
+[
+ {
+  "id": "M:ru:12267",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "ca13a99023910e77d596a4a3991f4355e9a3f353056444ed888ea3461c4f0db6"
+ },
+ {
+  "id": "M:ru:12711",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "3cc11cdf3266b7804e07be3f6a1e716702d29db2535f57ac5ed75f29622c75cf"
+ },
+ {
+  "id": "M:ru:12307",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "68e914ad002329edf620cf18ebb210c8e16814b6e506b1961b392df40ab0cff4"
+ },
+ {
+  "id": "M:ru:12740",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "f6ba8313c098ade1d26efc0b7a007a01627c1bc9fe570aa68d45155247ec9863"
+ },
+ {
+  "id": "M:ru:12680",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "5c9c35bd84698f114e97e2ce070b34ffc2a588fd58dbc10ba54d597563614085"
+ },
+ {
+  "id": "M:ru:12674",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "15c32486f81acd8228a55288051ef40dda54bcfee414afcbd3fc0084050804c7"
+ },
+ {
+  "id": "M:ru:7699",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "0f1e9f9dd81f47ccc895fd2bec90618d98a324312713991ca5f951097119c233"
+ },
+ {
+  "id": "M:ru:9013",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "c01250109a329ce9d2339ee7a136bba6e93daf74b9b447bbd357555f4e32e30a"
+ },
+ {
+  "id": "M:ru:9065",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "1195e07cafe71a933e1fdc3f3236cf3229fde1b6a77dd124c1f1b2c615033d7a"
+ },
+ {
+  "id": "M:ru:8311",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "533c1120dcf903412a0b988c3cfc105a534e2776bdcf4c61a1b86522b1adcc35"
+ },
+ {
+  "id": "M:ru:8487",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "e1713110a53da85482dfc8c70e74258dd34dffa757af481702d338b7c4bf4733"
+ },
+ {
+  "id": "M:ru:8127",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "ca61c5a46854a268adf1ee51ce00d9f45d1caf93b74a293b6f7961c1e64f0b42"
+ },
+ {
+  "id": "M:ru:532",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "777259b1e44a22255add36834b6264c3cb7dc6f6c3ec19bafde271ec7d26a544"
+ },
+ {
+  "id": "M:ru:3602",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "a765067fed8380ec730215348b872cb6278c90fa8ad3e79fc111468a6f9eec1b"
+ },
+ {
+  "id": "M:ru:3868",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "6a1a3014cdaf4ee154a7c12bb9a74e0e7c77effbac52a032b670098e47e621ad"
+ },
+ {
+  "id": "M:ru:1664",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "28e008872692ad03f3e03545fdf63f8c5717d0f737d81287a45ec57dd99369d3"
+ },
+ {
+  "id": "M:ru:682",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "54fdedc1b5d00fddcc76d14837cfaae36340cbea72560e69bde235b3c297b90b"
+ },
+ {
+  "id": "M:ru:6265",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "2ea2d2b68dc0318f92281d5b86437fba73b25dbc5e123a20bbc39231db0565af"
+ },
+ {
+  "id": "M:ru:15761",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "97117fca75f2822b69a897940c4b186b67eba83c693a7be30e900703d0205a01"
+ },
+ {
+  "id": "M:ru:15867",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "85e0f2ee9520e8c610109eecfda3cb3b4337492f7710edfa9b14edce727f95a9"
+ },
+ {
+  "id": "M:ru:16303",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "e2ae727182521718a5b177064e39022d95682d98b616f7d3a1dcc85f5b384906"
+ },
+ {
+  "id": "M:ru:17037",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "779da9953a179e19b299411b2f640b07fdc6a4fe8666c7a6918cd2aee506b3ed"
+ },
+ {
+  "id": "M:ru:8101",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "bc5c1ef28c0b16300125078358b9f839fa7c7b6e7f2700bf6027e41a776aef19"
+ },
+ {
+  "id": "M:ru:16078",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "f078391b6b30abbcf04e34ded4a87fe0ac63935c6329fc625dce54b4a9a9b691"
+ },
+ {
+  "id": "M:ru:1805",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "42d4d5acf4d8d50c98f15cbc2d2b7dd4417876d86cb39dded39b5da58c421824"
+ },
+ {
+  "id": "M:ru:415",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "51661cb57aa3534c4e7285070426f09ca09318b653d8aa248204313ab253830a"
+ },
+ {
+  "id": "M:ru:5064",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "f309647b12acf2d16f15ee6ff0ab232147bf86a341f3efff9cad614a0d127f62"
+ },
+ {
+  "id": "M:ru:2118",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "419985d5798e585f7ff984ee5f8a897bd31f1c6b91fcc96ac04cb91d956d554c"
+ },
+ {
+  "id": "M:ru:5728",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "fad8e70a885dc228f8907c5f6cf2d57599fb9f5978d1b4343a15ed917e57aa21"
+ },
+ {
+  "id": "M:ru:2599",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "7cd6173f8cb9d3816c438696be98e75c232e9fef27b62abfc466ba6f1b384488"
+ },
+ {
+  "id": "M:ru:3589",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "e14047664c07257a59f6380191ce264fe8a533a62a794ece4f5510ca02c26d1c"
+ },
+ {
+  "id": "M:ru:5461",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "95f4d0c72d8ce1a1e60868b795c5e1f77c40170a31c41fd9b16c842f9bf18fb5"
+ },
+ {
+  "id": "M:ru:4623",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "be5e01fac1deafef628680c9ad8544c3640038f4c0692a45e69022218dad8628"
+ },
+ {
+  "id": "M:ru:2157",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "14de922244ea253e2e28a363c39c24ae22d4595c50e0951cc87a7fbc1b7425f7"
+ },
+ {
+  "id": "M:ru:2514",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "fce97f8a017e4904074f2e3d88bcb8241b0565bf8fcc76c98760f4ce86342836"
+ },
+ {
+  "id": "M:ru:3665",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "4e33480530f924c9f8b841a9d187279dde4c04224cbda24c8440118d7cfee048"
+ },
+ {
+  "id": "M:ru:10162",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "0761e41c226d2cc1a417498bd3f369a0b5151bc967eb914412573badf82c1504"
+ },
+ {
+  "id": "M:ru:10058",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "be146f36b281e702554fabde37cc71280261b6e94ef46be1fb51feedacfcb191"
+ },
+ {
+  "id": "M:ru:10157",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "ffc4e3fc64881f32f4c05659a574a033c70550428f21084fea23deaaa39eb61c"
+ },
+ {
+  "id": "M:ru:10242",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "0401587fdb1a4c0908a5d5f15ec1dff6c60f225f7ab20552796fadd0bd3a885d"
+ },
+ {
+  "id": "M:ru:10110",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "aed4e58156f8d15ef59f7c650de8b537865583929224606939b3881e25ed46dd"
+ },
+ {
+  "id": "M:ru:10017",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "713a4922ad51dc14c312668e235d09f1fb42b5a6a896bab820eede25bef8cf7e"
+ },
+ {
+  "id": "M:ru:13275",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "54078f995c2d3e7e54aa31eb6224a7d460e22516a4354bcdd26a333a67684817"
+ },
+ {
+  "id": "M:ru:6198",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "78f57c224bd5f4d8468ae7ce31872e48a54cfab8ab7c0ac00d7166d8e6cd434c"
+ },
+ {
+  "id": "M:ru:4519",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "dc0ed5137527ddca3f7c25c10ff41a06e23e44b93859023e693343b1de339ea3"
+ },
+ {
+  "id": "M:ru:4582",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "b811f779bd27198f92da1c3d96676d169542d54b2c71cce44832e324a6536b1a"
+ },
+ {
+  "id": "M:ru:11212",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "44a8da27287112fbec3bbe845cfe4ec19d49f0a936f1c60680a499e89dbe36ac"
+ },
+ {
+  "id": "M:ru:10457",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "9ec326132773b32adca075f89baf2b850141df192d4e57ce74efb86da9adc196"
+ },
+ {
+  "id": "M:ru:15171",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "6838b67e10a9f523d4285251eaaae78ff96123ae639a3e04b5d7dd1ae2939e0f"
+ },
+ {
+  "id": "M:ru:15265",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "eaf8a108e425364c8257ba0ce13eb731edbd00a1e1004beb94024b271318e89c"
+ },
+ {
+  "id": "M:en:12318",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "fb010673330fda99dc27de3f639744fa20f69d6edd47157c88a5d5a94455d441"
+ },
+ {
+  "id": "M:en:12554",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "eb34806bd396570d3ed8972c7d24341bd96a871990435b8c7925c74d7bc325f8"
+ },
+ {
+  "id": "M:en:12358",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "6bca29247ba6aefb95cf90ec72a0c9b8c6cb1c01bda1e7d1736f30515924b44e"
+ },
+ {
+  "id": "M:en:12654",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "7c16e2ddae3714ba4f09d684b56fdeffab45d55fdbe2b551ac93045fc9bd47a1"
+ },
+ {
+  "id": "M:en:12617",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "82dbeb720725cc45ae927c02235a48aa0db4c385efd106bf495fbc903df2627b"
+ },
+ {
+  "id": "M:en:12593",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "7278d3de6614ac92786a3e1eca71957d17d32f5d44b7a5bad1bce4cc2e8bdcad"
+ },
+ {
+  "id": "M:en:8047",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "cce20b77e1b7238898f9290143dcf7a8e164e388364baf161ddb7b18eda45c46"
+ },
+ {
+  "id": "M:en:7675",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "8dcd9ce5791bbcb3e0fdbf3401614725b2ffec977c46f61c65adb1d4feabfe24"
+ },
+ {
+  "id": "M:en:7421",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "5d2f80fca6c381140f40f850c5411f8c625b677fc66b2c752816d10995cf1906"
+ },
+ {
+  "id": "M:en:8612",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "ac8983b2d3ae9af151ae5f5f6b87057d9e87b9f72c702795ba6197c230d06417"
+ },
+ {
+  "id": "M:en:7840",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "c637837f43d87716822a2fd183a2c94943feaf89dcaefadada5fa5ef993dbec9"
+ },
+ {
+  "id": "M:en:7617",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "75ea6983a5aa3903c2d2217b86ac50eb263d786c74dc043ce9ff5c6698702587"
+ },
+ {
+  "id": "M:en:711",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "3c709c66f14beef4698320c10b0e5ecba1ffe7288fdab43e5554f67db213aa58"
+ },
+ {
+  "id": "M:en:1615",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "b81c9022ca865caadca9975795dfa97f23e739bb0d5dadf033e72815c731d4b3"
+ },
+ {
+  "id": "M:en:4941",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "c9511ca7f6827a88c5b0f35353b7e0078492e12e194dcd4f502ecd531c8ba42d"
+ },
+ {
+  "id": "M:en:4835",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "3a70822199a72038e0b801e90c77bcb757b63b70feec11a08f4e56d0ba1589a9"
+ },
+ {
+  "id": "M:en:776",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "23d35330bf7edbd00c34af35d187d995f7af51b739ea47619a2518544bd64bde"
+ },
+ {
+  "id": "M:en:2420",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "446b50c5f73c60ab3329217f8a45918a89ce8ab6b81e62af5f2ed01bda846b79"
+ },
+ {
+  "id": "M:en:16582",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "442e04c897d82c76f82a3165d604b58336d0868164be7148b9ba302414597e90"
+ },
+ {
+  "id": "M:en:17048",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "b4ad619c8500f8c2bd64a96343f22573ca43fd66da784f05cb9e81caefca37d8"
+ },
+ {
+  "id": "M:en:16104",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "8d5b659cffabe8f73b130e8881ed33b2349ce6467ef3708ce069b2168f4bdb20"
+ },
+ {
+  "id": "M:en:17009",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "c68c94c248c5b302a432594396592a69c5d5930f16f1f926efb0430a3d0b44af"
+ },
+ {
+  "id": "M:en:16885",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "45ba613581dd0383e23253566feb4b9b57ca3719d01fe0a9a27c2ad46830d40b"
+ },
+ {
+  "id": "M:en:16611",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "cb72cdf16279856aa105f8037d26a001bf0cb836d807552a22fd995c5d9265e8"
+ },
+ {
+  "id": "M:en:756",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "8ad28071e0d2b1cf65b3facaff030a5a0365c2181304b575826a3af9c3a37937"
+ },
+ {
+  "id": "M:en:2810",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "d23544b7ed831439d7434ed38ed4df11d010c718e2a15606c981ade1d67fbac2"
+ },
+ {
+  "id": "M:en:4440",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "4bca53e3902748690f8737632fa3ba10208b5e75181a4cffc635b7a68476d129"
+ },
+ {
+  "id": "M:en:26",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "ec26332a5827eed04e72d6a71984095f7ddadeedbddc3b72cca34986c5cb41a3"
+ },
+ {
+  "id": "M:en:2122",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "58d097b868ead69191ec9f5409b976d54edcb1687c7546cc391709c320689b7b"
+ },
+ {
+  "id": "M:en:2470",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "24dc351667429169b4f2a371e13a6c715f38c09fc3d296376120bc570efb483f"
+ },
+ {
+  "id": "M:en:2558",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "ccf801cbdcb5cd57f87ee13ed85ad4f420375d46dfaa959d57a834930b975371"
+ },
+ {
+  "id": "M:en:4538",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "eea0decd8146066aa166b86cacd8a0bc4bf20e44c24992925392bb9ad12ef917"
+ },
+ {
+  "id": "M:en:4681",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "9856799e8722c36411e815091d044eea23e1424c1118206bfd12f6059ffc6258"
+ },
+ {
+  "id": "M:en:1196",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "a35df4a99a797f5c595a395dbe1f28b5fac323c78e024cd93e89ba68c9c76845"
+ },
+ {
+  "id": "M:en:6140",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "cddf4d0cae5b246523c67df7f70b05cfb237a4a18c37614fffaf5a683b7dfc2f"
+ },
+ {
+  "id": "M:en:3547",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "9632776d982fed06ed7a36e29752a69e831eb95271332fb7b4e19bf2719ea551"
+ },
+ {
+  "id": "M:en:9926",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "20554c8c8f1d30f8e1e29824f8713516ed0951f642d76a3b2a70c3816465db26"
+ },
+ {
+  "id": "M:en:14737",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "293140f45eb07b6f96ca2af1542d0a8b5fd56ce53b66dd7adbb0660e2eb7ff9d"
+ },
+ {
+  "id": "M:en:10070",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "ee082e002b62d8d03dba3b5847769ba1216db1574e323076c241cc1ceec8ad0f"
+ },
+ {
+  "id": "M:en:10138",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "0426dfee7e452efb0f772103af068acc2350665ed5494b337c4994f8cc16c3d5"
+ },
+ {
+  "id": "M:en:10086",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "cea20e5cccdff9d0b199db927117efddc7217ae223647ab00d27364f8bdcfc10"
+ },
+ {
+  "id": "M:en:10237",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "e290639dd89426a0d448fb8ce9863df3a86878a4c197cfcc7fd334c6229c74dc"
+ },
+ {
+  "id": "M:en:4775",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "5ef6f416dfce2ae7b59992f15ec2bf591c0484acb715f6ea29f2bd6b6c895a1d"
+ },
+ {
+  "id": "M:en:1257",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "c096beb9b6e0e783e473820cd561c31187ec09e9a09bed1917b683e77d9b51d5"
+ },
+ {
+  "id": "M:en:2763",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "2444d79b8d6ade5236e5972c93296a39583e7d952b7942583596a3db5c8e7c37"
+ },
+ {
+  "id": "M:en:480",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "f4ae0115cc204a84f7d36d828d0ca2f2419dfa5d30646d09526434e937c3dbcf"
+ },
+ {
+  "id": "M:en:11096",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "f863050ef57c71463fac754dd54882ddf034695376afd086dbfcc407778db2ad"
+ },
+ {
+  "id": "M:en:10844",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "c4f3bd186c22ec8fd88b32aa581e43701ec0960c811ffd5430e2db4fca29dee6"
+ },
+ {
+  "id": "M:en:15531",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "d394a973dee5faaac6640bfac7b96468f54629531b2e297e359894185a65acea"
+ },
+ {
+  "id": "M:en:15583",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "d065a3c951aa93bcb9768d98c34ec85f4fcbdad729ded6c9eb08e91e429529aa"
+ },
+ {
+  "id": "M:ru:12874",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "fba4e8be2c1546dffd446480fa3eac5a6124a1ff08c446b3c6bec9261753dbb6"
+ },
+ {
+  "id": "M:ru:12813",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "0b137b8dd3347e713b142dda14871e7eac2b9f36d129a1f9c6c363df64939dda"
+ },
+ {
+  "id": "M:ru:12835",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "a1536032717cd8cca962542f6242114b0f8912a3b1fed1205b322971b4b91392"
+ },
+ {
+  "id": "M:ru:12779",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "0dcdfb7433686fb876ce8c26707ef4aed037be0aa1913a67cb641823bb6b36b4"
+ },
+ {
+  "id": "M:ru:12308",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "c4ef2464e6f69c2c8fcf6fa964960c13c8b5e7775b57d7566bb62febac63fa06"
+ },
+ {
+  "id": "M:ru:12581",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "b64f24bb5d022312e4200524d7bbd6dbe9a1582319bfdf99d09686b1209c4fb6"
+ },
+ {
+  "id": "M:ru:12873",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "c0998ecd442ddaeb9e873140af8c51db025e47920bf8fc0e37406067d2c38b86"
+ },
+ {
+  "id": "M:ru:12618",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "a555e32afa2a28d726a85f4d50e5e988d71f5b96d470736c006d813ef340e66b"
+ },
+ {
+  "id": "M:ru:12240",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "a832fea6005901a16dc84998c4d2b12841bc27c139fd1e8ae67c5dc4a68c2bb5"
+ },
+ {
+  "id": "M:ru:12340",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "01eab996ca43c302a1917f79388e475f38d40acdc703d41011a225ea8251caa7"
+ },
+ {
+  "id": "M:ru:12693",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "337036601355fdf6465a56d8d61e63dbf60a6c3b13637af2344a03b2a56c5227"
+ },
+ {
+  "id": "M:ru:12846",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "d4bc960ffc828fb5d4bfd6862bee0052f1fb2531f40e8ad9be03c6efd15bf308"
+ },
+ {
+  "id": "M:ru:12251",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "8920dac08df17a9b85fbd4e5989f526caf9927bef4e3c625817091eaa2158203"
+ },
+ {
+  "id": "M:ru:12299",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "183a3acbc127c608f3a4e74cf62699bc4877465b3eec75b604a5a07be0e7679f"
+ },
+ {
+  "id": "M:ru:12716",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "d947c0aea53ed844007927e733df6a9ed8860e57652b0e29f20a60d9ff06176b"
+ },
+ {
+  "id": "M:ru:12442",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "513c2ca6d2af31584122964e45c42b258f8524be35592652f9d9457f2124b15b"
+ },
+ {
+  "id": "M:ru:8568",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "3995074e643e50fd669baf85a81f3ddb430333d95ff1ebff6d8d1842c5b96b3f"
+ },
+ {
+  "id": "M:ru:7767",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "f47f25d487351242b8cf0ff987fee3ada536951efe3d7fa0e41c8553244a1a49"
+ },
+ {
+  "id": "M:ru:7262",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "ccc60ef9e21737802ae9d69545b5f3dc7578ffafb596da22178e5738fb414118"
+ },
+ {
+  "id": "M:ru:7567",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "9bc6747c6f1fd1b602261a6d7f66dd19ddddb40741cae7dfd8ade1224e83dc7b"
+ },
+ {
+  "id": "M:ru:8001",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "78fc2945d2c51406a033251a80665e37fd60eb09af141c7803005e22f719de86"
+ },
+ {
+  "id": "M:ru:7531",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "3d91a3d07714d38fec74a6b83d26257ad69c7e72a46436b803879fd9dde70d8c"
+ },
+ {
+  "id": "M:ru:7289",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "a7412a225dc823b0ae0fff6c69c4cfc8b5b05e4271c8fa146d0fc1ed6578cce4"
+ },
+ {
+  "id": "M:ru:8846",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "84dc824fc429b667c617c46fe07dcf1d6e010f419e3497a7dbfd499523d852b8"
+ },
+ {
+  "id": "M:ru:9053",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "0ea0f997bbc6045e2a074f8ad15ced510a57032a0e60b658cd29658011ff8b00"
+ },
+ {
+  "id": "M:ru:8426",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "888a9649eb831fb75057d851210f3545df81bab84764f64281bb38901b8f5efa"
+ },
+ {
+  "id": "M:ru:9153",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "678682bc2a996f552bacde30751c0b724be17321be43388fe3efc020bf5e0ed5"
+ },
+ {
+  "id": "M:ru:6746",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "65ffdef0bfa5ddc6d98ac78672babe2e62ce201909f71d4b5d9c3fe81ddb7ee3"
+ },
+ {
+  "id": "M:ru:8670",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "52d0f9e3f7a6825ed92d4da43b006791be8e4d52b6eaab0997ee2f7801024e7f"
+ },
+ {
+  "id": "M:ru:9137",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "f133d67d08531f5eba16d65f8d6786382063e895fafc7b053a81f44c507877aa"
+ },
+ {
+  "id": "M:ru:9030",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "a60437ed318768856ea610d00d8ab8ef2c98781b9291ee50a014f7284d479d2f"
+ },
+ {
+  "id": "M:ru:7467",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "13bd379f3428fc5d9e84fbeaf726a174cf12bee1ea9f4a1adcf9ecc6b13251e2"
+ },
+ {
+  "id": "M:ru:4496",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "c860531c1f080c7f773fa1d5ad7f28232f27ede33bc9d24feaed26e82d4a9084"
+ },
+ {
+  "id": "M:ru:3101",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "2ceb2be5df5d215c5955064df7da18820ae8c5cfe75d08c7cdc96f36db9bcd11"
+ },
+ {
+  "id": "M:ru:4953",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "0810e1028e1a4274e828cdc90bb855b26366ac5ea842f30a04fd687d5f1a662a"
+ },
+ {
+  "id": "M:ru:5296",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "6bd38c3ac54314a51034a7ef75114ae6403c28c2f726644eeee3e3940b89924f"
+ },
+ {
+  "id": "M:ru:5411",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "b5a9597f053718346e7c0fa2854aea949c83b045a241a9101464f73e8317465c"
+ },
+ {
+  "id": "M:ru:3329",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "fe2f23c42c53ce3acd3305b3d4ba4e947c63228dc3dba3f7187509c0c3044810"
+ },
+ {
+  "id": "M:ru:1120",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "9a3062edf4831fc0296c44d1aee4a18410661cbbac7b07efb75d682ea91fb741"
+ },
+ {
+  "id": "M:ru:3037",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "3f32587151d9ddcf6fcc02158547db1b63fe0fe2aea21423ae6d9e84cf9c68fc"
+ },
+ {
+  "id": "M:ru:2639",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "ab9b52fe3443a27e27c737f16e2a8ed5c7af6d8fc8478d1548378eeee448c4df"
+ },
+ {
+  "id": "M:ru:1474",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "b90fd94cb533811c4904e3aba18234a7811c9dab582b601c0ef991b4db045920"
+ },
+ {
+  "id": "M:ru:2203",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "1bb07de51cde926571b5cc99a13c7d8d758d7dfbb4e72a71b8d3cb0ffe0c248a"
+ },
+ {
+  "id": "M:ru:2384",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "3f050c17f0fc4aa1e9949cd2dafca6334924cee0d5ad1c3a49d7c287ba3c8023"
+ },
+ {
+  "id": "M:ru:16146",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "076165f324d67e52d671e2f461885eec00e1e03c4e6d97d6c656c6332c6eac8c"
+ },
+ {
+  "id": "M:ru:4001",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "ec6a9489f96a2a0afef4da8d44c415b2176532aa11626739b73f63e6f04962b8"
+ },
+ {
+  "id": "M:ru:4606",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "9071e93f912997688e38758d13ea2ba772609bddbba4a11858860d5d2017fd6f"
+ },
+ {
+  "id": "M:ru:451",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "59c28af887db856aa358d28f673e491c6fbf16af3a9a05f1a2692380fad5e1ec"
+ },
+ {
+  "id": "M:ru:16763",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "16e333f0692e4bc0143c4c9c254e7658b5a22a476b026b03092eff032b357e1f"
+ },
+ {
+  "id": "M:ru:15987",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "8e25cb55ca63bd2874fc7d68f55f041317d21e3dadfcf4a4f0976173e105ac41"
+ },
+ {
+  "id": "M:ru:16710",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "a90fdfd7cdc914ebf7ca60ab877b8655433e6b7a37aae91152a7eec7b6ced19b"
+ },
+ {
+  "id": "M:ru:16297",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "04a7266f86720bc00e04e60289c575de76ea48ba052bd5b0b798c7a79caaf38a"
+ },
+ {
+  "id": "M:ru:16148",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "d391186b5effc610e1c093d76624809c6dcb18f46e73580d801e71d9a76de051"
+ },
+ {
+  "id": "M:ru:16642",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "8709e59bf14ec3a23613fcf286cf7976d98338304b92ebeb8737de96f37f2ce7"
+ },
+ {
+  "id": "M:ru:16245",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "082dc9a5182dc66ee46a97a36a7457b6bbb614c8ce6d6dc5f564517f1b135214"
+ },
+ {
+  "id": "M:ru:16045",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "a68c2ed1c12bcb9c2b73f01d573d785214121d40e2a82fc95e539725e7427228"
+ },
+ {
+  "id": "M:ru:16780",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "724f911f18015ac189514f8c186fdda8d49d31c6d2b1821b6a5be20e22630689"
+ },
+ {
+  "id": "M:ru:15815",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "07b7396bb5b9b99d021db203c1f7cb700ede09a3ebef3893d4806de9cfa2f8f6"
+ },
+ {
+  "id": "M:ru:16813",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "4fc854473bab6170b9abbb9aa750165b3a00fd1a72fef2107ccf0d5f8e109eab"
+ },
+ {
+  "id": "M:ru:17136",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "3a50cde6c9e821e3f7b283ed673c5b2b7f1d34b4e3f79427d45d502a5825c938"
+ },
+ {
+  "id": "M:ru:17054",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "f63cf2adfd8c3d093ffae653e3f5fb0f820610d81b7d1cacca21c9cb32492159"
+ },
+ {
+  "id": "M:ru:16892",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "4d637f35f7ab565d95302bc45d8e5e10725b85b477511bb9c533bba098ade087"
+ },
+ {
+  "id": "M:ru:16170",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "7cd1da06ab9124426c8c03cad386a995d9b13ded9f562bb80a19234f06b05573"
+ },
+ {
+  "id": "M:ru:16496",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "d0fc4e05209fb0c53cb6d908628f341149f9f8fdbcf436442d1c0ba38f57e2f2"
+ },
+ {
+  "id": "M:ru:3785",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "3905605f77d130f9f581d7a5212c3a0e4aaa45ccefd97b9fae242d1be029795c"
+ },
+ {
+  "id": "M:ru:2551",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "36449f3da7ef5cb6645fd14d09d831525a9d5a655c1b207087a9954636e698e1"
+ },
+ {
+  "id": "M:ru:1511",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "6ce1e106b9008f1d7ecf2750441f73f5be394bdf336de29ec463bfe43c7b25cd"
+ },
+ {
+  "id": "M:ru:1030",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "d80b007e7908cb114c4a276dd1a820e1343afd8d8304fda6a049de2b8f779759"
+ },
+ {
+  "id": "M:ru:4826",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "1ec19a8bbad5a6e3d489b93c077f4c5864fa77b1d9ca5ecc8008c36a847a3d95"
+ },
+ {
+  "id": "M:ru:389",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "6972261a9e6b6a43c6259d4da1be693d92240e67dc23ef8c2003b0a45a1a89dd"
+ },
+ {
+  "id": "M:ru:5574",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "964f60ea5f0b06005a5ba1dfe1073402a4152ba72950237496602d5e0a31f78f"
+ },
+ {
+  "id": "M:ru:2160",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "5fce841500da4b198176860d12eb79215863bd244524323ced4dc104487158bf"
+ },
+ {
+  "id": "M:ru:2264",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "f20e8dcd9010066980d29bf71b9918d2d7889820b1a7a8260684ac5142bf43df"
+ },
+ {
+  "id": "M:ru:3418",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "4f65492faccaa172cf923a85d34b155097d548de8bee51bef3e7dde694d06b1f"
+ },
+ {
+  "id": "M:ru:4173",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "b1beb997018341a9ad3e4460bcdad6a0c3165803eaefddb65b9caddc20c951d0"
+ },
+ {
+  "id": "M:ru:2512",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "4198db96ddb3e34194bff9255a143e408b5288fbc7aff3335b98b922b3391be5"
+ },
+ {
+  "id": "M:ru:665",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "00c00460a7b38cb2c41db02e221d7bb70969a48481d09dfe9d59275cdd6b0747"
+ },
+ {
+  "id": "M:ru:1750",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "a6992028c94bd203b65b5c19d7889cf053b57047793e4f3570514e4458bf00c5"
+ },
+ {
+  "id": "M:ru:6041",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "443fce4883533ce88762de176e91d6b281e1ba65e947abdfedd95905acf5a284"
+ },
+ {
+  "id": "M:ru:4346",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "3ed9b8c9f5ba39e50b5c2de30cb6dbbd5790931d473503b9db23f24df9ad9d28"
+ },
+ {
+  "id": "M:ru:4871",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "52aede4270eeada19142b2cc6ba22ba66b03f62bb7df0ddf213ea756b39080fb"
+ },
+ {
+  "id": "M:ru:3253",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "a796440054a518b7e1c97d06a0a4531b204cd40206220b8357f6c704e598a35d"
+ },
+ {
+  "id": "M:ru:4412",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "328e983ff947a4f9cd575ff37fd74ad17668f8896a80582ee0b2651027666d67"
+ },
+ {
+  "id": "M:ru:3447",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "d82f6179a9aa192cf191d869413e4f6453c88133af588c8bebe9b38b651ec048"
+ },
+ {
+  "id": "M:ru:4377",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "d79e2472f5323dd1dc37896d44933f2293631bca0a874591c59400daa6fc366b"
+ },
+ {
+  "id": "M:ru:6178",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "4157918d016bc479c942a796808a27069e6cd915ef621b3688fe4f2706782db4"
+ },
+ {
+  "id": "M:ru:764",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "1c2ce538c0eda44f4b44300ae7117f5de269fd25ab23404789c2207f9b4ab1ea"
+ },
+ {
+  "id": "M:ru:6194",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "f067e46a981f15a05c8c493d181c6b6a8e6a0f24066b44909f953b9252c0a479"
+ },
+ {
+  "id": "M:ru:951",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "96e31583c5cd8fb7f676e021096cf5870359c71b0bc0eb079a71b53ca456e026"
+ },
+ {
+  "id": "M:ru:5524",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "75635d426cd8575d76cea278780b02802f154066e8b51b82d06f3f9f79bed70e"
+ },
+ {
+  "id": "M:ru:279",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "10a6e7e3597a995ec1b911e8e98657e3ffe321f46b3a2a56a01370e2817526d8"
+ },
+ {
+  "id": "M:ru:6172",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "a80c1b297cd1b89d6a932d4aeebe6b60f93941b7d3a67aecb7fbf39f0ab5a681"
+ },
+ {
+  "id": "M:ru:4680",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "1a3dbc07f2c213892ccbe65f3bdb5cc555dd37b3f79d3b98289a3e0fb74a6f78"
+ },
+ {
+  "id": "M:ru:1160",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "30f9d9ca6f0e8697c6b9d3e1642ccd45eaed6fd35c7eb684693d3727b144c068"
+ },
+ {
+  "id": "M:ru:4449",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "faf4763e0f4ef8d85d08f249d148d5777dafa62428ee30c47ca2191bf106b195"
+ },
+ {
+  "id": "M:ru:5176",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "38ba610c9d8ec2a7ac6228433b295e1abf51a63f97136213c7a49dd2a7e0bf03"
+ },
+ {
+  "id": "M:ru:10016",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "e5fd3b5f4c63737f02ba020a2461eb6ff54718bed16a191065e86095171fa42d"
+ },
+ {
+  "id": "M:ru:10166",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "cd496c737175a732da15d41bcafa388664baa5b43b46beaa7b4f12d15d9ae923"
+ },
+ {
+  "id": "M:ru:10213",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "b12ecab1d4b8bec7e9fb6c3e6dff60beb9300e7add644a8f404328b16bbdf72a"
+ },
+ {
+  "id": "M:ru:10125",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "86fa0f9f81551a5ecb9e2553767a6cae0615b3a1828de193a8217dee2530aef5"
+ },
+ {
+  "id": "M:ru:9940",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "d1ed29c014ce7abdf868a1e6665a730810a3fb780f6a36e02d686eda9bc9e2d0"
+ },
+ {
+  "id": "M:ru:10055",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "07e565b471a93bd4dd041d42b3b9708e949d5c52d0da7b5caf661eb5edac97ca"
+ },
+ {
+  "id": "M:ru:13023",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "42f75eb7ee5792845946aa12309fc203c61077aeae7ef1db932f57e4fc8f8f42"
+ },
+ {
+  "id": "M:ru:10049",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "56b5fa6bd4defbec9da3a78aaebf0e5ec61d26325f86b683e430ce5ea2e0100e"
+ },
+ {
+  "id": "M:ru:10132",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "7a855cc1828f5770c5f0e6c5e427395fd523c058247eff37ba24f123b93f34ac"
+ },
+ {
+  "id": "M:ru:10105",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "2de67df9ec9245457e77eb83b2049ffec10a398e9893aba2232857c9b414e7bf"
+ },
+ {
+  "id": "M:ru:9962",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "f6d988f323150f4d87fe44d0b0b7ac1330e2cf6a05674d20ac680b87c3c62c3a"
+ },
+ {
+  "id": "M:ru:10177",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "3067bd7667cca344650ce8d8437d80a487bf1a38692308d2540863b4596b1045"
+ },
+ {
+  "id": "M:ru:6542",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "ab48d73b837106add8b93b4e47f4d2cafb91feec92fd9b9873f2af0c42d43b83"
+ },
+ {
+  "id": "M:ru:9943",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "3401295f52c903a0d583eeae2faa66dc049a6f060cd9a26355c5f9c93f70ec7d"
+ },
+ {
+  "id": "M:ru:9977",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "e452219c3e3568172f04fb226ed9a6e15fc18f33a63171a652dbb2c36d4fd3de"
+ },
+ {
+  "id": "M:ru:9912",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "0ae08355a206a2174eee786b1612bd94438d360db875ab19f900cdb6e9d5a750"
+ },
+ {
+  "id": "M:ru:13491",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "61628cf829e8a3f5ae78be825574841c33f13e61c75a6587f61aedc7f6faf114"
+ },
+ {
+  "id": "M:ru:411",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "48f0355adad40de2e12b0bf15b64f4e8494073cf2d129c57750e187463f32e94"
+ },
+ {
+  "id": "M:ru:6515",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "360257ec5eaad012d53af391741efb528e8fc0992c9656c17b4c982c3f44fe64"
+ },
+ {
+  "id": "M:ru:15113",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "6225e6e3b9cca7db9c9892286596408af7bd861fbf9171f8c4363533f0d0c700"
+ },
+ {
+  "id": "M:ru:4772",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "caa083f038d18d0d7d662bf5ff333eb252287a9a47a6101e1e3ca4d9090c6d43"
+ },
+ {
+  "id": "M:ru:5678",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "df6bd85456476c7666e7d556c299ffd3284a696b96d0e0497d6065772674a651"
+ },
+ {
+  "id": "M:ru:1191",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "a08dc837bd085d9d270a7241d3b936fadc4cf5e7de140997ccf047dd23f7ea30"
+ },
+ {
+  "id": "M:ru:5774",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "b85e8a917242551e4170bd158ab6b5c7bd5531146f5e342339df53bcfd7938ff"
+ },
+ {
+  "id": "M:ru:11140",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "9cc5770d17ee46ba2b520a90196fa895ff1f436b05963529b1e90ced1b7eb705"
+ },
+ {
+  "id": "M:ru:10931",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "008cc553e65c6675c5b154292b4e53ed10a467fe669f3be35a896acccea0ca7b"
+ },
+ {
+  "id": "M:ru:10954",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "7b80634e6561fec4d722360ccdf0be20affb2d9cccc6dd1ef364b68246ed5419"
+ },
+ {
+  "id": "M:ru:10512",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "6fbb94cd39a3b63f5f0646721b889f30a5f632b487a45058eeeef903fc5b5b8a"
+ },
+ {
+  "id": "M:ru:15274",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "268d848d11f16db46d5d2c4a3d6b694e6dab010262dfa8d99ca7dd42ab06ba8e"
+ },
+ {
+  "id": "M:ru:15249",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "e0b4daef0c98ba03834b70ad05275d935ea84c343a2463f27eaa171e673003a8"
+ },
+ {
+  "id": "M:ru:15271",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "486d389fb9926f1ea96fdbffb0aacd540ec2f16347f681ef0f2cf33d9e8ce87c"
+ },
+ {
+  "id": "M:ru:15200",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "c2a641460a44eb41e628e0783fc4af1ffb1a0831a7884c42d15d07e5d42b8ed8"
+ },
+ {
+  "id": "M:en:12452",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "f2c79258f50dacc805c196441a104ae4f3565eb456e7ed5d6323350b14416778"
+ },
+ {
+  "id": "M:en:12759",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "01d5e490271085024b3a2ff13a59142020ce2fb81c395a12261b12cee33f8c17"
+ },
+ {
+  "id": "M:en:12724",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "1d29c59a09eb0032652a86d92e8c39aeb12f4a9b3af99d74d3fb2eed25d5c4c7"
+ },
+ {
+  "id": "M:en:12381",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "438321978aa62a37f9c57c48bbdd1e54effb504452f58926579f25adc6736ff5"
+ },
+ {
+  "id": "M:en:12343",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "eb8884438f7a3077d35a04e7ccc7f9f3d0c8565e3c49bccda0ad98400a57c193"
+ },
+ {
+  "id": "M:en:12722",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "286b1fd778f461e2b7f03fa7951fe43d0f3f75874c7e8772d694fb685ffe4491"
+ },
+ {
+  "id": "M:en:12932",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "a36cc73a651c5302dc263f22635d2d2f4ae30dfac1a876ae7a854d89fc631b11"
+ },
+ {
+  "id": "M:en:12869",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "e0c425e47f6175cc9fd8af7b07e97f3eafa1c88a36516dbfb39bbb992522c2bc"
+ },
+ {
+  "id": "M:en:12710",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "9ef041b8e03c28911ed467f38f5708e877abd4817c505d684b750a8a86ef025f"
+ },
+ {
+  "id": "M:en:12536",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "b0205387361cc0507aebbfa39336b8106a3127e72a29f1b18984fe8d9d4a2931"
+ },
+ {
+  "id": "M:en:12162",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "65ece928869bed7ae469fc2c2803c7b685ad9ee9dd508fc79e870ed083454fc7"
+ },
+ {
+  "id": "M:en:12329",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "b08bfe6939f3fc0aaaa934c705271ddb6dd746b562493c6a75129dddd60d46d7"
+ },
+ {
+  "id": "M:en:12526",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "351548d3ab15d100381d415fbf52c2c9b08d68b380362a8554eaa24a5906d3f8"
+ },
+ {
+  "id": "M:en:12838",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "7562dcddb0c4dcc6895ad286d60e27c2e950facba0239d362563af55a818a7a3"
+ },
+ {
+  "id": "M:en:12182",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "d7d3ceebe459a9b9ba6f9f976c953b966807706a0705fd616963e647df180260"
+ },
+ {
+  "id": "M:en:12339",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "transport",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "d5ed85b8d586d05ec689c8f60673fbefd5bf6af2fb114d962831b834cf75d668"
+ },
+ {
+  "id": "M:en:6962",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "15ef51e94a37e3d904d22a7d1e335896b1973a1878a712109b8e01b02bfd189e"
+ },
+ {
+  "id": "M:en:7565",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "2ae6b93ec794ab15fdbae8768d71b86e8e0858136f60277373dad56d9dd73e5f"
+ },
+ {
+  "id": "M:en:8290",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "29f18770cf4086350eb87c635f517eff3807b6be0a9ea09fe29200d1da236310"
+ },
+ {
+  "id": "M:en:7293",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "33e89ab66db13f6bfcf6ba4cf4475cba3091931ac0c108bb3209d670405484bf"
+ },
+ {
+  "id": "M:en:7014",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "0a86dfa992eeacbcb9f9c8f3b4dbf4cf44743fbfe07a5a02a11c151e05474241"
+ },
+ {
+  "id": "M:en:8907",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "1b86ddfc38f470b5a7441598eb3add26cb360c4bf72837c3508287c6e472a2f4"
+ },
+ {
+  "id": "M:en:9015",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "5890194883cce9000be59af86edf3026f7331b3fdd0db913339a39e39446c0ce"
+ },
+ {
+  "id": "M:en:8043",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "c5051e9bb14b3d72e083f135196f9518f507c6a682ed22766444d827c7bb2fba"
+ },
+ {
+  "id": "M:en:8116",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "45b970c1f657fc6c3b454e9d8ba85b2e7d365bb0322e6e839200ffb9cef6830f"
+ },
+ {
+  "id": "M:en:8276",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "a86a4f931465dc31705a2a25bbb10762f1ae23d9659c790c8465afdcdcf88d95"
+ },
+ {
+  "id": "M:en:7294",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "cbfd8c3a9e48ae55a90c2e8349f907243361edd4ba8a7201e523cb629ff24543"
+ },
+ {
+  "id": "M:en:10772",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "1b946232f11b8cadd0038f6fa3b3aaa173edc5808d7f33fe5a7f6014fe7030af"
+ },
+ {
+  "id": "M:en:8280",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "056066b15adf8749516aefbc233e9fba2c7d453cdfdf78d23422a695796ffbe2"
+ },
+ {
+  "id": "M:en:8119",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "43e5873a11e7204be881e337636330bbc1aa0942a38560d4450c63a66281e916"
+ },
+ {
+  "id": "M:en:4589",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "ec73200939ea239ba8a9d7221ef49f5373363e78eea0849aad9722ebf7c9a99b"
+ },
+ {
+  "id": "M:en:8631",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "calendar",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "c6d79e3e36f21ab10e771f881c9e41f18216d9dd1db4185a1acef828751ee711"
+ },
+ {
+  "id": "M:en:3039",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "33f193a095cb15f8dbac8895c9c933fdc6d12b910566a8beb45ba12020fd30c7"
+ },
+ {
+  "id": "M:en:442",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "251757bcffa0bacc07402993a12e80cf6fef05792f819457a9ea0769d34385ae"
+ },
+ {
+  "id": "M:en:585",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "cec53a3a6fcf8341019a49b4a4beef6d22785a43f259fb20745092a2a7616127"
+ },
+ {
+  "id": "M:en:3822",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "bcd1ca9837fc6b52f38ce99fdbcbf863a204bcb43189e09a8970ce4e147ad3d7"
+ },
+ {
+  "id": "M:en:5270",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "173b96e02544afdf8bede03d9975e2c4864264b3f702e585b9b57b479d0c46eb"
+ },
+ {
+  "id": "M:en:1423",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "cf73f4fe8d520cf645dcdb0e0d1ef8c9e048ddde802d7f1dad6ff66adb8e3994"
+ },
+ {
+  "id": "M:en:2201",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "748e7794562bb85cb220ac627683c44665d7f3dcbe474b5499747f63e4005104"
+ },
+ {
+  "id": "M:en:765",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "3a6fd337b70577924e770f3b00d1634511929aed2b2471b0350a6cfdcb316882"
+ },
+ {
+  "id": "M:en:3624",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "cc3d05a5ef2b387c505bd0deae5efc337b4feb401d5dba5c2ff630ce618253c7"
+ },
+ {
+  "id": "M:en:15213",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "890150d36fd48b4975f75bc8c8d5f25bbd980830e26870c54f1bd3143b0d0268"
+ },
+ {
+  "id": "M:en:6077",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "a597901099f05f9ce08552d4e65fe7b973c10566d8830af4ade49c45b8a66d29"
+ },
+ {
+  "id": "M:en:680",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "2453974b6ed3cd2103c982b8ebcbd66c185ba568f9dccb60fae175b59d1062e4"
+ },
+ {
+  "id": "M:en:2898",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "995f453da4f2bd8419514e1492b1302c49926b58b27653ce836da84be3491b4c"
+ },
+ {
+  "id": "M:en:1759",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "c067f40f4fa1833ad830566e3e510d593520f80ea7084010f1b06cfc6135120e"
+ },
+ {
+  "id": "M:en:4400",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "d2341222ffa84936dfefdb659ffce62ecf3c6e97ceb9237e14770cc27ed20166"
+ },
+ {
+  "id": "M:en:1617",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "news",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "28b744b0b3a9ef95bf04bfa5ad2332895185f9aae5dc93b23ea2dabfb9155bf5"
+ },
+ {
+  "id": "M:en:17023",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "a2f9e7391fe44f10251f5cb0c506ebf4f1144a76c4ab5d584466f4b1fd32fa22"
+ },
+ {
+  "id": "M:en:17098",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "fe00e2aade01f829c66be768e7d330e885205994925b82db767167cbc1bbf0ff"
+ },
+ {
+  "id": "M:en:16427",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "2453d70de7534b002fd2b97e2efd574d6ee099cfe86880007425c66c4747a5eb"
+ },
+ {
+  "id": "M:en:16373",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "1c55f10a0dd5fe4f9d7bc3ec94b4b4eec34a9e4502855282327b62cafbd335cc"
+ },
+ {
+  "id": "M:en:16399",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "8fdb7045bb0af5953b3bb7c37283fa4c4acaeeb00121607947f1c4ca6e119810"
+ },
+ {
+  "id": "M:en:16089",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "2a4a0593a0309cb6a94fe1cf1a6405f86653ad4d6cd4b05ecf22672df6c90723"
+ },
+ {
+  "id": "M:en:8100",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "e048ea55b55a8ce3d89bbb7622c4bd153dc9f75920bf37a7c1ccacc078d15506"
+ },
+ {
+  "id": "M:en:16455",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "0062404ae8b0d29bff5c51344b15b6d331dac136f8b834645b4c3321317f4059"
+ },
+ {
+  "id": "M:en:16648",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "2bc414ba4e8b090f45a14f1625d8c5a462d1a55d12cc15805c6fb813f31494ff"
+ },
+ {
+  "id": "M:en:17157",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "a39b850c336f0b9a2dc240a8e0ec63a34b2bb4f1f8ea4a836615c6d1e30e9442"
+ },
+ {
+  "id": "M:en:16886",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "a59416b505b2804362b08adc829a198a6fb58e0e3fa1f42dee82925806006bb2"
+ },
+ {
+  "id": "M:en:17143",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "189765da687e3425e67152c2abc5b397ba36c4d817d356b5f2b91304e1f021ea"
+ },
+ {
+  "id": "M:en:15982",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "aed0d7bff86ef62046dbe24e6856429ed8008ae779668b2dfa9f1d2d7e231660"
+ },
+ {
+  "id": "M:en:16529",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "b9832da9c2eb2e2ee8b2bcc337ebc004522abcbadd89522cc53de017a618e8fc"
+ },
+ {
+  "id": "M:en:16911",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "86f0c85a63ef5b789bb8bd4f27ad57c1b5da8a601fd01cf3d00d182de8919c09"
+ },
+ {
+  "id": "M:en:15957",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "email",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "98505221eb5f98deb093320742746501a2efc60f6dc08126db66a6f7ebf05710"
+ },
+ {
+  "id": "M:en:5026",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "9991d4742d5fc11fb6f6bd1ef3c8710dfae52182882ed137dc939f19591dc537"
+ },
+ {
+  "id": "M:en:1360",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "7c654273c8ef2234001155704dfa08f1cb0b3c80930942c58e001e1090f50517"
+ },
+ {
+  "id": "M:en:4443",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "230bee52d68916fb6de4a33560666405ea92a8c6661244c38b1fb654d24c7518"
+ },
+ {
+  "id": "M:en:3008",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "e25ae742bbb7330ea5cf9675365ae09d017369c45d6ea8c01db5daf7fe8e29e6"
+ },
+ {
+  "id": "M:en:1993",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "817e4584f5849a375f7c1a1bf2be955c3c3894e2ead23ec66c7edeae97d8b8eb"
+ },
+ {
+  "id": "M:en:158",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "5758199cf659a54ee265633b9fa18e2e972f330475092cb16803b79a296d57dd"
+ },
+ {
+  "id": "M:en:2960",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "ccbba8fea3bde79928d69cb7fbb74922b3e64309577f7cba61ffdfe33bda24d8"
+ },
+ {
+  "id": "M:en:80",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "781aca81e55b0a2966b2f06af27228de466b3ac464a95939e885c6711a036a9e"
+ },
+ {
+  "id": "M:en:2298",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "24e359eb50509343d8faec255e4644eac9de19d3dbfed66175821e4ed8297131"
+ },
+ {
+  "id": "M:en:1151",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "4ba8b6f1071d1ad72b4b5395376495a4a350c1f60150f1f48461ff734e27a852"
+ },
+ {
+  "id": "M:en:2263",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "0b30141b09e59d73e6a36764bf02c2604f1d1021dbeb0339cf96889327561b9d"
+ },
+ {
+  "id": "M:en:997",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "48566c288b682f5458596aad2b273d852c244400f9f737a313be097b1a126634"
+ },
+ {
+  "id": "M:en:1071",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "c2bf8eda7ec78b81438440eb495a96a9891355a3f6670c1bf0dcb849d0d0b416"
+ },
+ {
+  "id": "M:en:2234",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "0e6bbe21c4a18f64a04f691308612d9269ca066f850b3c748ee0e89709659a3a"
+ },
+ {
+  "id": "M:en:3568",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "111edaf252f8a572cb28a7d2388faac73eefd7ff65b10d13d939db5b249c96ab"
+ },
+ {
+  "id": "M:en:2816",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "iot",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "eb3e2e8ac522906470c923ed9e79e0fe1b2eec51f5f51bc168fa90b86f7df390"
+ },
+ {
+  "id": "M:en:4402",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "504b707496c37b86edda599d787ad352c03264fb07880470730d72477f4da1b5"
+ },
+ {
+  "id": "M:en:726",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "35be8533ed8363b38168125dce8fd71f176e522a00ed0e80dbfa4537adedff21"
+ },
+ {
+  "id": "M:en:491",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "b35643fdf6441fa9295ab77a41f5fe5f8dfec8c65fc1c08acb1b571546ebbf47"
+ },
+ {
+  "id": "M:en:333",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "df2bd9d1675913f46502d2730fe68b1dcd649b78e833abf280b697330c5600a8"
+ },
+ {
+  "id": "M:en:1308",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "a455ab747c21deb011a653f3d158c12c058f51d4c10f2dca94126010705731cd"
+ },
+ {
+  "id": "M:en:2917",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "1bdf5afa6a6c73934b890a0b33a9da5615585ecc93ff86c9793000972bb9ecd7"
+ },
+ {
+  "id": "M:en:3426",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "a575c3a82ac1732c26061d6d7e06e029943f0e1e1b2bea6dd5f7fbfcd4ddc84d"
+ },
+ {
+  "id": "M:en:1684",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "38ba920999c8bb8d8e1288fdf69957fec54c9fe94f6a82222db43677c7962f14"
+ },
+ {
+  "id": "M:en:4689",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "b97e1633e224aa614ecbc7612429e6ab5d67822601fdcd858ee022b4aa63b3db"
+ },
+ {
+  "id": "M:en:5955",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "3c6ffdbe91b516c7edded6ea7f681da1cd0469452366c16eec20b74298c66c82"
+ },
+ {
+  "id": "M:en:6023",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "0e3d4393402ba3868d33e6587955e21ee993d5eb59e3cf21964a2fb33b7efdce"
+ },
+ {
+  "id": "M:en:590",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "cec713ae7caac91702e7c5a9da9a679d218e2c8ccaad2b03f99c80cf41d77fa2"
+ },
+ {
+  "id": "M:en:4313",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "f0b3ad8254539b3611c76c0cc1875553fc0ff02796fd256204ded04fc1290469"
+ },
+ {
+  "id": "M:en:319",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "99f2d791aa2ecc5b54bda90d072cb7106fe4ba325add0ef5b07c384bcd04196b"
+ },
+ {
+  "id": "M:en:3337",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "abd0c6a09f205483fb3b616499729ad83e0ba86ff7b11035cb47e1d7a1140a8b"
+ },
+ {
+  "id": "M:en:299",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "weather",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "b328f82700746434f2681ec65fff9f60e327ccfdbb4f3ff8f9c107fa03cd986c"
+ },
+ {
+  "id": "M:en:10099",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "dfca3d852534b331a8b30b05ae9ec54c401685d9e240808b4b57f15abacd79a5"
+ },
+ {
+  "id": "M:en:10226",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "f5f89b3ad7c30160217ab48cbda35ee3e2042289e581644ee9a19cf17b272572"
+ },
+ {
+  "id": "M:en:10045",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "f68d3123091431ae0919c911786d98d1a5125790abf3b5197bd75566c5f1c796"
+ },
+ {
+  "id": "M:en:9923",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "2f163d4ae792283d723946a508ede4cd02baa4c11261d029cb69b6bfb8f28cf3"
+ },
+ {
+  "id": "M:en:10038",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "b11346a3d4640217f25dfea75694b2f0a05d768ffd738a95e592c34a430fe4dd"
+ },
+ {
+  "id": "M:en:9918",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "71f54333ed7abf76dfdbc4680d8f3bb15d9be4cf10567d63aa06a8b051730431"
+ },
+ {
+  "id": "M:en:9969",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "8388819e32b947eadc9a8797bdfa3155a5d47d9ee045f4d17f3dba36a7292662"
+ },
+ {
+  "id": "M:en:10061",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "0595b3422c87875f0e27e2f1ec150d4946217ba4a26fede7a1bae0fcfcaf8197"
+ },
+ {
+  "id": "M:en:10053",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "e233fae65319f3d3993667e4b31538978af9895b89594c05d4ab23b228ad3979"
+ },
+ {
+  "id": "M:en:9976",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "7907fde8d56940124263f78c7bff78f630e8602ff823e7014df269889f8af1bd"
+ },
+ {
+  "id": "M:en:10220",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "f149088304c04261247501f7b44780f1e7e0a07239b37e40bf71295812b5034e"
+ },
+ {
+  "id": "M:en:9961",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "40763031e22c8e21552ccbee523ca31475e3f081304d55556fc257c14325118e"
+ },
+ {
+  "id": "M:en:9986",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "df690b4bb7c4afdbcd95225057cc857ec8eed98d62327e248651a127f52cb40d"
+ },
+ {
+  "id": "M:en:9941",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "e647fef387b47a90779f79e95022847f56925a3e8de3a407dc2d6bfe7a4e2687"
+ },
+ {
+  "id": "M:en:9931",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "0f72b508118c11987c2be3effd47aa47ff432b2e61089eecc45e6ccd6c216960"
+ },
+ {
+  "id": "M:en:10171",
+  "origin": "MASSIVE",
+  "kind": "single",
+  "source_scenario": "cooking",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "7c2cfb6037a5cbeb721549410a46b12ace82d2d73c61537dd2903eca1d256bef"
+ },
+ {
+  "id": "M:en:6568",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "43fb4f667ae2a636ed16dcd47451608e75078376d52a9e0ad119f780d9ee9b11"
+ },
+ {
+  "id": "M:en:6517",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "259aa8ef98a8b91de574cd904138ef643240c23080cf24da4793a6f10a43fa9d"
+ },
+ {
+  "id": "M:en:6446",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "2ac020eabb127f95cf6ddf4b49a1bbf9cf002b0fea9e499fd95cf87b8065d16f"
+ },
+ {
+  "id": "M:en:6433",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "general",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "de255ac02e61be8d93da01a6a130fc6d12d38528fd5d95aca62d1ac62bc1148a"
+ },
+ {
+  "id": "M:en:1014",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "6ee53ea7ba18dbe1e35c06fce97d8e21957eb6c5a25871216fc447ec0ceaf5d4"
+ },
+ {
+  "id": "M:en:1870",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "81e99798252a9ccc9e5f3d1508902663d96ac610bf945a8fbe493b6a3c820f02"
+ },
+ {
+  "id": "M:en:5332",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "0c0a9b40e8d667b8f0128064c18e5511d1cb735004d00e1721e056e2cb8c3a25"
+ },
+ {
+  "id": "M:en:5427",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "datetime",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "b0d86d9598462fd1a976df0eac17cdeeabf74c0a17dfd7f58b06039b987a4a87"
+ },
+ {
+  "id": "M:en:10534",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "343f0e5b930f91770fb329db35edfe019f7874bcb4887dfe1fca482bddf6fbca"
+ },
+ {
+  "id": "M:en:10679",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "ae0e47d49829c68936158260d9dd400e812f700f343262b9af91c7d7bfe7e828"
+ },
+ {
+  "id": "M:en:10792",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "7d9ca0c3b781eaa5288b8a039fe6cd0d7609c72ddddb624da715ff5d8afcaf8b"
+ },
+ {
+  "id": "M:en:10855",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "lists",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "4e6212684315f6f933924bacfade02a79042e8562486207aa0a0b453ca50377c"
+ },
+ {
+  "id": "M:en:15472",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "3a88ebcb22ae95bf1d47c286c1071b0f7c3d82bd7c9546e9ef9a1636f2939f37"
+ },
+ {
+  "id": "M:en:15359",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "9eec6c1011786e8e45275a4b5df2a0f7ad7152d3b8f58c44d4d6d10e9c5006a2"
+ },
+ {
+  "id": "M:en:15311",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "98def6112915a35bdfb7cdd107ff47d032bb51222e50492f10cba43682b66dc7"
+ },
+ {
+  "id": "M:en:15592",
+  "origin": "MASSIVE",
+  "kind": "out_of_scope",
+  "source_scenario": "social",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "eea237445397c1f27f3490dad77c46f147839e86aea241f814a0c97eb20e3c6e"
+ },
+ {
+  "id": "S:calibration:single:0",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "66392751f4288eb256083cf14b9c8eb807c91698b78b40979fc65b78660a519b"
+ },
+ {
+  "id": "S:calibration:single:1",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "f03d70481aa345e9e5bc127b4a8a7cb676fd2f2edef3ae763b251694ee42cd6e"
+ },
+ {
+  "id": "S:calibration:single:2",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "05c81582be52601604e37649258e5e46af89c6023ef2e4ff3473400c1e9ee259"
+ },
+ {
+  "id": "S:calibration:single:3",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "dc97d7af8010b2046e01ba739ead82d5f15c8c0c6a6903b9cc904df5eb7bd101"
+ },
+ {
+  "id": "S:calibration:single:4",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "8539e78df91e187a08235573b34a513ef405721667a30760e6621c5a9f139f8d"
+ },
+ {
+  "id": "S:calibration:single:5",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "7b540e9c7aab7ada5100d000d36f60c6c000272df1486d1881337ea11e03c2c5"
+ },
+ {
+  "id": "S:calibration:single:6",
+  "origin": "authored",
+  "kind": "single",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "6148d31d67d90c9db3662f255f5727ac273fc1dc0a88a929039db2ceff56b625"
+ },
+ {
+  "id": "S:calibration:multi:0",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "transport",
+   "weather"
+  ],
+  "text_sha256": "d96dd29ca14a6b161b523c74b558ffd29b0226b96e756357bbb9e4b7d4b49ab3"
+ },
+ {
+  "id": "S:calibration:multi:1",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [
+   "calendar",
+   "email"
+  ],
+  "text_sha256": "ad304a86ffe315a777a54c0d93e4914716a99693b1c6a7dd0538bf03b86289cf"
+ },
+ {
+  "id": "S:calibration:multi:2",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "iot",
+   "weather"
+  ],
+  "text_sha256": "52e8e955f27465a35685f70cc1452feafd03eb3e9455fa20149c28c2321d7ee9"
+ },
+ {
+  "id": "S:calibration:multi:3",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [
+   "news",
+   "transport"
+  ],
+  "text_sha256": "ef2687a5974dee9fafa86b17899110c6e2fdccbc645752b1bcbbbbec11e9f60e"
+ },
+ {
+  "id": "S:calibration:multi:4",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [
+   "cooking",
+   "calendar"
+  ],
+  "text_sha256": "c3f7068568f739b56f2572c34eb3d014626cf019f538a925222e4f135396c940"
+ },
+ {
+  "id": "S:calibration:multi:5",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [
+   "email",
+   "cooking"
+  ],
+  "text_sha256": "4d41262c66cf5c53a3a8207793dde26dac0275d6985d5e79891ab75b39785ea2"
+ },
+ {
+  "id": "S:calibration:multi:6",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [
+   "iot",
+   "cooking"
+  ],
+  "text_sha256": "d85021198e73f7a65cbc3caa3808cd085e40b44d91acf6be53b7712ffcf1258f"
+ },
+ {
+  "id": "S:calibration:unknown:0",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "da5ec087079d004213f81330125afcee8847ca5b205e79c9a295bf85f8ba6879"
+ },
+ {
+  "id": "S:calibration:unknown:1",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "7c3567f03d34b371c827cace4a09349918bbc7395cfd54b7de14766029fcb5d6"
+ },
+ {
+  "id": "S:calibration:unknown:2",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [],
+  "text_sha256": "0d6f4d536a4f8ebe70e1c9ff630be75b422cff9162bfb6b01628835f714359f8"
+ },
+ {
+  "id": "S:calibration:unknown:3",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "calibration",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "cafe997feff5a00799543a15bd3dfe9d444e4a073d3f5a99c6cab8369ab31255"
+ },
+ {
+  "id": "S:calibration:unknown:4",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "calibration",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "94e9b8db0a6576ed5a57e82f79860a12bbf055c1ad007c79176ebae95939d784"
+ },
+ {
+  "id": "S:calibration:unknown:5",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "calibration",
+  "lang": "mix",
+  "labels": [],
+  "text_sha256": "b4e4692d2ee1d8e886101cdc490aee7716ddbd79f1c7cd5c465da542c1b34015"
+ },
+ {
+  "id": "S:calibration:url:0",
+  "origin": "authored",
+  "kind": "url",
+  "split": "calibration",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "c57f2a300b2f9131456216440dcf08c65ddcaa4541a139b2018ad84305674eab"
+ },
+ {
+  "id": "S:calibration:url:1",
+  "origin": "authored",
+  "kind": "url",
+  "split": "calibration",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "db38ef87f85faf8feef97c8a46968689ebe22911abc580a8493fa76b97ec435d"
+ },
+ {
+  "id": "S:calibration:url:2",
+  "origin": "authored",
+  "kind": "url",
+  "split": "calibration",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "cabf2550e885e5be1a07e559e26bd1101d3a53fb27fdce95f225a6168cba70c3"
+ },
+ {
+  "id": "S:heldout:single:0",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "62a8fda3f41b6a4e848e7565c39f85e30e427f8a01aadabd7671990ba2f50a63"
+ },
+ {
+  "id": "S:heldout:single:1",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "b2748b26fb020690518679b43677f6ee43665260570038a2242a44d41569d325"
+ },
+ {
+  "id": "S:heldout:single:2",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport"
+  ],
+  "text_sha256": "f076356c69208c41ed298543cae5643134aefd69755a11e352fe95250c60e30c"
+ },
+ {
+  "id": "S:heldout:single:3",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "b9744375f28af4610451a3f511b8811dd2109bbff40161991226ff6055bab236"
+ },
+ {
+  "id": "S:heldout:single:4",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "c8f888648aafe2ef833a082fcc5739f25f2f0b67b23a7bd27549f75024fedcab"
+ },
+ {
+  "id": "S:heldout:single:5",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "calendar"
+  ],
+  "text_sha256": "e3a4bb5c553dc661300403a605efced2b779137a2565740950d0d73f27ce76fa"
+ },
+ {
+  "id": "S:heldout:single:6",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "50687c65e05b193e3c97196130c90e585a126feccc05fd5d5cab2a0f60cfa2fe"
+ },
+ {
+  "id": "S:heldout:single:7",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "3ac4ecbe1636d66ed6932f25b5eb5a57081490d8b8c0aa69c3ef289e3e9bd93f"
+ },
+ {
+  "id": "S:heldout:single:8",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news"
+  ],
+  "text_sha256": "dea351a4f3586e1a69da2d700377f08bffadce489f17ee1e3b63f96b384aad09"
+ },
+ {
+  "id": "S:heldout:single:9",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "b1260ac29feaceb298a669557ba9cf2fa042920f23f426c6a7d45732bc044bac"
+ },
+ {
+  "id": "S:heldout:single:10",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "f5578b2356e5ecced00f4f3482c9720bf7ca5e5c4519a680d6fde96af130334b"
+ },
+ {
+  "id": "S:heldout:single:11",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "email"
+  ],
+  "text_sha256": "4c8f2010d1ffcbacb49604c350b50c80284b063b12d0e193b413331b8e58fe77"
+ },
+ {
+  "id": "S:heldout:single:12",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "974c7f434e7f86004a9c74c8763ccf5c272f4874f92abbfd6c5e682cf7b22158"
+ },
+ {
+  "id": "S:heldout:single:13",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "47606bda4fa17f6f9963f70be16b2c7b471f1268a39eb8f2907c88a6eb38a3d3"
+ },
+ {
+  "id": "S:heldout:single:14",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot"
+  ],
+  "text_sha256": "e80ddec654a3516ea27dce5172946e71ed0c1bf32d5f3659784502f690723529"
+ },
+ {
+  "id": "S:heldout:single:15",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "0e38897a23cf15e88d1a98c0bb7708f1cdf166ed426a6e65186c0887c0f16456"
+ },
+ {
+  "id": "S:heldout:single:16",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "7a60d74bfa0be4cadc6e82d74d9df72c9a0c7375107bdd5fb4f9fd386eeba817"
+ },
+ {
+  "id": "S:heldout:single:17",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "weather"
+  ],
+  "text_sha256": "53a1e81cc28b6626f05a0f4f58ea3ac2f9950ceb141d1970ea14f01c1e2976a1"
+ },
+ {
+  "id": "S:heldout:single:18",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "a36a690decb9e1c66f2f93e42615e15b89096c637f779ee6f90eafa059dc19a4"
+ },
+ {
+  "id": "S:heldout:single:19",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "70f726f5d8c3253dcc8e1338e41119a72fd35c2b404f5a4a3230bbaa98aab9bf"
+ },
+ {
+  "id": "S:heldout:single:20",
+  "origin": "authored",
+  "kind": "single",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking"
+  ],
+  "text_sha256": "01520384fe56393cd39390ca3ee46aeea1bf2993acecba132b1e5b8763fdbe11"
+ },
+ {
+  "id": "S:heldout:multi:0",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "transport",
+   "weather"
+  ],
+  "text_sha256": "5cc76c6fd52de6537dd8d83d88c531e32ec4749cb4fd21e5812f23afb8d8c700"
+ },
+ {
+  "id": "S:heldout:multi:1",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar",
+   "email"
+  ],
+  "text_sha256": "094689883468e2c184385fb2c1be1704f34046f11a776c79e0884cb110e7f8f5"
+ },
+ {
+  "id": "S:heldout:multi:2",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news",
+   "transport"
+  ],
+  "text_sha256": "1e351540e29cdcf35399a5fea5f773ea5ec8c1b26b0868fb57dcaaec2dd9eba3"
+ },
+ {
+  "id": "S:heldout:multi:3",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "iot",
+   "weather"
+  ],
+  "text_sha256": "26d173e19beb57c006dfe035324cc3e971592360b6c3872a51e956ec8f07e3ca"
+ },
+ {
+  "id": "S:heldout:multi:4",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking",
+   "email"
+  ],
+  "text_sha256": "12c2dcb734db3021eaa7e2e368a3e1c00888d13701de8594dadeb8feb62f7456"
+ },
+ {
+  "id": "S:heldout:multi:5",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar",
+   "cooking"
+  ],
+  "text_sha256": "124d7f972842ecac97f899bce346bfdcacad9102231de707d20ebe69d71da62d"
+ },
+ {
+  "id": "S:heldout:multi:6",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "iot",
+   "cooking"
+  ],
+  "text_sha256": "fd9cce1f5545aac5d3e9ac45e6374d67bd5caab561296040af097c7ec7edd282"
+ },
+ {
+  "id": "S:heldout:multi:7",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news",
+   "weather"
+  ],
+  "text_sha256": "62837771a86f906455aa3dbaaa8f1650d6902f068719d38760c6a5b454cdeef5"
+ },
+ {
+  "id": "S:heldout:multi:8",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "calendar",
+   "transport"
+  ],
+  "text_sha256": "96185be61b6e8a2ed519c002e285c20a22ea509b9e5104848fb7af053c250e8d"
+ },
+ {
+  "id": "S:heldout:multi:9",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email",
+   "news"
+  ],
+  "text_sha256": "b3b94137ca90f3eaa0afc2090906dbfbe66f32ed2cc836894a1ed03b7cd9cd2d"
+ },
+ {
+  "id": "S:heldout:multi:10",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "iot",
+   "calendar"
+  ],
+  "text_sha256": "4ee75d371100289a65e0613a73698c5db3bedc13df15397d41d1a4750319f81c"
+ },
+ {
+  "id": "S:heldout:multi:11",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "cooking",
+   "weather"
+  ],
+  "text_sha256": "aee1d7fba70464d75c76e628ea5c61c898456bc006c9410b28a7ce4a02c934b7"
+ },
+ {
+  "id": "S:heldout:multi:12",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "transport",
+   "email"
+  ],
+  "text_sha256": "49237694e48f76cbbbd50ab3da7eaf6bbd1045f65dede4bde26e6c60d7457ce9"
+ },
+ {
+  "id": "S:heldout:multi:13",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "news",
+   "cooking"
+  ],
+  "text_sha256": "c72d6fbb4536002395e76478d183c047b7f53b4c4fc88226d362bb2b3a8289ab"
+ },
+ {
+  "id": "S:heldout:multi:14",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "email",
+   "weather"
+  ],
+  "text_sha256": "b2ce8a13ad88ba48400569e467f9dc5c7516feae3d8f0f060b7599ce4040aa41"
+ },
+ {
+  "id": "S:heldout:multi:15",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar",
+   "weather"
+  ],
+  "text_sha256": "558127bf54ad06e8eb135d4f1228cfc091eff06620fa8f084e2d164f5e928aaa"
+ },
+ {
+  "id": "S:heldout:multi:16",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "news",
+   "calendar"
+  ],
+  "text_sha256": "c4d1117dd33525071c62db17ccef050c655b1b25d3e6cb71c583ffa01adce05e"
+ },
+ {
+  "id": "S:heldout:multi:17",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "calendar",
+   "iot"
+  ],
+  "text_sha256": "026183b6299dd982278b1a00f46258d1e551a70082570f829566f8ff25366c00"
+ },
+ {
+  "id": "S:heldout:multi:18",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [
+   "transport",
+   "cooking"
+  ],
+  "text_sha256": "dd1a95e0947ddf0a07ca1dc450c01583e7ef026c2188ce9b63d83eb90b8c11f4"
+ },
+ {
+  "id": "S:heldout:multi:19",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [
+   "news",
+   "iot"
+  ],
+  "text_sha256": "138aedf3e21d7c5aeecc32be47eccb6e91ec70ea21a417049f2ceec851ccc911"
+ },
+ {
+  "id": "S:heldout:multi:20",
+  "origin": "authored",
+  "kind": "multi",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [
+   "email",
+   "iot"
+  ],
+  "text_sha256": "a28c7adf2836b3005811176095af8f7e4e2ffbd071bb5efb6821a40ba6ba25c5"
+ },
+ {
+  "id": "S:heldout:unknown:0",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "3ea46d6352514d0a6d5297e25ac516a1fa3d8b2d2437465e54c8f6724e263e52"
+ },
+ {
+  "id": "S:heldout:unknown:1",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "69b6e25d85bb6810ffd671652f119e84cc635f0eda98e48fcef94798dadc7abe"
+ },
+ {
+  "id": "S:heldout:unknown:2",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [],
+  "text_sha256": "a03d36fa2b4df319892ea974f38d7882ebba9d30d5869996a8d624b8815a35b7"
+ },
+ {
+  "id": "S:heldout:unknown:3",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "468af3a8a62bb1892e75aa5a464e3613e4c53b3508c68c85f3ccefd6eeebf068"
+ },
+ {
+  "id": "S:heldout:unknown:4",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "2ed4ea0243fad0661de5d0c2975b570cd4a48c702be7606175bb1fcc74e6ffac"
+ },
+ {
+  "id": "S:heldout:unknown:5",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [],
+  "text_sha256": "38cf3b64a79b7e6e56dd3ec4363afd9d7892a7dca3fc858c844f6c80a29d1034"
+ },
+ {
+  "id": "S:heldout:unknown:6",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "171196af32c705aa42016a629f422d0126abc5385c11c4509cdd100b0a015c1a"
+ },
+ {
+  "id": "S:heldout:unknown:7",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "a21129d962e14c3eb2222e98e2192e264f8d25df1c0d80866a3e51bdc0b91bd0"
+ },
+ {
+  "id": "S:heldout:unknown:8",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [],
+  "text_sha256": "5cd2e57dfba5f5cab494dd21f536465785f44c04fe475f613bc1ac4b23493710"
+ },
+ {
+  "id": "S:heldout:unknown:9",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "ru",
+  "labels": [],
+  "text_sha256": "0efb9543b710b48061f7c56e3c232141ac9587d0138e1f9142ed2cf88dcb0cd2"
+ },
+ {
+  "id": "S:heldout:unknown:10",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "en",
+  "labels": [],
+  "text_sha256": "e91e779dbeb64a4472e3da2ec5dc9aaa39ca38e54407a69acdc389d0f8dda763"
+ },
+ {
+  "id": "S:heldout:unknown:11",
+  "origin": "authored",
+  "kind": "unknown",
+  "split": "heldout",
+  "lang": "mix",
+  "labels": [],
+  "text_sha256": "519d5c607e4f9debf9d492ada20cf5ed4c17b109b28a5ec2dd38bc2991e82a1a"
+ },
+ {
+  "id": "S:heldout:url:0",
+  "origin": "authored",
+  "kind": "url",
+  "split": "heldout",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "fca4f5687988dd257e55e751e7312c6d878f130264dd61e6c1fecdb499bbbb4b"
+ },
+ {
+  "id": "S:heldout:url:1",
+  "origin": "authored",
+  "kind": "url",
+  "split": "heldout",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "879eb3bb66e9ac994da24777d09afd93c6823710c2a81914eae4f439be8cfb5e"
+ },
+ {
+  "id": "S:heldout:url:2",
+  "origin": "authored",
+  "kind": "url",
+  "split": "heldout",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "e81b6403f3b7e1db9c1a89c3c697a49aa18de68e5e0f50f0470ee2a2ad0ba56b"
+ },
+ {
+  "id": "S:heldout:url:3",
+  "origin": "authored",
+  "kind": "url",
+  "split": "heldout",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "14bf08d38b0d5758e2c1055bb6ab5274fa223da8d4c5f410547eda1aa9231b80"
+ },
+ {
+  "id": "S:heldout:url:4",
+  "origin": "authored",
+  "kind": "url",
+  "split": "heldout",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "f601df7e84937335c24d3f95e52b6b30179d706e10009647f2e3aecd9b12b42e"
+ },
+ {
+  "id": "S:heldout:url:5",
+  "origin": "authored",
+  "kind": "url",
+  "split": "heldout",
+  "lang": "na",
+  "labels": [],
+  "text_sha256": "2f34e1d34497d5e828bf5c29e8262bd98e1c947e02493720231572c639ab8c19"
+ }
+]

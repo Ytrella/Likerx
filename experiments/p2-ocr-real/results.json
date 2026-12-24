@@ -1,0 +1,401 @@
+{
+  "tesseract": {
+    "regular": {
+      "n": 12,
+      "exact": 12,
+      "cer": 0.0,
+      "p50_ms": 155.6462230000193
+    },
+    "normal": {
+      "n": 6,
+      "exact": 6,
+      "cer": 0.0,
+      "p50_ms": 312.44412350002904
+    },
+    "low": {
+      "n": 6,
+      "exact": 6,
+      "cer": 0.0,
+      "p50_ms": 129.8347824999837
+    },
+    "by_lang": {
+      "ru": {
+        "n": 4,
+        "exact": 4,
+        "cer": 0.0,
+        "p50_ms": 143.12070050004877
+      },
+      "en": {
+        "n": 8,
+        "exact": 8,
+        "cer": 0.0,
+        "p50_ms": 193.91065150000486
+      }
+    },
+    "blank_false": 2,
+    "vertical_exact": 0,
+    "rows": [
+      {
+        "name": "ru_exit",
+        "lang": "ru",
+        "truth": "ВЫХОД",
+        "prediction": "ВЫХОД",
+        "errors": 0,
+        "chars": 5,
+        "ms": 220.84215999996104,
+        "score": null
+      },
+      {
+        "name": "ru_exit_22px",
+        "lang": "ru",
+        "truth": "ВЫХОД",
+        "prediction": "ВЫХОД",
+        "errors": 0,
+        "chars": 5,
+        "ms": 156.25331000001097,
+        "score": null
+      },
+      {
+        "name": "en_caution",
+        "lang": "en",
+        "truth": "CAUTION",
+        "prediction": "CAUTION",
+        "errors": 0,
+        "chars": 7,
+        "ms": 1043.7559670000383,
+        "score": null
+      },
+      {
+        "name": "en_caution_22px",
+        "lang": "en",
+        "truth": "CAUTION",
+        "prediction": "CAUTION",
+        "errors": 0,
+        "chars": 7,
+        "ms": 102.64398300000721,
+        "score": null
+      },
+      {
+        "name": "en_fire",
+        "lang": "en",
+        "truth": "FIRE EXIT",
+        "prediction": "FIRE EXIT",
+        "errors": 0,
+        "chars": 8,
+        "ms": 392.10608000007596,
+        "score": null
+      },
+      {
+        "name": "en_fire_22px",
+        "lang": "en",
+        "truth": "FIRE EXIT",
+        "prediction": "FIRE EXIT",
+        "errors": 0,
+        "chars": 8,
+        "ms": 115.72031200000765,
+        "score": null
+      },
+      {
+        "name": "en_block",
+        "lang": "en",
+        "truth": "DO NOT BLOCK",
+        "prediction": "DO NOT BLOCK",
+        "errors": 0,
+        "chars": 10,
+        "ms": 711.9928269999036,
+        "score": null
+      },
+      {
+        "name": "en_block_22px",
+        "lang": "en",
+        "truth": "DO NOT BLOCK",
+        "prediction": "DO NOT BLOCK",
+        "errors": 0,
+        "chars": 10,
+        "ms": 155.0391360000276,
+        "score": null
+      },
+      {
+        "name": "mix_ru",
+        "lang": "ru",
+        "truth": "ВРАДИМ",
+        "prediction": "ВРАДИМ",
+        "errors": 0,
+        "chars": 6,
+        "ms": 129.98809100008657,
+        "score": null
+      },
+      {
+        "name": "mix_ru_22px",
+        "lang": "ru",
+        "truth": "ВРАДИМ",
+        "prediction": "ВРАДИМ",
+        "errors": 0,
+        "chars": 6,
+        "ms": 118.15510500002802,
+        "score": null
+      },
+      {
+        "name": "mix_en",
+        "lang": "en",
+        "truth": "VERADIM st.",
+        "prediction": "VERADIM st.",
+        "errors": 0,
+        "chars": 9,
+        "ms": 232.7821669999821,
+        "score": null
+      },
+      {
+        "name": "mix_en_22px",
+        "lang": "en",
+        "truth": "VERADIM st.",
+        "prediction": "VERADIM st.",
+        "errors": 0,
+        "chars": 9,
+        "ms": 141.5144599999394,
+        "score": null
+      },
+      {
+        "name": "sky",
+        "lang": "blank",
+        "truth": "",
+        "prediction": "ee\nPees о\nии ее в\nа\nо ee ee ee\nts И а.\n\nм. На\nи\nо. о\nes\nо ca\nea ee\nte eee eye",
+        "errors": 47,
+        "chars": 0,
+        "ms": 1197.0726929999955,
+        "score": null
+      },
+      {
+        "name": "wall",
+        "lang": "blank",
+        "truth": "",
+        "prediction": "о\nм >\n1 Ta -\n‘ oe",
+        "errors": 7,
+        "chars": 0,
+        "ms": 335.09587899993676,
+        "score": null
+      },
+      {
+        "name": "night_stacked",
+        "lang": "vertical",
+        "truth": "СТОП",
+        "prediction": "C |\nт\n0",
+        "errors": 3,
+        "chars": 4,
+        "ms": 129.31914299997516,
+        "score": null
+      },
+      {
+        "name": "day_stacked",
+        "lang": "vertical",
+        "truth": "ПЕРЕХОД",
+        "prediction": "ы",
+        "errors": 7,
+        "chars": 7,
+        "ms": 163.41417700004968,
+        "score": null
+      }
+    ],
+    "rss_child_peak_mib": 175.78125
+  },
+  "paddle_onnx_rec": {
+    "regular": {
+      "n": 12,
+      "exact": 12,
+      "cer": 0.0,
+      "p50_ms": 18.738020999990113
+    },
+    "normal": {
+      "n": 6,
+      "exact": 6,
+      "cer": 0.0,
+      "p50_ms": 21.101503000011235
+    },
+    "low": {
+      "n": 6,
+      "exact": 6,
+      "cer": 0.0,
+      "p50_ms": 18.459578999966197
+    },
+    "by_lang": {
+      "ru": {
+        "n": 4,
+        "exact": 4,
+        "cer": 0.0,
+        "p50_ms": 18.50175799995668
+      },
+      "en": {
+        "n": 8,
+        "exact": 8,
+        "cer": 0.0,
+        "p50_ms": 19.110784999952557
+      }
+    },
+    "blank_false": 0,
+    "vertical_exact": 0,
+    "rows": [
+      {
+        "name": "ru_exit",
+        "lang": "ru",
+        "truth": "ВЫХОД",
+        "prediction": "ВЫХОД",
+        "errors": 0,
+        "chars": 5,
+        "ms": 20.843278000029386,
+        "score": 0.9731577634811401
+      },
+      {
+        "name": "ru_exit_22px",
+        "lang": "ru",
+        "truth": "ВЫХОД",
+        "prediction": "ВЫХОД",
+        "errors": 0,
+        "chars": 5,
+        "ms": 18.55175799994413,
+        "score": 0.9846326112747192
+      },
+      {
+        "name": "en_caution",
+        "lang": "en",
+        "truth": "CAUTION",
+        "prediction": "CAUTION",
+        "errors": 0,
+        "chars": 7,
+        "ms": 23.21521900000789,
+        "score": 0.9992903470993042
+      },
+      {
+        "name": "en_caution_22px",
+        "lang": "en",
+        "truth": "CAUTION",
+        "prediction": "CAUTION",
+        "errors": 0,
+        "chars": 7,
+        "ms": 19.41066899996713,
+        "score": 0.9992905855178833
+      },
+      {
+        "name": "en_fire",
+        "lang": "en",
+        "truth": "FIRE EXIT",
+        "prediction": "FIRE EXIT",
+        "errors": 0,
+        "chars": 8,
+        "ms": 21.359727999993083,
+        "score": 0.9975634813308716
+      },
+      {
+        "name": "en_fire_22px",
+        "lang": "en",
+        "truth": "FIRE EXIT",
+        "prediction": "FIRE EXIT",
+        "errors": 0,
+        "chars": 8,
+        "ms": 18.367399999988265,
+        "score": 0.9968178272247314
+      },
+      {
+        "name": "en_block",
+        "lang": "en",
+        "truth": "DO NOT BLOCK",
+        "prediction": "DO NOT BLOCK",
+        "errors": 0,
+        "chars": 10,
+        "ms": 22.774110999989716,
+        "score": 0.9606948494911194
+      },
+      {
+        "name": "en_block_22px",
+        "lang": "en",
+        "truth": "DO NOT BLOCK",
+        "prediction": "DO NOT BLOCK",
+        "errors": 0,
+        "chars": 10,
+        "ms": 18.810900999937985,
+        "score": 0.9642094969749451
+      },
+      {
+        "name": "mix_ru",
+        "lang": "ru",
+        "truth": "ВРАДИМ",
+        "prediction": "ВРАДИМ",
+        "errors": 0,
+        "chars": 6,
+        "ms": 18.45175799996923,
+        "score": 0.8607635498046875
+      },
+      {
+        "name": "mix_ru_22px",
+        "lang": "ru",
+        "truth": "ВРАДИМ",
+        "prediction": "ВРАДИМ",
+        "errors": 0,
+        "chars": 6,
+        "ms": 18.1686290000016,
+        "score": 0.909458339214325
+      },
+      {
+        "name": "mix_en",
+        "lang": "en",
+        "truth": "VERADIM st.",
+        "prediction": "VERADIM st.",
+        "errors": 0,
+        "chars": 9,
+        "ms": 18.66514100004224,
+        "score": 0.9705829620361328
+      },
+      {
+        "name": "mix_en_22px",
+        "lang": "en",
+        "truth": "VERADIM st.",
+        "prediction": "VERADIM st.",
+        "errors": 0,
+        "chars": 9,
+        "ms": 18.020905000071252,
+        "score": 0.951555073261261
+      },
+      {
+        "name": "sky",
+        "lang": "blank",
+        "truth": "",
+        "prediction": "",
+        "errors": 0,
+        "chars": 0,
+        "ms": 19.407134999937625,
+        "score": null
+      },
+      {
+        "name": "wall",
+        "lang": "blank",
+        "truth": "",
+        "prediction": "",
+        "errors": 0,
+        "chars": 0,
+        "ms": 18.929300999957377,
+        "score": null
+      },
+      {
+        "name": "night_stacked",
+        "lang": "vertical",
+        "truth": "СТОП",
+        "prediction": "",
+        "errors": 4,
+        "chars": 4,
+        "ms": 19.10503500005234,
+        "score": null
+      },
+      {
+        "name": "day_stacked",
+        "lang": "vertical",
+        "truth": "ПЕРЕХОД",
+        "prediction": "",
+        "errors": 7,
+        "chars": 7,
+        "ms": 19.685426000023654,
+        "score": null
+      }
+    ],
+    "load_ms": 50.571643000012045,
+    "rss_process_peak_mib": 202.2578125
+  }
+}

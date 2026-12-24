@@ -1,0 +1,380 @@
+{
+  "dataset": "Google FLEURS test, CC BY 4.0",
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "clips": [
+    {
+      "lang": "ru",
+      "file": "ru_ru-0.wav",
+      "source_file": "10000611681338527501.wav",
+      "id": "1819",
+      "raw_sha256": "08d7f2cd51bb0de6d00655368d9926888930a8a2482ee48153c1b099dcc2a7e4"
+    },
+    {
+      "lang": "ru",
+      "file": "ru_ru-1.wav",
+      "source_file": "10002861505982796062.wav",
+      "id": "1781",
+      "raw_sha256": "81673ad2f0eb6a463e13fd9d5a442d1469e745f9a67565a3b9d20fbff395599a"
+    },
+    {
+      "lang": "ru",
+      "file": "ru_ru-2.wav",
+      "source_file": "10008070632189747443.wav",
+      "id": "1926",
+      "raw_sha256": "78e9c886fbfc247dc7743f9dc7473006b7a50b9401f1db9af16926cf9dae0d04"
+    },
+    {
+      "lang": "ru",
+      "file": "ru_ru-3.wav",
+      "source_file": "10011799110630615565.wav",
+      "id": "1917",
+      "raw_sha256": "d327393251ecdea82bf7b09be85715b068b4ab1fabd2709be698ede923646a72"
+    },
+    {
+      "lang": "en",
+      "file": "en_us-0.wav",
+      "source_file": "1003119935936341070.wav",
+      "id": "1904",
+      "raw_sha256": "33aca50159ec2e3cbcc894eb26faa916d6badb1b49fb75994973561540a7f012"
+    },
+    {
+      "lang": "en",
+      "file": "en_us-1.wav",
+      "source_file": "10052240106321793346.wav",
+      "id": "1675",
+      "raw_sha256": "7603cae3294309ef70d234180cefccc3b13865ee525262228a636069b9b62841"
+    },
+    {
+      "lang": "en",
+      "file": "en_us-2.wav",
+      "source_file": "10167324587744183095.wav",
+      "id": "1950",
+      "raw_sha256": "260bdd1a15e1d35bcc5d91667516ca3bc659285e10f94872182715bcd7880398"
+    },
+    {
+      "lang": "en",
+      "file": "en_us-3.wav",
+      "source_file": "10197164397713068203.wav",
+      "id": "1728",
+      "raw_sha256": "b174be7730f0aab6a26762130b66f2125392b50550645727bd057d8479fb6219"
+    }
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "sherpa-onnx": "2.0.3"
+  },
+  "pinned_cpu": 0,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "runs": [
+    {
+      "engine": "sherpa",
+      "lang": "ru",
+      "model_bytes": 242081780,
+      "load_with_backend_s": 2.2595141100000546,
+      "peak_process_rss_mib": 472.328125,
+      "conditions": {
+        "digital_silence": {
+          "records": 1,
+          "ref_words": 0,
+          "edits": 1,
+          "pooled_wer": null,
+          "decode_s": 0.2409151509999674,
+          "audio_s": 3.0,
+          "pooled_rtf": 0.08030505033332247,
+          "est_hours_23k_at_30s": null,
+          "est_hours_100k_at_30s": null
+        },
+        "overlap_target_plus5dB": {
+          "records": 4,
+          "ref_words": 62,
+          "edits": 8,
+          "pooled_wer": 0.12903225806451613,
+          "decode_s": 3.4445479450000676,
+          "audio_s": 45.0,
+          "pooled_rtf": 0.07654550988889039,
+          "est_hours_23k_at_30s": null,
+          "est_hours_100k_at_30s": null
+        },
+        "read_clean": {
+          "records": 4,
+          "ref_words": 62,
+          "edits": 0,
+          "pooled_wer": 0.0,
+          "decode_s": 3.724077836000106,
+          "audio_s": 45.0,
+          "pooled_rtf": 0.0827572852444468,
+          "est_hours_23k_at_30s": 15.861813005185635,
+          "est_hours_100k_at_30s": 68.96440437037232
+        },
+        "sequential_language_switch": {
+          "records": 1,
+          "ref_words": 40,
+          "edits": 18,
+          "pooled_wer": 0.45,
+          "decode_s": 2.286020322000013,
+          "audio_s": 27.48,
+          "pooled_rtf": 0.08318851244541532,
+          "est_hours_23k_at_30s": null,
+          "est_hours_100k_at_30s": null
+        }
+      },
+      "rows": [
+        {
+          "condition": "read_clean",
+          "index": 0,
+          "reference_words": 21,
+          "prediction_words": 21,
+          "edits": 0,
+          "wer": 0.0,
+          "duration_s": 16.92,
+          "decode_s": 1.5756504030000542
+        },
+        {
+          "condition": "read_clean",
+          "index": 1,
+          "reference_words": 14,
+          "prediction_words": 14,
+          "edits": 0,
+          "wer": 0.0,
+          "duration_s": 11.52,
+          "decode_s": 0.90842748700004
+        },
+        {
+          "condition": "read_clean",
+          "index": 2,
+          "reference_words": 10,
+          "prediction_words": 10,
+          "edits": 0,
+          "wer": 0.0,
+          "duration_s": 8.64,
+          "decode_s": 0.6480281169999671
+        },
+        {
+          "condition": "read_clean",
+          "index": 3,
+          "reference_words": 17,
+          "prediction_words": 17,
+          "edits": 0,
+          "wer": 0.0,
+          "duration_s": 7.92,
+          "decode_s": 0.5919718290000446
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 0,
+          "reference_words": 21,
+          "prediction_words": 21,
+          "edits": 0,
+          "wer": 0.0,
+          "duration_s": 16.92,
+          "decode_s": 1.3607192839999698
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 1,
+          "reference_words": 14,
+          "prediction_words": 17,
+          "edits": 6,
+          "wer": 0.42857142857142855,
+          "duration_s": 11.52,
+          "decode_s": 0.8604496610000751
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 2,
+          "reference_words": 10,
+          "prediction_words": 12,
+          "edits": 2,
+          "wer": 0.2,
+          "duration_s": 8.64,
+          "decode_s": 0.6435757069999681
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 3,
+          "reference_words": 17,
+          "prediction_words": 17,
+          "edits": 0,
+          "wer": 0.0,
+          "duration_s": 7.92,
+          "decode_s": 0.5798032930000545
+        },
+        {
+          "condition": "sequential_language_switch",
+          "index": 0,
+          "reference_words": 40,
+          "prediction_words": 27,
+          "edits": 18,
+          "wer": 0.45,
+          "duration_s": 27.48,
+          "decode_s": 2.286020322000013
+        },
+        {
+          "condition": "digital_silence",
+          "index": 0,
+          "reference_words": 0,
+          "prediction_words": 1,
+          "edits": 1,
+          "wer": null,
+          "duration_s": 3.0,
+          "decode_s": 0.2409151509999674
+        }
+      ]
+    },
+    {
+      "engine": "sherpa",
+      "lang": "en",
+      "model_bytes": 242081780,
+      "load_with_backend_s": 1.4047371169999678,
+      "peak_process_rss_mib": 498.27734375,
+      "conditions": {
+        "digital_silence": {
+          "records": 1,
+          "ref_words": 0,
+          "edits": 1,
+          "pooled_wer": null,
+          "decode_s": 0.25344410900004277,
+          "audio_s": 3.0,
+          "pooled_rtf": 0.08448136966668092,
+          "est_hours_23k_at_30s": null,
+          "est_hours_100k_at_30s": null
+        },
+        "overlap_target_plus5dB": {
+          "records": 4,
+          "ref_words": 88,
+          "edits": 30,
+          "pooled_wer": 0.3409090909090909,
+          "decode_s": 3.071729388000108,
+          "audio_s": 36.54,
+          "pooled_rtf": 0.08406484367816387,
+          "est_hours_23k_at_30s": null,
+          "est_hours_100k_at_30s": null
+        },
+        "read_clean": {
+          "records": 4,
+          "ref_words": 88,
+          "edits": 8,
+          "pooled_wer": 0.09090909090909091,
+          "decode_s": 3.094402164000144,
+          "audio_s": 36.54,
+          "pooled_rtf": 0.08468533563218784,
+          "est_hours_23k_at_30s": 16.231355996169334,
+          "est_hours_100k_at_30s": 70.57111302682321
+        },
+        "sequential_language_switch": {
+          "records": 1,
+          "ref_words": 40,
+          "edits": 15,
+          "pooled_wer": 0.375,
+          "decode_s": 2.5271245310000268,
+          "audio_s": 27.48,
+          "pooled_rtf": 0.09196231917758467,
+          "est_hours_23k_at_30s": null,
+          "est_hours_100k_at_30s": null
+        }
+      },
+      "rows": [
+        {
+          "condition": "read_clean",
+          "index": 0,
+          "reference_words": 19,
+          "prediction_words": 19,
+          "edits": 1,
+          "wer": 0.05263157894736842,
+          "duration_s": 10.56,
+          "decode_s": 0.9237621020000688
+        },
+        {
+          "condition": "read_clean",
+          "index": 1,
+          "reference_words": 21,
+          "prediction_words": 21,
+          "edits": 2,
+          "wer": 0.09523809523809523,
+          "duration_s": 8.76,
+          "decode_s": 0.7340548299999909
+        },
+        {
+          "condition": "read_clean",
+          "index": 2,
+          "reference_words": 33,
+          "prediction_words": 33,
+          "edits": 2,
+          "wer": 0.06060606060606061,
+          "duration_s": 11.46,
+          "decode_s": 0.983110717000045
+        },
+        {
+          "condition": "read_clean",
+          "index": 3,
+          "reference_words": 15,
+          "prediction_words": 14,
+          "edits": 3,
+          "wer": 0.2,
+          "duration_s": 5.76,
+          "decode_s": 0.453474515000039
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 0,
+          "reference_words": 19,
+          "prediction_words": 19,
+          "edits": 2,
+          "wer": 0.10526315789473684,
+          "duration_s": 10.56,
+          "decode_s": 0.9320351920000576
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 1,
+          "reference_words": 21,
+          "prediction_words": 25,
+          "edits": 24,
+          "wer": 1.1428571428571428,
+          "duration_s": 8.76,
+          "decode_s": 0.756443562999948
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 2,
+          "reference_words": 33,
+          "prediction_words": 33,
+          "edits": 2,
+          "wer": 0.06060606060606061,
+          "duration_s": 11.46,
+          "decode_s": 0.9288553869999987
+        },
+        {
+          "condition": "overlap_target_plus5dB",
+          "index": 3,
+          "reference_words": 15,
+          "prediction_words": 14,
+          "edits": 2,
+          "wer": 0.13333333333333333,
+          "duration_s": 5.76,
+          "decode_s": 0.4543952460001037
+        },
+        {
+          "condition": "sequential_language_switch",
+          "index": 0,
+          "reference_words": 40,
+          "prediction_words": 26,
+          "edits": 15,
+          "wer": 0.375,
+          "duration_s": 27.48,
+          "decode_s": 2.5271245310000268
+        },
+        {
+          "condition": "digital_silence",
+          "index": 0,
+          "reference_words": 0,
+          "prediction_words": 1,
+          "edits": 1,
+          "wer": null,
+          "duration_s": 3.0,
+          "decode_s": 0.25344410900004277
+        }
+      ]
+    }
+  ]
+}

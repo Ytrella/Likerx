@@ -1,0 +1,58 @@
+{
+  "mode": "precomputed repeated real model vectors from 54 synthetic docs; x86 latency only",
+  "results": [
+    {
+      "n": 23000,
+      "unique_source_docs": 54,
+      "query_count": 18,
+      "fts_bytes": 3010560,
+      "float32_vector_bytes": 35328128,
+      "fts_build_s": 0.08164454400002796,
+      "vector_copy_build_s": 0.13250003200005267,
+      "latency": {
+        "fts": {
+          "p50_ms": 0.7776964999948177,
+          "p95_ms": 5.036656199990826,
+          "n": 54
+        },
+        "vector": {
+          "p50_ms": 2.9809895000880715,
+          "p95_ms": 3.9451719000339835,
+          "n": 54
+        },
+        "hybrid": {
+          "p50_ms": 3.9322435000030964,
+          "p95_ms": 8.534763749867123,
+          "n": 54
+        }
+      }
+    },
+    {
+      "n": 100000,
+      "unique_source_docs": 54,
+      "query_count": 18,
+      "fts_bytes": 13086720,
+      "float32_vector_bytes": 153600128,
+      "fts_build_s": 0.2746865760000219,
+      "vector_copy_build_s": 0.21982244600008016,
+      "latency": {
+        "fts": {
+          "p50_ms": 3.1590040000537556,
+          "p95_ms": 18.35189225004114,
+          "n": 54
+        },
+        "vector": {
+          "p50_ms": 13.988192000056188,
+          "p95_ms": 16.64244960009,
+          "n": 54
+        },
+        "hybrid": {
+          "p50_ms": 18.0160725000178,
+          "p95_ms": 33.14264839995075,
+          "n": 54
+        }
+      }
+    }
+  ],
+  "whole_process_peak_rss_mib": 735.65625
+}

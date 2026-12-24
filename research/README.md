@@ -17,3 +17,5 @@
 
 - [Дополнительные проекты и metadata](P0_ALTERNATIVES_LOCAL_METADATA.md) — разрешённые локальные источники, точный join, новый автоматический источник не доказан.
 - [Progressive enrichment](PROGRESSIVE_ENRICHMENT.md) — отсутствие содержания, независимые этапы, модели и ограничения.
+
+- [L0–L5 integration contract](../experiments/p2-enrichment-contract/REPORT.md), [publisher metadata proof](../experiments/publisher-metadata-proof/REPORT.md) — новый этап. Другие замеры в [экспериментах](../experiments/README.md).

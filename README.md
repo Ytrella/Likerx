@@ -20,3 +20,5 @@
 Новый этап: [проверка источников, метаданных и синхронизации](research/P0_METADATA_AND_SYNC.md); [политика синхронизации](experiments/p0-sync-policy/check_sync_policy.js), [Share fallback](experiments/p1-share-inbox/REPORT.md), только стенды.
 
 Актуальный цикл: [завершение WebView](experiments/WEBVIEW_PHYSICAL_TEST_05.md), [Archive Inbox](experiments/archive-inbox/REPORT.md), [текстовый бенчмарк](experiments/p2-text-benchmark/REPORT.md), [OCR](experiments/p2-ocr-bench/REPORT.md), [поэтапное обогащение](research/PROGRESSIVE_ENRICHMENT.md).
+
+Новый пакет R&D после 21:18 — см. [WILLIAM_REPORT.md](WILLIAM_REPORT.md); [интерфейс интеллектуального обогащения](experiments/p2-enrichment-contract/REPORT.md), результаты настоящих локальных моделей и Android-стендов. Opus ведёт Connect; Dot ведёт содержательные данные и AI.

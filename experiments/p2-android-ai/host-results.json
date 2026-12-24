@@ -1,0 +1,20 @@
+{
+  "model_arm_bytes": 118412398,
+  "tokenizer_sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "model_sha256": "783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672",
+  "avx_sha256": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+  "token_counts": [
+    12,
+    12,
+    13,
+    10,
+    10,
+    9,
+    11,
+    16
+  ],
+  "min_cos_arm_graph_vs_avx2_graph_batch8_on_x86": 0.9939703941345215,
+  "min_cos_same_graph_batch1_vs_batch8_on_x86": 0.9951854348182678,
+  "runtime": "1.23.2",
+  "provider": "CPU x86_64; never ARM measurement"
+}

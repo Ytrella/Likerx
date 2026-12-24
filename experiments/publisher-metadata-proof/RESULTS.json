@@ -1,0 +1,45 @@
+{
+  "caption_sidecars": {
+    "en": {
+      "last_cue_end": "00:08:29,830",
+      "nondecreasing_start": true,
+      "positive_intervals": 154,
+      "revision": 970122353,
+      "text_sha256": "08eddb1dd30936100a292606daa6ca430c25b86b90e70d3399585664e2540fb7",
+      "timing_lines": 154,
+      "utf8_bytes": 13687
+    },
+    "ru": {
+      "last_cue_end": "00:08:29,830",
+      "nondecreasing_start": true,
+      "positive_intervals": 155,
+      "revision": 969868175,
+      "text_sha256": "c056e9fb66a3b4c06fdf5e221bf04618c55f8160568a1e27e37dfa73b3194801",
+      "timing_lines": 155,
+      "utf8_bytes": 21082
+    }
+  },
+  "publisher_index": {
+    "credited_fair_or_restricted_use": 2,
+    "distinct_ids": 10,
+    "eligible_table_rows_with_tiktok_link": 96,
+    "license_text": "CC BY-SA 4.0, credit Meta-Wiki contributors and link revision",
+    "nonempty_credit_cells": 10,
+    "nonempty_editorial_titles": 10,
+    "ordered_id_digest": "e8d0d505f13b73196145477c77c89ecb66a2f0653fad825e90bf10a48ebbfb5f",
+    "publisher_dates": 10,
+    "publisher_handles": [
+      "wikipedia"
+    ],
+    "revision": 30867562,
+    "rows_with_one_exact_post_id": 10,
+    "sample": 10,
+    "sample_rule": "first 10 data rows containing a TikTok link, in document order",
+    "whole_video_rights": "not established"
+  },
+  "request_count": {
+    "TikTok": 0,
+    "documents": 2,
+    "media": 0
+  }
+}

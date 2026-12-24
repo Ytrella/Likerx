@@ -1,0 +1,10 @@
+package lab.connect.archiveinbox;
+import java.io.*;import java.nio.file.*;import java.util.Arrays;
+public final class GateTest {
+ static int n;static void eq(String name,Object want,Object got){if(!want.equals(got))throw new AssertionError(name+": "+want+" != "+got);n++;}
+ public static void main(String[] a)throws Exception{Path d=Paths.get(a[0]);byte[] x=Files.readAllBytes(d.resolve("LX-A.zip")),y=Files.readAllBytes(d.resolve("LX-B.zip")),copy=Files.readAllBytes(d.resolve("LX-A-copy.zip"));
+ eq("slot A",0,Gate.slot("LX-A.zip"));eq("case-sensitive",-1,Gate.slot("lx-A.zip"));eq("real unrelated ignored",-1,Gate.slot("personal.zip"));eq("temporary ignored",-1,Gate.slot("LX-A.zip.part"));eq("partial listed",3,Gate.slot("LX-partial.zip"));eq("unknown size fail closed",false,Gate.sizeAllowed(-1));eq("known invalid length skipped",false,Gate.sizeAllowed(120));eq("max skip",false,Gate.sizeAllowed(4200));eq("size A",true,Gate.sizeAllowed(x.length));
+ eq("A",Gate.A,Gate.inspect(x));eq("copy same",Gate.A,Gate.inspect(copy));eq("B",Gate.B,Gate.inspect(y));eq("partial zip",Gate.PARTIAL,Gate.inspect(Files.readAllBytes(d.resolve("LX-partial.zip"))));eq("bad crc",Gate.CORRUPT,Gate.inspect(Files.readAllBytes(d.resolve("LX-bad-crc.zip"))));eq("unknown same size bytes",Gate.UNKNOWN,Gate.inspect(new byte[146]));eq("empty",Gate.UNKNOWN,Gate.inspect(new byte[0]));eq("large",Gate.UNKNOWN,Gate.inspect(new byte[4097]));
+ eq("two snapshots match",true,Gate.ready(Gate.A,1000,Gate.A,31000));eq("too early",false,Gate.ready(Gate.A,1000,Gate.A,30999));eq("changed",false,Gate.ready(Gate.A,1000,Gate.B,99000));eq("backwards",false,Gate.ready(Gate.A,99000,Gate.A,1000));eq("no previous",false,Gate.ready(null,0,Gate.A,31000));eq("bad state",false,Gate.ready(Gate.CORRUPT,0,Gate.CORRUPT,31000));
+ eq("bounded data",true,Arrays.equals(x,Gate.readBounded(new ByteArrayInputStream(x))));boolean rejected=false;try{Gate.readBounded(new ByteArrayInputStream(new byte[4097]));}catch(IOException yes){rejected=true;}eq("bounded oversized",true,rejected);System.out.println(n+"/"+n+" JVM fixture/CRC/readiness assertions passed");}
+}

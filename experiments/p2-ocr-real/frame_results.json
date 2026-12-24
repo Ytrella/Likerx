@@ -1,0 +1,35 @@
+{
+  "tiny_overlay_dhash": 1,
+  "tiny_overlay_bottom_mae": 0.8119965195655823,
+  "total": 30,
+  "overlay_frame": 7,
+  "dhash_distance": 5,
+  "bottom_mae": 6.815833568572998,
+  "fixed": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "scene": [
+    0,
+    7,
+    8,
+    12,
+    22
+  ],
+  "combined": [
+    0,
+    7,
+    8,
+    12,
+    22
+  ],
+  "overlay_detected": {
+    "fixed": false,
+    "scene": true,
+    "combined": true
+  }
+}

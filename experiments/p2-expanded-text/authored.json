@@ -1,0 +1,512 @@
+{
+ "labels": [
+  "transport",
+  "calendar",
+  "news",
+  "email",
+  "iot",
+  "weather",
+  "cooking"
+ ],
+ "prototypes": [
+  [
+   "Поездки и транспорт: дорога, такси, билеты и расписание рейсов.",
+   "Как добраться на поезде или автобусе, узнать пробки, стоимость поездки.",
+   "Transport: routes, traffic, train times, taxi rides and tickets.",
+   "Getting from one place to another by bus, cab or rail."
+  ],
+  [
+   "Календарь и встречи: добавить деловое событие, посмотреть или перенести планы.",
+   "Расписание мероприятий, личные приглашения и напоминания о назначенной встрече.",
+   "Calendar planning: appointments, meetings, adding or removing scheduled events.",
+   "Check a personal agenda or reschedule an appointment."
+  ],
+  [
+   "Новости: сводка последних событий в мире, заголовки дня, репортаж.",
+   "Что произошло в регионе, последние сообщения редакций и новости политики.",
+   "News reports, daily headlines and current affairs.",
+   "What happened around the world, updates from a newsroom."
+  ],
+  [
+   "Электронная почта: прочитать входящие письма, переслать или ответить адресату.",
+   "Почтовый ящик, вложения, адресная книга и отправка сообщений по email.",
+   "Email: read an inbox, reply, forward a message or attach a file.",
+   "Electronic mail, contacts, the outbox and message recipients."
+  ],
+  [
+   "Умный дом: управление светом, розеткой и бытовыми приборами.",
+   "Датчики и автоматизация дома, включение ламп и робота-пылесоса.",
+   "Smart home devices: operate lights, appliances and connected outlets.",
+   "Home automation scenes and switches for lamps and the robot vacuum."
+  ],
+  [
+   "Погода: температура воздуха, ветер, осадки и прогноз на завтра.",
+   "Метеоусловия, вероятность снега, жары, дождя и грозы.",
+   "Weather forecast: temperature, rain chances, snow and wind.",
+   "Outdoor conditions and upcoming storms or sunny days."
+  ],
+  [
+   "Приготовление еды: рецепт, ингредиенты, способы выпечки и тушения.",
+   "На кухне готовят домашние блюда, следят за временем варки и замешивают тесто.",
+   "Cooking and baking: recipes, ingredients, simmering and roasting.",
+   "Preparing homemade dishes and adjusting seasoning or cooking time."
+  ]
+ ],
+ "syn": {
+  "calibration": {
+   "single": [
+    [
+     "transport",
+     "ru",
+     "Электричка встала, стою на платформе."
+    ],
+    [
+     "calendar",
+     "en",
+     "Stacked my one-on-ones back to back."
+    ],
+    [
+     "news",
+     "mix",
+     "Дай morning briefing от редакции."
+    ],
+    [
+     "email",
+     "mix",
+     "Весь inbox опять в рассылках."
+    ],
+    [
+     "iot",
+     "en",
+     "Hey plug, cut power to the lamp."
+    ],
+    [
+     "weather",
+     "ru",
+     "Жарища, синоптики обещают плюс тридцать."
+    ],
+    [
+     "cooking",
+     "mix",
+     "Мешаем batter без комочков."
+    ]
+   ],
+   "multi": [
+    [
+     "transport weather",
+     "ru",
+     "Снегопад к вечеру, пригородные автобусы уже задерживаются."
+    ],
+    [
+     "calendar email",
+     "mix",
+     "Закинь созвон на четверг и send the invite by email."
+    ],
+    [
+     "iot weather",
+     "en",
+     "Forecast says a cold night; set the smart heater to eighteen."
+    ],
+    [
+     "news transport",
+     "mix",
+     "В news bulletin объясняют, почему закрыли линию метро."
+    ],
+    [
+     "cooking calendar",
+     "en",
+     "Book Friday for our class on folding dumplings."
+    ],
+    [
+     "email cooking",
+     "ru",
+     "Отправь тёте на почту пропорции для маринада."
+    ],
+    [
+     "iot cooking",
+     "mix",
+     "В smart oven ставлю рыбу запекаться с лимоном."
+    ]
+   ],
+   "unknown": [
+    "ru|Наконец-то дошло",
+    "en|Guess who did it again",
+    "mix|Лол, same vibe",
+    "ru|Вот эта штука сильная",
+    "en|The blue one, not that",
+    "mix|Ну просто wow"
+   ],
+   "url": [
+    "https://example.invalid/forecast/x",
+    "www.example.invalid/bread/11",
+    "https://example.invalid/inbox?q=письмо"
+   ]
+  },
+  "heldout": {
+   "single": [
+    [
+     "transport",
+     "mix",
+     "Шерим cab до пригородной платформы."
+    ],
+    [
+     "transport",
+     "ru",
+     "Трамвай укатил из-под носа, следующий нескоро."
+    ],
+    [
+     "transport",
+     "en",
+     "My bus pass taps in but refuses to tap out."
+    ],
+    [
+     "calendar",
+     "ru",
+     "Разнесла встречи по дням, а то всё налезает."
+    ],
+    [
+     "calendar",
+     "mix",
+     "Забей этот slot под ретро в пятницу."
+    ],
+    [
+     "calendar",
+     "en",
+     "Pencil in a catch-up before lunch break."
+    ],
+    [
+     "news",
+     "ru",
+     "Утренний выпуск разобрал вчерашние заявления мэра."
+    ],
+    [
+     "news",
+     "mix",
+     "Вечерний digest: главное из областных редакций."
+    ],
+    [
+     "news",
+     "en",
+     "The local bulletin leads with the council vote."
+    ],
+    [
+     "email",
+     "ru",
+     "Скинул документы ответом всем, упс."
+    ],
+    [
+     "email",
+     "mix",
+     "Сабж письма пустой, а attachment на месте."
+    ],
+    [
+     "email",
+     "en",
+     "Bounced again: the recipient mailbox is full."
+    ],
+    [
+     "iot",
+     "ru",
+     "Голосом гашу торшер прямо с дивана."
+    ],
+    [
+     "iot",
+     "mix",
+     "Перекинул bulb в другую комнату в приложении дома."
+    ],
+    [
+     "iot",
+     "en",
+     "The motion sensor triggers the porch lights at dusk."
+    ],
+    [
+     "weather",
+     "ru",
+     "К ночи подморозит, с утра обещали ледяную крупу."
+    ],
+    [
+     "weather",
+     "mix",
+     "По радару идёт heavy rain, зонт в сумку."
+    ],
+    [
+     "weather",
+     "en",
+     "The barometer is dropping and hail is on its way."
+    ],
+    [
+     "cooking",
+     "ru",
+     "Обжарка до румянца, дальше томлю под крышкой."
+    ],
+    [
+     "cooking",
+     "mix",
+     "Ложка tahini в соус — и перемешать."
+    ],
+    [
+     "cooking",
+     "en",
+     "Fold in the chopped herbs just before serving."
+    ]
+   ],
+   "multi": [
+    [
+     "transport weather",
+     "mix",
+     "Fog отменил паром: ищу другой маршрут через мост."
+    ],
+    [
+     "calendar email",
+     "ru",
+     "Перенеси собеседование на вторник и подтверди время письмом."
+    ],
+    [
+     "news transport",
+     "en",
+     "Today’s headlines: the overnight train line has reopened."
+    ],
+    [
+     "iot weather",
+     "mix",
+     "После предупреждения о заморозках включаю smart thermostat."
+    ],
+    [
+     "cooking email",
+     "en",
+     "I emailed my uncle the steps for braising the beans."
+    ],
+    [
+     "calendar cooking",
+     "ru",
+     "Добавь на воскресенье урок выпечки булочек с корицей."
+    ],
+    [
+     "iot cooking",
+     "en",
+     "The connected slow cooker starts the stew while I am out."
+    ],
+    [
+     "news weather",
+     "ru",
+     "В городском выпуске показали карту надвигающейся грозы."
+    ],
+    [
+     "calendar transport",
+     "mix",
+     "Поставь в календарь departure рейса и время регистрации."
+    ],
+    [
+     "email news",
+     "ru",
+     "Почтовая рассылка присылает подборку новостей муниципалитета."
+    ],
+    [
+     "iot calendar",
+     "mix",
+     "Внёс встречу монтажника smart plugs в ежедневник."
+    ],
+    [
+     "cooking weather",
+     "en",
+     "A heatwave is coming; here is how to make a cold cucumber soup."
+    ],
+    [
+     "transport email",
+     "mix",
+     "Отправила на почту boarding pass на утренний рейс."
+    ],
+    [
+     "news cooking",
+     "ru",
+     "В сегодняшнем выпуске новостей шеф объясняет, как запечь корнеплоды."
+    ],
+    [
+     "email weather",
+     "mix",
+     "На почте alert о том, сколько снега выпадет ночью."
+    ],
+    [
+     "calendar weather",
+     "ru",
+     "Отмечаю в ежедневнике субботнюю экскурсию и смотрю прогноз дождя."
+    ],
+    [
+     "news calendar",
+     "en",
+     "The newsroom publishes its local headlines at my scheduled daily briefing."
+    ],
+    [
+     "calendar iot",
+     "ru",
+     "Запланируй на среду проверку домашних датчиков движения."
+    ],
+    [
+     "transport cooking",
+     "en",
+     "I took the sleeper train and cooked noodles in my tiny compartment."
+    ],
+    [
+     "news iot",
+     "mix",
+     "В tech news показали управление домашним термостатом."
+    ],
+    [
+     "email iot",
+     "ru",
+     "Датчик открытия двери умного дома отправляет отчёт в почтовый ящик."
+    ]
+   ],
+   "unknown": [
+    "ru|Что-то он подвис и молчит",
+    "en|That escalated rather quickly",
+    "mix|Самый обычный random момент",
+    "ru|А с этим как быть?",
+    "en|Saving this for another day",
+    "mix|Вот такой небольшой update",
+    "ru|Тут сработало не сразу",
+    "en|Better on the second try",
+    "mix|Ого, какой upgrade",
+    "ru|Какая разница, завтра или послезавтра?",
+    "en|It is the last one on the right",
+    "mix|От этого просто no words"
+   ],
+   "url": [
+    "https://example.invalid/kitchen/soup",
+    "www.example.invalid/mail/news26",
+    "http://example.invalid/поезд",
+    "https://example.invalid/радар https://example.invalid/meteo",
+    "www.example.invalid/smart/home/7",
+    "https://example.invalid/cal?id=food"
+   ]
+  }
+ },
+ "searches": [
+  [
+   "ru",
+   "Где был совет, как не пропустить пересадку на электричку?",
+   "Включила напоминание за станцию до смены пригородного поезда.",
+   "Разобрали схему перехода между пригородными платформами.",
+   "Пересадка орхидеи в горшок побольше."
+  ],
+  [
+   "en",
+   "How do I undo an email I just sent by mistake?",
+   "Enable a short cancellation window for outgoing mail.",
+   "Delay the outbox so that a mistaken recipient can be fixed.",
+   "Return a package shipped to the wrong address."
+  ],
+  [
+   "ru",
+   "Найди, где объясняли, почему тесто оседает после духовки.",
+   "A loaf caves in when the middle is still underbaked.",
+   "Как проверить готовность мякиша перед тем, как вынуть форму.",
+   "Шкаф осел под тяжестью форм для выпечки."
+  ],
+  [
+   "mix",
+   "Куда исчез мой invite на повторяющийся созвон?",
+   "An exception to a recurring meeting hid the next occurrence.",
+   "Проверяем серию событий, если одно приглашение календаря пропало.",
+   "Инвайт в закрытое сообщество закончился."
+  ],
+  [
+   "en",
+   "Find the bit about checking if it will freeze overnight.",
+   "Прогноз минимальной температуры у земли покажет вероятность ночного заморозка.",
+   "Look up the pre-dawn low before leaving plants outside.",
+   "Freeze soup portions overnight in a shallow tray."
+  ],
+  [
+   "ru",
+   "Как читали новости, не повторяя один сюжет от разных изданий?",
+   "Сводка склеивает одинаковую новость нескольких редакций по событию.",
+   "A briefing groups wire reports that describe the same incident.",
+   "Группировка одинаковых писем в цепочки."
+  ],
+  [
+   "en",
+   "Where was the tip for dimming a lamp when nobody is around?",
+   "Датчик присутствия переводит светильник в тусклый режим в пустой комнате.",
+   "Occupancy routines reduce smart-bulb brightness when a room empties.",
+   "A desk lamp went dim because its battery was flat."
+  ],
+  [
+   "ru",
+   "Хочу снова найти, как спасти пересоленную похлёбку.",
+   "Разбавляю слишком солёный бульон несолёной основой маленькими порциями.",
+   "Balance an over-seasoned broth by adding unseasoned stock.",
+   "Похлёбка на завтра: сразу солим воду."
+  ],
+  [
+   "mix",
+   "Есть сохранёнка про refund за отменённый рейс?",
+   "Если перевозчик отменил полёт, подайте заявление на возврат тарифа.",
+   "Keep the cancellation notice to reclaim your plane fare.",
+   "Возврат средств за подписку перед поездкой."
+  ],
+  [
+   "en",
+   "What explained how to spot a forged sender address?",
+   "Проверьте домен после собаки, отображаемое имя легко имитировать.",
+   "A familiar display name can conceal a lookalike email domain.",
+   "How to choose a short, memorable sender nickname."
+  ],
+  [
+   "ru",
+   "Ищу объяснение: чем предупреждение о шторме отличается от прогноза?",
+   "An official storm warning flags hazardous conditions, not just a likely shower.",
+   "Метеослужба отличает обычный прогноз осадков от сообщения об опасности.",
+   "Штормовое название команды не связано с погодой."
+  ],
+  [
+   "en",
+   "How did I stop two bookings landing on top of each other?",
+   "Reserve buffer slots so that appointments cannot overlap.",
+   "Задайте календарю минимальный интервал между концом встречи и следующей бронью.",
+   "Book two adjacent seats for one train journey."
+  ],
+  [
+   "ru",
+   "Где объясняли, как выключить все домашние розетки одной командой?",
+   "Объедините управляемые розетки в сцену отключения всего дома.",
+   "One smart-home scene cuts power to a group of outlets.",
+   "Как обесточить квартиру механическим автоматом в щитке."
+  ],
+  [
+   "mix",
+   "Покажи способ читать local press по одному району.",
+   "Лента районных редакций отфильтрована по границе муниципалитета.",
+   "The bulletin lists only reporting for a chosen borough.",
+   "A printing press turns out local souvenir postcards."
+  ],
+  [
+   "en",
+   "Which note explained getting a bike onto the suburban rail line?",
+   "Провоз велосипеда в пригородном составе требует отдельного места у дверей.",
+   "Check bicycle carriage rules before boarding the commuter service.",
+   "Cycle along the disused suburban rail trail."
+  ],
+  [
+   "ru",
+   "На каком шаге надо дать мясу отдохнуть после жарки?",
+   "Rest a seared steak off the heat before you slice it.",
+   "После обжарки перенесите кусок на доску и подождите перед нарезкой.",
+   "Перерыв на отдых перед началом приготовления ужина."
+  ],
+  [
+   "mix",
+   "Ищу быстрый фильтр для inbox с тяжёлыми вложениями.",
+   "Search mail by attachment size to find the largest files.",
+   "Почтовое правило выводит только письма с крупными приложениями.",
+   "A water filter cartridge is heavy after use."
+  ],
+  [
+   "en",
+   "Where did I save the way to schedule a call across two time zones?",
+   "Время видеовстречи сверяют по рабочим часам обоих регионов.",
+   "The calendar compares both participants’ local clocks before picking a slot.",
+   "Turn a souvenir clock forward after the holiday."
+  ]
+ ]
+}

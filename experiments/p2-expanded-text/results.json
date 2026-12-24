@@ -1,0 +1,10593 @@
+{
+ "models": {
+  "tfidf": {
+   "threshold": 0.08,
+   "gap": 0.08,
+   "calibration": {
+    "n": 123,
+    "tp": 72,
+    "fp": 71,
+    "fn": 33,
+    "micro_p": 0.5034965034965035,
+    "micro_r": 0.6857142857142857,
+    "micro_f1": 0.5806451612903226,
+    "macro_p": 0.537438751724466,
+    "macro_r": 0.6885204081632653,
+    "macro_f1": 0.585686865612974,
+    "exact_set": 0.42276422764227645,
+    "accepted": 101,
+    "abstain": 22,
+    "coverage": 0.8211382113821138,
+    "false_accept_empty": 14,
+    "gold_empty": 25,
+    "both_exact": 1
+   },
+   "heldout": {
+    "all": {
+     "n": 316,
+     "tp": 184,
+     "fp": 172,
+     "fn": 103,
+     "micro_p": 0.5168539325842697,
+     "micro_r": 0.6411149825783972,
+     "micro_f1": 0.5723172628304821,
+     "macro_p": 0.5381142320592108,
+     "macro_r": 0.6421727227476356,
+     "macro_f1": 0.5716528869309716,
+     "exact_set": 0.41139240506329117,
+     "accepted": 262,
+     "abstain": 54,
+     "coverage": 0.8291139240506329,
+     "false_accept_empty": 34,
+     "gold_empty": 50,
+     "both_exact": 2
+    },
+    "lang:en": {
+     "n": 145,
+     "tp": 88,
+     "fp": 98,
+     "fn": 43,
+     "micro_p": 0.4731182795698925,
+     "micro_r": 0.6717557251908397,
+     "micro_f1": 0.555205047318612,
+     "macro_p": 0.5113296186572048,
+     "macro_r": 0.6766917293233082,
+     "macro_f1": 0.5593926305681082,
+     "exact_set": 0.36551724137931035,
+     "accepted": 132,
+     "abstain": 13,
+     "coverage": 0.9103448275862069,
+     "false_accept_empty": 19,
+     "gold_empty": 20,
+     "both_exact": 1
+    },
+    "lang:mix": {
+     "n": 18,
+     "tp": 11,
+     "fp": 3,
+     "fn": 10,
+     "micro_p": 0.7857142857142857,
+     "micro_r": 0.5238095238095238,
+     "micro_f1": 0.6285714285714286,
+     "macro_p": 0.6904761904761905,
+     "macro_r": 0.4642857142857143,
+     "macro_f1": 0.5197278911564626,
+     "exact_set": 0.3888888888888889,
+     "accepted": 12,
+     "abstain": 6,
+     "coverage": 0.6666666666666666,
+     "false_accept_empty": 1,
+     "gold_empty": 4,
+     "both_exact": 0
+    },
+    "lang:na": {
+     "n": 6,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 1.0,
+     "accepted": 0,
+     "abstain": 6,
+     "coverage": 0.0,
+     "false_accept_empty": 0,
+     "gold_empty": 6,
+     "both_exact": 0
+    },
+    "lang:ru": {
+     "n": 147,
+     "tp": 85,
+     "fp": 71,
+     "fn": 50,
+     "micro_p": 0.5448717948717948,
+     "micro_r": 0.6296296296296297,
+     "micro_f1": 0.584192439862543,
+     "macro_p": 0.6191557622404972,
+     "macro_r": 0.6348476232598302,
+     "macro_f1": 0.5750131023600412,
+     "exact_set": 0.43537414965986393,
+     "accepted": 118,
+     "abstain": 29,
+     "coverage": 0.8027210884353742,
+     "false_accept_empty": 14,
+     "gold_empty": 20,
+     "both_exact": 1
+    },
+    "origin:MASSIVE": {
+     "n": 256,
+     "tp": 154,
+     "fp": 146,
+     "fn": 70,
+     "micro_p": 0.5133333333333333,
+     "micro_r": 0.6875,
+     "micro_f1": 0.5877862595419847,
+     "macro_p": 0.533478808699893,
+     "macro_r": 0.6875,
+     "macro_f1": 0.5874856592237431,
+     "exact_set": 0.43359375,
+     "accepted": 222,
+     "abstain": 34,
+     "coverage": 0.8671875,
+     "false_accept_empty": 26,
+     "gold_empty": 32,
+     "both_exact": 0
+    },
+    "origin:authored": {
+     "n": 60,
+     "tp": 30,
+     "fp": 26,
+     "fn": 33,
+     "micro_p": 0.5357142857142857,
+     "micro_r": 0.47619047619047616,
+     "micro_f1": 0.5042016806722689,
+     "macro_p": 0.5778388278388278,
+     "macro_r": 0.48095238095238096,
+     "macro_f1": 0.47844017989971105,
+     "exact_set": 0.31666666666666665,
+     "accepted": 40,
+     "abstain": 20,
+     "coverage": 0.6666666666666666,
+     "false_accept_empty": 8,
+     "gold_empty": 18,
+     "both_exact": 2
+    },
+    "kind:multi": {
+     "n": 21,
+     "tp": 20,
+     "fp": 9,
+     "fn": 22,
+     "micro_p": 0.6896551724137931,
+     "micro_r": 0.47619047619047616,
+     "micro_f1": 0.5633802816901409,
+     "macro_p": 0.7149659863945577,
+     "macro_r": 0.48231292517006796,
+     "macro_f1": 0.540942390942391,
+     "exact_set": 0.09523809523809523,
+     "accepted": 20,
+     "abstain": 1,
+     "coverage": 0.9523809523809523,
+     "false_accept_empty": 0,
+     "gold_empty": 0,
+     "both_exact": 2
+    },
+    "kind:out_of_scope": {
+     "n": 32,
+     "tp": 0,
+     "fp": 32,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 0.1875,
+     "accepted": 26,
+     "abstain": 6,
+     "coverage": 0.8125,
+     "false_accept_empty": 26,
+     "gold_empty": 32,
+     "both_exact": 0
+    },
+    "kind:single": {
+     "n": 245,
+     "tp": 164,
+     "fp": 121,
+     "fn": 81,
+     "micro_p": 0.5754385964912281,
+     "micro_r": 0.6693877551020408,
+     "micro_f1": 0.6188679245283019,
+     "macro_p": 0.5959002240177201,
+     "macro_r": 0.6693877551020408,
+     "macro_f1": 0.6164287109398547,
+     "exact_set": 0.45714285714285713,
+     "accepted": 208,
+     "abstain": 37,
+     "coverage": 0.8489795918367347,
+     "false_accept_empty": 0,
+     "gold_empty": 0,
+     "both_exact": 0
+    },
+    "kind:unknown": {
+     "n": 12,
+     "tp": 0,
+     "fp": 10,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 0.3333333333333333,
+     "accepted": 8,
+     "abstain": 4,
+     "coverage": 0.6666666666666666,
+     "false_accept_empty": 8,
+     "gold_empty": 12,
+     "both_exact": 0
+    },
+    "kind:url": {
+     "n": 6,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 1.0,
+     "accepted": 0,
+     "abstain": 6,
+     "coverage": 0.0,
+     "false_accept_empty": 0,
+     "gold_empty": 6,
+     "both_exact": 0
+    }
+   },
+   "per_class": {
+    "transport": {
+     "n": 316,
+     "tp": 35,
+     "fp": 34,
+     "fn": 5,
+     "micro_p": 0.5072463768115942,
+     "micro_r": 0.875,
+     "micro_f1": 0.6422018348623854,
+     "macro_p": 0.5072463768115942,
+     "macro_r": 0.875,
+     "macro_f1": 0.6422018348623854,
+     "exact_set": 0.8765822784810127,
+     "accepted": 69,
+     "abstain": 247,
+     "coverage": 0.21835443037974683,
+     "false_accept_empty": 34,
+     "gold_empty": 276,
+     "both_exact": 0
+    },
+    "calendar": {
+     "n": 316,
+     "tp": 24,
+     "fp": 13,
+     "fn": 18,
+     "micro_p": 0.6486486486486487,
+     "micro_r": 0.5714285714285714,
+     "micro_f1": 0.6075949367088608,
+     "macro_p": 0.6486486486486487,
+     "macro_r": 0.5714285714285714,
+     "macro_f1": 0.6075949367088608,
+     "exact_set": 0.9018987341772152,
+     "accepted": 37,
+     "abstain": 279,
+     "coverage": 0.11708860759493671,
+     "false_accept_empty": 13,
+     "gold_empty": 274,
+     "both_exact": 0
+    },
+    "news": {
+     "n": 316,
+     "tp": 32,
+     "fp": 47,
+     "fn": 9,
+     "micro_p": 0.4050632911392405,
+     "micro_r": 0.7804878048780488,
+     "micro_f1": 0.5333333333333333,
+     "macro_p": 0.4050632911392405,
+     "macro_r": 0.7804878048780488,
+     "macro_f1": 0.5333333333333333,
+     "exact_set": 0.8227848101265823,
+     "accepted": 79,
+     "abstain": 237,
+     "coverage": 0.25,
+     "false_accept_empty": 47,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "email": {
+     "n": 316,
+     "tp": 25,
+     "fp": 23,
+     "fn": 16,
+     "micro_p": 0.5208333333333334,
+     "micro_r": 0.6097560975609756,
+     "micro_f1": 0.5617977528089888,
+     "macro_p": 0.5208333333333334,
+     "macro_r": 0.6097560975609756,
+     "macro_f1": 0.5617977528089888,
+     "exact_set": 0.8765822784810127,
+     "accepted": 48,
+     "abstain": 268,
+     "coverage": 0.1518987341772152,
+     "false_accept_empty": 23,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "iot": {
+     "n": 316,
+     "tp": 22,
+     "fp": 16,
+     "fn": 19,
+     "micro_p": 0.5789473684210527,
+     "micro_r": 0.5365853658536586,
+     "micro_f1": 0.5569620253164557,
+     "macro_p": 0.5789473684210527,
+     "macro_r": 0.5365853658536586,
+     "macro_f1": 0.5569620253164557,
+     "exact_set": 0.8892405063291139,
+     "accepted": 38,
+     "abstain": 278,
+     "coverage": 0.12025316455696203,
+     "false_accept_empty": 16,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "weather": {
+     "n": 316,
+     "tp": 26,
+     "fp": 26,
+     "fn": 15,
+     "micro_p": 0.5,
+     "micro_r": 0.6341463414634146,
+     "micro_f1": 0.5591397849462365,
+     "macro_p": 0.5,
+     "macro_r": 0.6341463414634146,
+     "macro_f1": 0.5591397849462365,
+     "exact_set": 0.870253164556962,
+     "accepted": 52,
+     "abstain": 264,
+     "coverage": 0.16455696202531644,
+     "false_accept_empty": 26,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "cooking": {
+     "n": 316,
+     "tp": 20,
+     "fp": 13,
+     "fn": 21,
+     "micro_p": 0.6060606060606061,
+     "micro_r": 0.4878048780487805,
+     "micro_f1": 0.5405405405405406,
+     "macro_p": 0.6060606060606061,
+     "macro_r": 0.4878048780487805,
+     "macro_f1": 0.5405405405405406,
+     "exact_set": 0.8924050632911392,
+     "accepted": 33,
+     "abstain": 283,
+     "coverage": 0.10443037974683544,
+     "false_accept_empty": 13,
+     "gold_empty": 275,
+     "both_exact": 0
+    }
+   },
+   "heldout_batch_seconds": 0.034223374999896805,
+   "predictions": [
+    {
+     "id": "M:en:9931",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:1030",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "calendar",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1071",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "news",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:12162",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:5332",
+     "gold": [],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:6178",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:10220",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7262",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:5",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:2203",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:11",
+     "gold": [
+      "cooking",
+      "weather"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:319",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:6",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:15271",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:15472",
+     "gold": [],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:997",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:10931",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10053",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:5411",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:3",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:6962",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:765",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:1993",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:3008",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:11",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:17023",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:17136",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:15982",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:12526",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4449",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:764",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:8",
+     "gold": [
+      "calendar",
+      "transport"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:7767",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:726",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:5270",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4871",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:9923",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "calendar",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:1511",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12442",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:9943",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:6515",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:12343",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:491",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:17054",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:16",
+     "gold": [
+      "news",
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:1120",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16529",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:1151",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:6",
+     "gold": [
+      "iot",
+      "cooking"
+     ],
+     "assigned": [
+      "email",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:2234",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:2",
+     "gold": [
+      "news",
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4953",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:15274",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:12",
+     "gold": [
+      "transport",
+      "email"
+     ],
+     "assigned": [
+      "email",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:158",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1759",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16399",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:4377",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:10",
+     "gold": [],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:4689",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:4402",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:0",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:16045",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:585",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:8568",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:7",
+     "gold": [
+      "news",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:1474",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:5574",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:14",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "news",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12299",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:13491",
+     "gold": [],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:15957",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:12618",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:11",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12932",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:9940",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7567",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:279",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:6446",
+     "gold": [],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10171",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:3568",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:1360",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12869",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:16089",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:680",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:20",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12381",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12835",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12251",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:10132",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:10125",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:19",
+     "gold": [
+      "news",
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:9053",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:2160",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:15815",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16297",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:2",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:8",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:7014",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:5678",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:multi:10",
+     "gold": [
+      "iot",
+      "calendar"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10855",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:18",
+     "gold": [
+      "transport",
+      "cooking"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:7",
+     "gold": [],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:15200",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:2298",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10016",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "email",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:5774",
+     "gold": [],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:10061",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12873",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:333",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:15113",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:17098",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:4680",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "transport",
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8907",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16780",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10226",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "iot",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:1617",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:9153",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8119",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:1",
+     "gold": [
+      "calendar",
+      "email"
+     ],
+     "assigned": [
+      "weather",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:5427",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12759",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:9962",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:8100",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:3337",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "iot",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12846",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:9015",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:6172",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:389",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:6568",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3447",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:2264",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10055",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:6746",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "transport",
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:10166",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:3",
+     "gold": [
+      "iot",
+      "weather"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:16648",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:url:0",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12779",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:8043",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8290",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16642",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:6",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:8001",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "weather",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:2898",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9969",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:451",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:17157",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:12240",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:5026",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:442",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:13",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12308",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:16496",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:7294",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:8426",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:80",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:2384",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16886",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:8276",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:3037",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:4826",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:9030",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:1750",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:590",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10213",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:single:9",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:2639",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:1308",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16170",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:0",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10772",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:7293",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:15987",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:6542",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2816",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "transport",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:1191",
+     "gold": [],
+     "assigned": [
+      "email",
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:20",
+     "gold": [
+      "email",
+      "iot"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12722",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:2512",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "transport",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:1870",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3329",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:411",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:10",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:3101",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10679",
+     "gold": [],
+     "assigned": [
+      "transport",
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12452",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:15249",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:10177",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "transport",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:3624",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "transport",
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4606",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:15311",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:8",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:9",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:19",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:15",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:13023",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:0",
+     "gold": [
+      "transport",
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:10954",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2917",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:17",
+     "gold": [
+      "calendar",
+      "iot"
+     ],
+     "assigned": [
+      "weather",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:4400",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9961",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:1",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:6023",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:8631",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12339",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10534",
+     "gold": [],
+     "assigned": [
+      "transport",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12716",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:5296",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12329",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10792",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:6433",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:3426",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:8280",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:4496",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:18",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:10512",
+     "gold": [],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:8116",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:7467",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:16911",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:8846",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:4412",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:17143",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:url:5",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:url:3",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2960",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1014",
+     "gold": [],
+     "assigned": [
+      "news",
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:single:3",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:10105",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:951",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12710",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:1423",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16146",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9918",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:7565",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16710",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar",
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:4",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:5955",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "email",
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:single:5",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:4001",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:4",
+     "gold": [
+      "cooking",
+      "email"
+     ],
+     "assigned": [
+      "email",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:665",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:16455",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:9",
+     "gold": [
+      "email",
+      "news"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:16",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "email",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12838",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:16427",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:2201",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3418",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12581",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:15213",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:6041",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16763",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:13",
+     "gold": [
+      "news",
+      "cooking"
+     ],
+     "assigned": [
+      "transport",
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:6517",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:3785",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:15592",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:multi:14",
+     "gold": [
+      "email",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:8670",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:5176",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:15",
+     "gold": [
+      "calendar",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16148",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:4443",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:9941",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:9986",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "calendar",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:4313",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:5524",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:2",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:4173",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:single:17",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "email",
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:15359",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:2263",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "news",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:16245",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12340",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12693",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:7531",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:6077",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:9912",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:9137",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:3253",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10049",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "transport",
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:5",
+     "gold": [
+      "calendar",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:12874",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:299",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12724",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:12536",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:11140",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:1684",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:4346",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:10099",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:4772",
+     "gold": [],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:2551",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7289",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:url:4",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12813",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:1",
+     "gold": [
+      "transport"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:unknown:4",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:3039",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:6194",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10038",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:12182",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "news",
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:12",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:9976",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "iot",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:10045",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "iot",
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:url:1",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:16373",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:9977",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1160",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "transport",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:4589",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:16892",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:3822",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16813",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:7",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:url:2",
+     "gold": [],
+     "assigned": []
+    }
+   ],
+   "cluster": [
+    [
+     17,
+     0.0350012143197351,
+     0.16259433176421167
+    ],
+    [
+     31,
+     0.025469146800069346,
+     0.1372708567795024
+    ],
+    [
+     53,
+     0.03303236792081904,
+     0.15071264453185837
+    ]
+   ],
+   "retrieval": {
+    "all": {
+     "ndcg5": 0.1629953087382021,
+     "mrr10": 0.29497354497354494,
+     "recall5": 0.25,
+     "n": 18
+    },
+    "by_language": {
+     "ru": {
+      "ndcg5": 0.24238413691794078,
+      "mrr10": 0.4775510204081633,
+      "recall5": 0.2857142857142857,
+      "n": 7
+     },
+     "en": {
+      "ndcg5": 0.03388951412315031,
+      "mrr10": 0.11428571428571428,
+      "recall5": 0.14285714285714285,
+      "n": 7
+     },
+     "mix": {
+      "ndcg5": 0.25,
+      "mrr10": 0.29166666666666663,
+      "recall5": 0.375,
+      "n": 4
+     }
+    },
+    "per_query": [
+     {
+      "query": 0,
+      "lang": "ru",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d2b",
+       "d0c",
+       "d12c",
+       "d10c",
+       "d15c"
+      ]
+     },
+     {
+      "query": 1,
+      "lang": "en",
+      "ndcg5": 0.11861329943102608,
+      "mrr10": 0.25,
+      "recall5": 0.5,
+      "top5": [
+       "d10a",
+       "d9b",
+       "d9c",
+       "d1b",
+       "d7b"
+      ]
+     },
+     {
+      "query": 2,
+      "lang": "ru",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d9a",
+       "d15b",
+       "d2c",
+       "d5c",
+       "d10b"
+      ]
+     },
+     {
+      "query": 3,
+      "lang": "mix",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d7c",
+       "d15b",
+       "d15c",
+       "d8a",
+       "d10c"
+      ]
+     },
+     {
+      "query": 4,
+      "lang": "en",
+      "ndcg5": 0.0,
+      "mrr10": 0.1,
+      "recall5": 0.0,
+      "top5": [
+       "d4c",
+       "d16a",
+       "d15a",
+       "d14b",
+       "d17b"
+      ]
+     },
+     {
+      "query": 5,
+      "lang": "ru",
+      "ndcg5": 0.3196311965446524,
+      "mrr10": 0.2,
+      "recall5": 0.5,
+      "top5": [
+       "d2b",
+       "d10c",
+       "d12c",
+       "d10b",
+       "d5a"
+      ]
+     },
+     {
+      "query": 6,
+      "lang": "en",
+      "ndcg5": 0.11861329943102608,
+      "mrr10": 0.25,
+      "recall5": 0.5,
+      "top5": [
+       "d6c",
+       "d2a",
+       "d13b",
+       "d6b",
+       "d1a"
+      ]
+     },
+     {
+      "query": 7,
+      "lang": "ru",
+      "ndcg5": 0.0,
+      "mrr10": 0.14285714285714285,
+      "recall5": 0.0,
+      "top5": [
+       "d2b",
+       "d12c",
+       "d7c",
+       "d0c",
+       "d15c"
+      ]
+     },
+     {
+      "query": 8,
+      "lang": "mix",
+      "ndcg5": 0.41311732856427996,
+      "mrr10": 0.3333333333333333,
+      "recall5": 0.5,
+      "top5": [
+       "d8c",
+       "d0a",
+       "d8a",
+       "d2b",
+       "d10b"
+      ]
+     },
+     {
+      "query": 9,
+      "lang": "en",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d9c",
+       "d1c",
+       "d8b",
+       "d7b",
+       "d16a"
+      ]
+     },
+     {
+      "query": 10,
+      "lang": "ru",
+      "ndcg5": 0.27541155237618664,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d10b",
+       "d10c",
+       "d3b",
+       "d4a",
+       "d8a"
+      ]
+     },
+     {
+      "query": 11,
+      "lang": "en",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d11c",
+       "d9c",
+       "d12b",
+       "d7b",
+       "d10a"
+      ]
+     },
+     {
+      "query": 12,
+      "lang": "ru",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d12a",
+       "d2b",
+       "d12c",
+       "d10c",
+       "d0a"
+      ]
+     },
+     {
+      "query": 13,
+      "lang": "mix",
+      "ndcg5": 0.41311732856427996,
+      "mrr10": 0.3333333333333333,
+      "recall5": 0.5,
+      "top5": [
+       "d13c",
+       "d17b",
+       "d13a",
+       "d5a",
+       "d17a"
+      ]
+     },
+     {
+      "query": 14,
+      "lang": "en",
+      "ndcg5": 0.0,
+      "mrr10": 0.1,
+      "recall5": 0.0,
+      "top5": [
+       "d14c",
+       "d3a",
+       "d13b",
+       "d8b",
+       "d16a"
+      ]
+     },
+     {
+      "query": 15,
+      "lang": "ru",
+      "ndcg5": 0.27541155237618664,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d15b",
+       "d9a",
+       "d15c",
+       "d2b",
+       "d7c"
+      ]
+     },
+     {
+      "query": 16,
+      "lang": "mix",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d2c",
+       "d16b",
+       "d13a",
+       "d7a",
+       "d0b"
+      ]
+     },
+     {
+      "query": 17,
+      "lang": "en",
+      "ndcg5": 0.0,
+      "mrr10": 0.1,
+      "recall5": 0.0,
+      "top5": [
+       "d11c",
+       "d1c",
+       "d3a",
+       "d8b",
+       "d16a"
+      ]
+     }
+    ]
+   },
+   "peak_rss_kib_whole_worker": 193184
+  },
+  "minilm": {
+   "threshold": 0.3,
+   "gap": 0.02,
+   "calibration": {
+    "n": 123,
+    "tp": 85,
+    "fp": 25,
+    "fn": 20,
+    "micro_p": 0.7727272727272727,
+    "micro_r": 0.8095238095238095,
+    "micro_f1": 0.7906976744186046,
+    "macro_p": 0.8112529292653516,
+    "macro_r": 0.8106292517006803,
+    "macro_f1": 0.80010721488554,
+    "exact_set": 0.6829268292682927,
+    "accepted": 102,
+    "abstain": 21,
+    "coverage": 0.8292682926829268,
+    "false_accept_empty": 13,
+    "gold_empty": 25,
+    "both_exact": 1
+   },
+   "heldout": {
+    "all": {
+     "n": 316,
+     "tp": 238,
+     "fp": 55,
+     "fn": 49,
+     "micro_p": 0.8122866894197952,
+     "micro_r": 0.8292682926829268,
+     "micro_f1": 0.8206896551724138,
+     "macro_p": 0.8227943683638935,
+     "macro_r": 0.8299236767877883,
+     "macro_f1": 0.8225064902082648,
+     "exact_set": 0.7310126582278481,
+     "accepted": 283,
+     "abstain": 33,
+     "coverage": 0.8955696202531646,
+     "false_accept_empty": 31,
+     "gold_empty": 50,
+     "both_exact": 2
+    },
+    "lang:en": {
+     "n": 145,
+     "tp": 113,
+     "fp": 22,
+     "fn": 18,
+     "micro_p": 0.837037037037037,
+     "micro_r": 0.8625954198473282,
+     "micro_f1": 0.849624060150376,
+     "macro_p": 0.8473566619630308,
+     "macro_r": 0.8610812746151092,
+     "macro_f1": 0.8502952860095718,
+     "exact_set": 0.7724137931034483,
+     "accepted": 130,
+     "abstain": 15,
+     "coverage": 0.896551724137931,
+     "false_accept_empty": 13,
+     "gold_empty": 20,
+     "both_exact": 1
+    },
+    "lang:mix": {
+     "n": 18,
+     "tp": 13,
+     "fp": 3,
+     "fn": 8,
+     "micro_p": 0.8125,
+     "micro_r": 0.6190476190476191,
+     "micro_f1": 0.7027027027027027,
+     "macro_p": 0.8333333333333334,
+     "macro_r": 0.6309523809523808,
+     "macro_f1": 0.6625850340136055,
+     "exact_set": 0.3888888888888889,
+     "accepted": 15,
+     "abstain": 3,
+     "coverage": 0.8333333333333334,
+     "false_accept_empty": 2,
+     "gold_empty": 4,
+     "both_exact": 0
+    },
+    "lang:na": {
+     "n": 6,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 1.0,
+     "accepted": 0,
+     "abstain": 6,
+     "coverage": 0.0,
+     "false_accept_empty": 0,
+     "gold_empty": 6,
+     "both_exact": 0
+    },
+    "lang:ru": {
+     "n": 147,
+     "tp": 112,
+     "fp": 30,
+     "fn": 23,
+     "micro_p": 0.7887323943661971,
+     "micro_r": 0.8296296296296296,
+     "micro_f1": 0.8086642599277978,
+     "macro_p": 0.8111493147983831,
+     "macro_r": 0.8342747625365936,
+     "macro_f1": 0.8154761904761905,
+     "exact_set": 0.7210884353741497,
+     "accepted": 138,
+     "abstain": 9,
+     "coverage": 0.9387755102040817,
+     "false_accept_empty": 16,
+     "gold_empty": 20,
+     "both_exact": 1
+    },
+    "origin:MASSIVE": {
+     "n": 256,
+     "tp": 198,
+     "fp": 45,
+     "fn": 26,
+     "micro_p": 0.8148148148148148,
+     "micro_r": 0.8839285714285714,
+     "micro_f1": 0.8479657387580299,
+     "macro_p": 0.8251540546769991,
+     "macro_r": 0.8839285714285714,
+     "macro_f1": 0.8501582590380884,
+     "exact_set": 0.78515625,
+     "accepted": 238,
+     "abstain": 18,
+     "coverage": 0.9296875,
+     "false_accept_empty": 25,
+     "gold_empty": 32,
+     "both_exact": 0
+    },
+    "origin:authored": {
+     "n": 60,
+     "tp": 40,
+     "fp": 10,
+     "fn": 23,
+     "micro_p": 0.8,
+     "micro_r": 0.6349206349206349,
+     "micro_f1": 0.7079646017699115,
+     "macro_p": 0.8154761904761905,
+     "macro_r": 0.644047619047619,
+     "macro_f1": 0.7017997482393767,
+     "exact_set": 0.5,
+     "accepted": 45,
+     "abstain": 15,
+     "coverage": 0.75,
+     "false_accept_empty": 6,
+     "gold_empty": 18,
+     "both_exact": 2
+    },
+    "kind:multi": {
+     "n": 21,
+     "tp": 23,
+     "fp": 1,
+     "fn": 19,
+     "micro_p": 0.9583333333333334,
+     "micro_r": 0.5476190476190477,
+     "micro_f1": 0.696969696969697,
+     "macro_p": 0.9523809523809523,
+     "macro_r": 0.5598639455782314,
+     "macro_f1": 0.6901875901875901,
+     "exact_set": 0.09523809523809523,
+     "accepted": 21,
+     "abstain": 0,
+     "coverage": 1.0,
+     "false_accept_empty": 0,
+     "gold_empty": 0,
+     "both_exact": 2
+    },
+    "kind:out_of_scope": {
+     "n": 32,
+     "tp": 0,
+     "fp": 26,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 0.21875,
+     "accepted": 25,
+     "abstain": 7,
+     "coverage": 0.78125,
+     "false_accept_empty": 25,
+     "gold_empty": 32,
+     "both_exact": 0
+    },
+    "kind:single": {
+     "n": 245,
+     "tp": 215,
+     "fp": 22,
+     "fn": 30,
+     "micro_p": 0.9071729957805907,
+     "micro_r": 0.8775510204081632,
+     "micro_f1": 0.8921161825726142,
+     "macro_p": 0.9108718079306316,
+     "macro_r": 0.8775510204081632,
+     "macro_f1": 0.8908260622329361,
+     "exact_set": 0.8571428571428571,
+     "accepted": 231,
+     "abstain": 14,
+     "coverage": 0.9428571428571428,
+     "false_accept_empty": 0,
+     "gold_empty": 0,
+     "both_exact": 0
+    },
+    "kind:unknown": {
+     "n": 12,
+     "tp": 0,
+     "fp": 6,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 0.5,
+     "accepted": 6,
+     "abstain": 6,
+     "coverage": 0.5,
+     "false_accept_empty": 6,
+     "gold_empty": 12,
+     "both_exact": 0
+    },
+    "kind:url": {
+     "n": 6,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 1.0,
+     "accepted": 0,
+     "abstain": 6,
+     "coverage": 0.0,
+     "false_accept_empty": 0,
+     "gold_empty": 6,
+     "both_exact": 0
+    }
+   },
+   "per_class": {
+    "transport": {
+     "n": 316,
+     "tp": 38,
+     "fp": 4,
+     "fn": 2,
+     "micro_p": 0.9047619047619048,
+     "micro_r": 0.95,
+     "micro_f1": 0.926829268292683,
+     "macro_p": 0.9047619047619048,
+     "macro_r": 0.95,
+     "macro_f1": 0.926829268292683,
+     "exact_set": 0.9810126582278481,
+     "accepted": 42,
+     "abstain": 274,
+     "coverage": 0.13291139240506328,
+     "false_accept_empty": 4,
+     "gold_empty": 276,
+     "both_exact": 0
+    },
+    "calendar": {
+     "n": 316,
+     "tp": 32,
+     "fp": 14,
+     "fn": 10,
+     "micro_p": 0.6956521739130435,
+     "micro_r": 0.7619047619047619,
+     "micro_f1": 0.7272727272727273,
+     "macro_p": 0.6956521739130435,
+     "macro_r": 0.7619047619047619,
+     "macro_f1": 0.7272727272727273,
+     "exact_set": 0.9240506329113924,
+     "accepted": 46,
+     "abstain": 270,
+     "coverage": 0.14556962025316456,
+     "false_accept_empty": 14,
+     "gold_empty": 274,
+     "both_exact": 0
+    },
+    "news": {
+     "n": 316,
+     "tp": 31,
+     "fp": 17,
+     "fn": 10,
+     "micro_p": 0.6458333333333334,
+     "micro_r": 0.7560975609756098,
+     "micro_f1": 0.6966292134831461,
+     "macro_p": 0.6458333333333334,
+     "macro_r": 0.7560975609756098,
+     "macro_f1": 0.6966292134831461,
+     "exact_set": 0.9145569620253164,
+     "accepted": 48,
+     "abstain": 268,
+     "coverage": 0.1518987341772152,
+     "false_accept_empty": 17,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "email": {
+     "n": 316,
+     "tp": 28,
+     "fp": 3,
+     "fn": 13,
+     "micro_p": 0.9032258064516129,
+     "micro_r": 0.6829268292682927,
+     "micro_f1": 0.7777777777777778,
+     "macro_p": 0.9032258064516129,
+     "macro_r": 0.6829268292682927,
+     "macro_f1": 0.7777777777777778,
+     "exact_set": 0.9493670886075949,
+     "accepted": 31,
+     "abstain": 285,
+     "coverage": 0.0981012658227848,
+     "false_accept_empty": 3,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "iot": {
+     "n": 316,
+     "tp": 35,
+     "fp": 2,
+     "fn": 6,
+     "micro_p": 0.9459459459459459,
+     "micro_r": 0.8536585365853658,
+     "micro_f1": 0.8974358974358975,
+     "macro_p": 0.9459459459459459,
+     "macro_r": 0.8536585365853658,
+     "macro_f1": 0.8974358974358975,
+     "exact_set": 0.9746835443037974,
+     "accepted": 37,
+     "abstain": 279,
+     "coverage": 0.11708860759493671,
+     "false_accept_empty": 2,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "weather": {
+     "n": 316,
+     "tp": 35,
+     "fp": 10,
+     "fn": 6,
+     "micro_p": 0.7777777777777778,
+     "micro_r": 0.8536585365853658,
+     "micro_f1": 0.813953488372093,
+     "macro_p": 0.7777777777777778,
+     "macro_r": 0.8536585365853658,
+     "macro_f1": 0.813953488372093,
+     "exact_set": 0.9493670886075949,
+     "accepted": 45,
+     "abstain": 271,
+     "coverage": 0.14240506329113925,
+     "false_accept_empty": 10,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "cooking": {
+     "n": 316,
+     "tp": 39,
+     "fp": 5,
+     "fn": 2,
+     "micro_p": 0.8863636363636364,
+     "micro_r": 0.9512195121951219,
+     "micro_f1": 0.9176470588235294,
+     "macro_p": 0.8863636363636364,
+     "macro_r": 0.9512195121951219,
+     "macro_f1": 0.9176470588235294,
+     "exact_set": 0.9778481012658228,
+     "accepted": 44,
+     "abstain": 272,
+     "coverage": 0.13924050632911392,
+     "false_accept_empty": 5,
+     "gold_empty": 275,
+     "both_exact": 0
+    }
+   },
+   "heldout_batch_seconds": 2.1751380539999445,
+   "predictions": [
+    {
+     "id": "M:en:9931",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1030",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1071",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:12162",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:5332",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:6178",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10220",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7262",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:5",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:2203",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:11",
+     "gold": [
+      "cooking",
+      "weather"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:319",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:6",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:15271",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:15472",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:997",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10931",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10053",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:5411",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:3",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:6962",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:765",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:1993",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:3008",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:11",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:17023",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:17136",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:15982",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:12526",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:4449",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:764",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:8",
+     "gold": [
+      "calendar",
+      "transport"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:7767",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:726",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:5270",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4871",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:9923",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1511",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12442",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:9943",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:6515",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12343",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:491",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:17054",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:16",
+     "gold": [
+      "news",
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:1120",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16529",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:1151",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:6",
+     "gold": [
+      "iot",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:2234",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:2",
+     "gold": [
+      "news",
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:4953",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:15274",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:12",
+     "gold": [
+      "transport",
+      "email"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:158",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1759",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16399",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:4377",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:10",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:4689",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:4402",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:unknown:0",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16045",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:585",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:8568",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:7",
+     "gold": [
+      "news",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:1474",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:5574",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:single:14",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12299",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:13491",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:15957",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:12618",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:11",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12932",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:9940",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7567",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:279",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:6446",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:10171",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:3568",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1360",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:12869",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:16089",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:680",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:20",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:12381",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12835",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12251",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:10132",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:10125",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:19",
+     "gold": [
+      "news",
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:9053",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:2160",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:15815",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:16297",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:2",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:8",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:7014",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:5678",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:10",
+     "gold": [
+      "iot",
+      "calendar"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10855",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:18",
+     "gold": [
+      "transport",
+      "cooking"
+     ],
+     "assigned": [
+      "transport",
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:7",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:15200",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:2298",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10016",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:5774",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10061",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:12873",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:333",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:15113",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:17098",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:4680",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:8907",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16780",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10226",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:1617",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:9153",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8119",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:1",
+     "gold": [
+      "calendar",
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:5427",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12759",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:9962",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:8100",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:3337",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12846",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:9015",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:6172",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "iot",
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:389",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:6568",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:3447",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:2264",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10055",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:6746",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:10166",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:3",
+     "gold": [
+      "iot",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:16648",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:url:0",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12779",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:8043",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8290",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16642",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:6",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:8001",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:2898",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9969",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:451",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:17157",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:12240",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:5026",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:442",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:13",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12308",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:16496",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:7294",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:8426",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:80",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:2384",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16886",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:8276",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:3037",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4826",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:9030",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:1750",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:590",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10213",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:single:9",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:2639",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:1308",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16170",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:0",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10772",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:7293",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:15987",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:6542",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:2816",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:1191",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:20",
+     "gold": [
+      "email",
+      "iot"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12722",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:2512",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:1870",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:3329",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:411",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:10",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:3101",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10679",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:12452",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:15249",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:10177",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:3624",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4606",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:15311",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:8",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:9",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:19",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:single:15",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:13023",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:0",
+     "gold": [
+      "transport",
+      "weather"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:10954",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:2917",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:17",
+     "gold": [
+      "calendar",
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:4400",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9961",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:1",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:6023",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:8631",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:12339",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10534",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:12716",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:5296",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12329",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10792",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:6433",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:3426",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:8280",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:4496",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:18",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:10512",
+     "gold": [],
+     "assigned": [
+      "calendar",
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:8116",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:7467",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:16911",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:8846",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:4412",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:17143",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:url:5",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:url:3",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2960",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1014",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:3",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:10105",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:951",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12710",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:1423",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16146",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9918",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:7565",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16710",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:4",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:5955",
+     "gold": [
+      "weather"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:single:5",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "iot",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:4001",
+     "gold": [
+      "news"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:multi:4",
+     "gold": [
+      "cooking",
+      "email"
+     ],
+     "assigned": [
+      "calendar",
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:665",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:16455",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:9",
+     "gold": [
+      "email",
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:16",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12838",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:16427",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:2201",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3418",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:12581",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:15213",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:6041",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:16763",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:13",
+     "gold": [
+      "news",
+      "cooking"
+     ],
+     "assigned": [
+      "news",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:6517",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3785",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:15592",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:multi:14",
+     "gold": [
+      "email",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:8670",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:5176",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:15",
+     "gold": [
+      "calendar",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16148",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:4443",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot",
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:9941",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:9986",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:4313",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:5524",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:2",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:4173",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:single:17",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:15359",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2263",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:16245",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:12340",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12693",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:7531",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:6077",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:9912",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:9137",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:3253",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10049",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:5",
+     "gold": [
+      "calendar",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:12874",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:299",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12724",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:12536",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:11140",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:1684",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:4346",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10099",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:4772",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:2551",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:7289",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:url:4",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12813",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:1",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:4",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:3039",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:6194",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10038",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:12182",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:12",
+     "gold": [
+      "iot"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:9976",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:10045",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:url:1",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:16373",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:9977",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1160",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:4589",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:16892",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:3822",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:16813",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:7",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news",
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:url:2",
+     "gold": [],
+     "assigned": []
+    }
+   ],
+   "cluster": [
+    [
+     17,
+     0.7394931035272612,
+     0.787271211278935
+    ],
+    [
+     31,
+     0.6635056163046061,
+     0.76060927076483
+    ],
+    [
+     53,
+     0.6876908690694189,
+     0.7725736269886331
+    ]
+   ],
+   "retrieval": {
+    "all": {
+     "ndcg5": 0.7367342554608846,
+     "mrr10": 0.8194444444444444,
+     "recall5": 0.7222222222222222,
+     "n": 18
+    },
+    "by_language": {
+     "ru": {
+      "ndcg5": 0.8192890067149713,
+      "mrr10": 0.8928571428571429,
+      "recall5": 0.7857142857142857,
+      "n": 7
+     },
+     "en": {
+      "ndcg5": 0.6508172324898825,
+      "mrr10": 0.7142857142857143,
+      "recall5": 0.7142857142857143,
+      "n": 7
+     },
+     "mix": {
+      "ndcg5": 0.7426182309654867,
+      "mrr10": 0.875,
+      "recall5": 0.625,
+      "n": 4
+     }
+    },
+    "per_query": [
+     {
+      "query": 0,
+      "lang": "ru",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d0a",
+       "d12a",
+       "d12c",
+       "d8a",
+       "d6b"
+      ]
+     },
+     {
+      "query": 1,
+      "lang": "en",
+      "ndcg5": 0.6590018048024133,
+      "mrr10": 0.5,
+      "recall5": 1.0,
+      "top5": [
+       "d1c",
+       "d1a",
+       "d1b",
+       "d9b",
+       "d8b"
+      ]
+     },
+     {
+      "query": 2,
+      "lang": "ru",
+      "ndcg5": 0.11861329943102608,
+      "mrr10": 0.25,
+      "recall5": 0.5,
+      "top5": [
+       "d15b",
+       "d2c",
+       "d4c",
+       "d2b",
+       "d7a"
+      ]
+     },
+     {
+      "query": 3,
+      "lang": "mix",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d3a",
+       "d1c",
+       "d3c",
+       "d8a",
+       "d1b"
+      ]
+     },
+     {
+      "query": 4,
+      "lang": "en",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d4a",
+       "d3b",
+       "d4c",
+       "d2b",
+       "d15b"
+      ]
+     },
+     {
+      "query": 5,
+      "lang": "ru",
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d5a",
+       "d5b",
+       "d13a",
+       "d10b",
+       "d5c"
+      ]
+     },
+     {
+      "query": 6,
+      "lang": "en",
+      "ndcg5": 0.9327783893101107,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d6a",
+       "d6c",
+       "d12b",
+       "d12a",
+       "d6b"
+      ]
+     },
+     {
+      "query": 7,
+      "lang": "ru",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d7a",
+       "d7c",
+       "d2c",
+       "d12c",
+       "d15b"
+      ]
+     },
+     {
+      "query": 8,
+      "lang": "mix",
+      "ndcg5": 0.7967075809905066,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d8b",
+       "d8a",
+       "d8c",
+       "d1b",
+       "d1c"
+      ]
+     },
+     {
+      "query": 9,
+      "lang": "en",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d1c",
+       "d9b",
+       "d13c",
+       "d5c",
+       "d1b"
+      ]
+     },
+     {
+      "query": 10,
+      "lang": "ru",
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d10a",
+       "d10b",
+       "d10c",
+       "d4a",
+       "d5a"
+      ]
+     },
+     {
+      "query": 11,
+      "lang": "en",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d8a",
+       "d8c",
+       "d11c",
+       "d8b",
+       "d1b"
+      ]
+     },
+     {
+      "query": 12,
+      "lang": "ru",
+      "ndcg5": 0.9639404333166532,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d12a",
+       "d12c",
+       "d12b",
+       "d6a",
+       "d6b"
+      ]
+     },
+     {
+      "query": 13,
+      "lang": "mix",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d13a",
+       "d13c",
+       "d5a",
+       "d12b",
+       "d5c"
+      ]
+     },
+     {
+      "query": 14,
+      "lang": "en",
+      "ndcg5": 0.9639404333166532,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d14a",
+       "d14c",
+       "d14b",
+       "d0a",
+       "d0b"
+      ]
+     },
+     {
+      "query": 15,
+      "lang": "ru",
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d15a",
+       "d15b",
+       "d15c",
+       "d2c",
+       "d7a"
+      ]
+     },
+     {
+      "query": 16,
+      "lang": "mix",
+      "ndcg5": 0.52129602861432,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d1a",
+       "d16a",
+       "d1b",
+       "d16c",
+       "d13c"
+      ]
+     },
+     {
+      "query": 17,
+      "lang": "en",
+      "ndcg5": 1.0,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d17a",
+       "d17b",
+       "d12a",
+       "d0b",
+       "d11b"
+      ]
+     }
+    ]
+   },
+   "peak_rss_kib_whole_worker": 618616
+  },
+  "e5": {
+   "threshold": 0.78,
+   "gap": 0,
+   "calibration": {
+    "n": 123,
+    "tp": 83,
+    "fp": 34,
+    "fn": 22,
+    "micro_p": 0.7094017094017094,
+    "micro_r": 0.7904761904761904,
+    "micro_f1": 0.7477477477477478,
+    "macro_p": 0.7405537521586114,
+    "macro_r": 0.7915816326530613,
+    "macro_f1": 0.7468846095574208,
+    "exact_set": 0.6504065040650406,
+    "accepted": 117,
+    "abstain": 6,
+    "coverage": 0.9512195121951219,
+    "false_accept_empty": 21,
+    "gold_empty": 25,
+    "both_exact": 0
+   },
+   "heldout": {
+    "all": {
+     "n": 316,
+     "tp": 227,
+     "fp": 79,
+     "fn": 60,
+     "micro_p": 0.7418300653594772,
+     "micro_r": 0.7909407665505227,
+     "micro_f1": 0.7655986509274874,
+     "macro_p": 0.7729830336269583,
+     "macro_r": 0.7919943587190973,
+     "macro_f1": 0.7673967275476331,
+     "exact_set": 0.6772151898734177,
+     "accepted": 306,
+     "abstain": 10,
+     "coverage": 0.9683544303797469,
+     "false_accept_empty": 42,
+     "gold_empty": 50,
+     "both_exact": 0
+    },
+    "lang:en": {
+     "n": 145,
+     "tp": 103,
+     "fp": 38,
+     "fn": 28,
+     "micro_p": 0.7304964539007093,
+     "micro_r": 0.7862595419847328,
+     "micro_f1": 0.7573529411764706,
+     "macro_p": 0.7905731258020449,
+     "macro_r": 0.7794486215538846,
+     "macro_f1": 0.7580057965498063,
+     "exact_set": 0.6827586206896552,
+     "accepted": 141,
+     "abstain": 4,
+     "coverage": 0.9724137931034482,
+     "false_accept_empty": 18,
+     "gold_empty": 20,
+     "both_exact": 0
+    },
+    "lang:mix": {
+     "n": 18,
+     "tp": 13,
+     "fp": 5,
+     "fn": 8,
+     "micro_p": 0.7222222222222222,
+     "micro_r": 0.6190476190476191,
+     "micro_f1": 0.6666666666666666,
+     "macro_p": 0.8214285714285714,
+     "macro_r": 0.6547619047619048,
+     "macro_f1": 0.7081632653061225,
+     "exact_set": 0.3333333333333333,
+     "accepted": 18,
+     "abstain": 0,
+     "coverage": 1.0,
+     "false_accept_empty": 4,
+     "gold_empty": 4,
+     "both_exact": 0
+    },
+    "lang:na": {
+     "n": 6,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 1.0,
+     "accepted": 0,
+     "abstain": 6,
+     "coverage": 0.0,
+     "false_accept_empty": 0,
+     "gold_empty": 6,
+     "both_exact": 0
+    },
+    "lang:ru": {
+     "n": 147,
+     "tp": 111,
+     "fp": 36,
+     "fn": 24,
+     "micro_p": 0.7551020408163265,
+     "micro_r": 0.8222222222222222,
+     "micro_f1": 0.7872340425531915,
+     "macro_p": 0.7758119510388113,
+     "macro_r": 0.8288325856658452,
+     "macro_f1": 0.789462323181257,
+     "exact_set": 0.7006802721088435,
+     "accepted": 147,
+     "abstain": 0,
+     "coverage": 1.0,
+     "false_accept_empty": 20,
+     "gold_empty": 20,
+     "both_exact": 0
+    },
+    "origin:MASSIVE": {
+     "n": 256,
+     "tp": 190,
+     "fp": 62,
+     "fn": 34,
+     "micro_p": 0.753968253968254,
+     "micro_r": 0.8482142857142857,
+     "micro_f1": 0.7983193277310925,
+     "macro_p": 0.7786172572560713,
+     "macro_r": 0.8482142857142857,
+     "macro_f1": 0.7985416124057566,
+     "exact_set": 0.75,
+     "accepted": 252,
+     "abstain": 4,
+     "coverage": 0.984375,
+     "false_accept_empty": 30,
+     "gold_empty": 32,
+     "both_exact": 0
+    },
+    "origin:authored": {
+     "n": 60,
+     "tp": 37,
+     "fp": 17,
+     "fn": 26,
+     "micro_p": 0.6851851851851852,
+     "micro_r": 0.5873015873015873,
+     "micro_f1": 0.6324786324786325,
+     "macro_p": 0.7719851576994434,
+     "macro_r": 0.5869047619047619,
+     "macro_f1": 0.627461059154423,
+     "exact_set": 0.36666666666666664,
+     "accepted": 54,
+     "abstain": 6,
+     "coverage": 0.9,
+     "false_accept_empty": 12,
+     "gold_empty": 18,
+     "both_exact": 0
+    },
+    "kind:multi": {
+     "n": 21,
+     "tp": 21,
+     "fp": 0,
+     "fn": 21,
+     "micro_p": 1.0,
+     "micro_r": 0.5,
+     "micro_f1": 0.6666666666666666,
+     "macro_p": 1.0,
+     "macro_r": 0.49455782312925173,
+     "macro_f1": 0.6333333333333334,
+     "exact_set": 0.0,
+     "accepted": 21,
+     "abstain": 0,
+     "coverage": 1.0,
+     "false_accept_empty": 0,
+     "gold_empty": 0,
+     "both_exact": 0
+    },
+    "kind:out_of_scope": {
+     "n": 32,
+     "tp": 0,
+     "fp": 30,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 0.0625,
+     "accepted": 30,
+     "abstain": 2,
+     "coverage": 0.9375,
+     "false_accept_empty": 30,
+     "gold_empty": 32,
+     "both_exact": 0
+    },
+    "kind:single": {
+     "n": 245,
+     "tp": 206,
+     "fp": 37,
+     "fn": 39,
+     "micro_p": 0.8477366255144033,
+     "micro_r": 0.8408163265306122,
+     "micro_f1": 0.8442622950819673,
+     "macro_p": 0.8604400674998682,
+     "macro_r": 0.8408163265306123,
+     "macro_f1": 0.8397158139883601,
+     "exact_set": 0.8408163265306122,
+     "accepted": 243,
+     "abstain": 2,
+     "coverage": 0.9918367346938776,
+     "false_accept_empty": 0,
+     "gold_empty": 0,
+     "both_exact": 0
+    },
+    "kind:unknown": {
+     "n": 12,
+     "tp": 0,
+     "fp": 12,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 0.0,
+     "accepted": 12,
+     "abstain": 0,
+     "coverage": 1.0,
+     "false_accept_empty": 12,
+     "gold_empty": 12,
+     "both_exact": 0
+    },
+    "kind:url": {
+     "n": 6,
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "micro_p": 0.0,
+     "micro_r": 0.0,
+     "micro_f1": 0.0,
+     "macro_p": 0.0,
+     "macro_r": 0.0,
+     "macro_f1": 0.0,
+     "exact_set": 1.0,
+     "accepted": 0,
+     "abstain": 6,
+     "coverage": 0.0,
+     "false_accept_empty": 0,
+     "gold_empty": 6,
+     "both_exact": 0
+    }
+   },
+   "per_class": {
+    "transport": {
+     "n": 316,
+     "tp": 34,
+     "fp": 4,
+     "fn": 6,
+     "micro_p": 0.8947368421052632,
+     "micro_r": 0.85,
+     "micro_f1": 0.8717948717948718,
+     "macro_p": 0.8947368421052632,
+     "macro_r": 0.85,
+     "macro_f1": 0.8717948717948718,
+     "exact_set": 0.9683544303797469,
+     "accepted": 38,
+     "abstain": 278,
+     "coverage": 0.12025316455696203,
+     "false_accept_empty": 4,
+     "gold_empty": 276,
+     "both_exact": 0
+    },
+    "calendar": {
+     "n": 316,
+     "tp": 23,
+     "fp": 6,
+     "fn": 19,
+     "micro_p": 0.7931034482758621,
+     "micro_r": 0.5476190476190477,
+     "micro_f1": 0.647887323943662,
+     "macro_p": 0.7931034482758621,
+     "macro_r": 0.5476190476190477,
+     "macro_f1": 0.647887323943662,
+     "exact_set": 0.9208860759493671,
+     "accepted": 29,
+     "abstain": 287,
+     "coverage": 0.09177215189873418,
+     "false_accept_empty": 6,
+     "gold_empty": 274,
+     "both_exact": 0
+    },
+    "news": {
+     "n": 316,
+     "tp": 37,
+     "fp": 30,
+     "fn": 4,
+     "micro_p": 0.5522388059701493,
+     "micro_r": 0.9024390243902439,
+     "micro_f1": 0.6851851851851852,
+     "macro_p": 0.5522388059701493,
+     "macro_r": 0.9024390243902439,
+     "macro_f1": 0.6851851851851852,
+     "exact_set": 0.8924050632911392,
+     "accepted": 67,
+     "abstain": 249,
+     "coverage": 0.2120253164556962,
+     "false_accept_empty": 30,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "email": {
+     "n": 316,
+     "tp": 28,
+     "fp": 6,
+     "fn": 13,
+     "micro_p": 0.8235294117647058,
+     "micro_r": 0.6829268292682927,
+     "micro_f1": 0.7466666666666667,
+     "macro_p": 0.8235294117647058,
+     "macro_r": 0.6829268292682927,
+     "macro_f1": 0.7466666666666667,
+     "exact_set": 0.939873417721519,
+     "accepted": 34,
+     "abstain": 282,
+     "coverage": 0.10759493670886076,
+     "false_accept_empty": 6,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "iot": {
+     "n": 316,
+     "tp": 30,
+     "fp": 3,
+     "fn": 11,
+     "micro_p": 0.9090909090909091,
+     "micro_r": 0.7317073170731707,
+     "micro_f1": 0.8108108108108109,
+     "macro_p": 0.9090909090909091,
+     "macro_r": 0.7317073170731707,
+     "macro_f1": 0.8108108108108109,
+     "exact_set": 0.9556962025316456,
+     "accepted": 33,
+     "abstain": 283,
+     "coverage": 0.10443037974683544,
+     "false_accept_empty": 3,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "weather": {
+     "n": 316,
+     "tp": 34,
+     "fp": 21,
+     "fn": 7,
+     "micro_p": 0.6181818181818182,
+     "micro_r": 0.8292682926829268,
+     "micro_f1": 0.7083333333333334,
+     "macro_p": 0.6181818181818182,
+     "macro_r": 0.8292682926829268,
+     "macro_f1": 0.7083333333333334,
+     "exact_set": 0.9113924050632911,
+     "accepted": 55,
+     "abstain": 261,
+     "coverage": 0.17405063291139242,
+     "false_accept_empty": 21,
+     "gold_empty": 275,
+     "both_exact": 0
+    },
+    "cooking": {
+     "n": 316,
+     "tp": 41,
+     "fp": 9,
+     "fn": 0,
+     "micro_p": 0.82,
+     "micro_r": 1.0,
+     "micro_f1": 0.9010989010989011,
+     "macro_p": 0.82,
+     "macro_r": 1.0,
+     "macro_f1": 0.9010989010989011,
+     "exact_set": 0.9715189873417721,
+     "accepted": 50,
+     "abstain": 266,
+     "coverage": 0.15822784810126583,
+     "false_accept_empty": 9,
+     "gold_empty": 275,
+     "both_exact": 0
+    }
+   },
+   "heldout_batch_seconds": 2.695803706999982,
+   "predictions": [
+    {
+     "id": "M:en:9931",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1030",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1071",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:12162",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:5332",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:6178",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10220",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7262",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:5",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:2203",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:11",
+     "gold": [
+      "cooking",
+      "weather"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:319",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:6",
+     "gold": [],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:15271",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:15472",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:997",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10931",
+     "gold": [],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10053",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:5411",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:3",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:6962",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:765",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:1993",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:3008",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:11",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:17023",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:17136",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:15982",
+     "gold": [
+      "email"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "M:en:12526",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:4449",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:764",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:8",
+     "gold": [
+      "calendar",
+      "transport"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:7767",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:726",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:5270",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4871",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:9923",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1511",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12442",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:9943",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:6515",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12343",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:491",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:17054",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:16",
+     "gold": [
+      "news",
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:1120",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16529",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:1151",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:6",
+     "gold": [
+      "iot",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:2234",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:2",
+     "gold": [
+      "news",
+      "transport"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4953",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:15274",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:12",
+     "gold": [
+      "transport",
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:158",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1759",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16399",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:4377",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:10",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:4689",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:4402",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:0",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16045",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:585",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:8568",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:7",
+     "gold": [
+      "news",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:1474",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:5574",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:single:14",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12299",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:13491",
+     "gold": [],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:15957",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12618",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:11",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12932",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:9940",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:7567",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:279",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:6446",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:10171",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:3568",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:1360",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:12869",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16089",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:680",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:20",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:12381",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12835",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12251",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:10132",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:10125",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:19",
+     "gold": [
+      "news",
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:9053",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:2160",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:15815",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:16297",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:2",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:8",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:7014",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:5678",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:10",
+     "gold": [
+      "iot",
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:10855",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:18",
+     "gold": [
+      "transport",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:7",
+     "gold": [],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:15200",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:2298",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10016",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:5774",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10061",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:12873",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:333",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:15113",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:17098",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:4680",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:8907",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16780",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:10226",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:1617",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:9153",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8119",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:multi:1",
+     "gold": [
+      "calendar",
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:5427",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12759",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:9962",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:8100",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:3337",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:12846",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:9015",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:6172",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:389",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:6568",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3447",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:2264",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:10055",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:6746",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:10166",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:3",
+     "gold": [
+      "iot",
+      "weather"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:16648",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:url:0",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12779",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:8043",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:8290",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:16642",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:6",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:8001",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:2898",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9969",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:451",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:17157",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:12240",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:5026",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:442",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:13",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12308",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:16496",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:7294",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:8426",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:80",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:2384",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:16886",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:8276",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:3037",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4826",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:9030",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:1750",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:590",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10213",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:single:9",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:2639",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:1308",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16170",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:0",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10772",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:7293",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:15987",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:6542",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:2816",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:1191",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:20",
+     "gold": [
+      "email",
+      "iot"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:12722",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:2512",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1870",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3329",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:411",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:10",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:3101",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:10679",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12452",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:15249",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:10177",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:3624",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4606",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:15311",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:8",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:9",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:19",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:single:15",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:13023",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:0",
+     "gold": [
+      "transport",
+      "weather"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:10954",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:2917",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:17",
+     "gold": [
+      "calendar",
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:4400",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9961",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:1",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:6023",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:8631",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:12339",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10534",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:12716",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:5296",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:12329",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:10792",
+     "gold": [],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:6433",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:3426",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:8280",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:4496",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:18",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:10512",
+     "gold": [],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:8116",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:7467",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:16911",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:8846",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:4412",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:17143",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:url:5",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "S:heldout:url:3",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2960",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1014",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:single:3",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:10105",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:951",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12710",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:1423",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:16146",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:9918",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:7565",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16710",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:4",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:en:5955",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:5",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:4001",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:4",
+     "gold": [
+      "cooking",
+      "email"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:665",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:16455",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:9",
+     "gold": [
+      "email",
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:single:16",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12838",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:16427",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:2201",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3418",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:12581",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:15213",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:6041",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:16763",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:13",
+     "gold": [
+      "news",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:6517",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:3785",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:15592",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:14",
+     "gold": [
+      "email",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:8670",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:5176",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:15",
+     "gold": [
+      "calendar",
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16148",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:4443",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:9941",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:9986",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:4313",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:5524",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:2",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:4173",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "S:heldout:single:17",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:15359",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:2263",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:16245",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:12340",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:12693",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:7531",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:en:6077",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:9912",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:9137",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:3253",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:10049",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:multi:5",
+     "gold": [
+      "calendar",
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:12874",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:299",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:12724",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:en:12536",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:11140",
+     "gold": [],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:1684",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:ru:4346",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:10099",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:4772",
+     "gold": [],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:2551",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:ru:7289",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:url:4",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:ru:12813",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:1",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:unknown:4",
+     "gold": [],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:3039",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "M:ru:6194",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:10038",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:12182",
+     "gold": [
+      "transport"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "S:heldout:single:12",
+     "gold": [
+      "iot"
+     ],
+     "assigned": [
+      "iot"
+     ]
+    },
+    {
+     "id": "M:en:9976",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:en:10045",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "S:heldout:url:1",
+     "gold": [],
+     "assigned": []
+    },
+    {
+     "id": "M:en:16373",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:ru:9977",
+     "gold": [
+      "cooking"
+     ],
+     "assigned": [
+      "cooking"
+     ]
+    },
+    {
+     "id": "M:ru:1160",
+     "gold": [
+      "weather"
+     ],
+     "assigned": [
+      "weather"
+     ]
+    },
+    {
+     "id": "M:en:4589",
+     "gold": [
+      "calendar"
+     ],
+     "assigned": [
+      "calendar"
+     ]
+    },
+    {
+     "id": "M:ru:16892",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "M:en:3822",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "transport"
+     ]
+    },
+    {
+     "id": "M:ru:16813",
+     "gold": [
+      "email"
+     ],
+     "assigned": [
+      "email"
+     ]
+    },
+    {
+     "id": "S:heldout:single:7",
+     "gold": [
+      "news"
+     ],
+     "assigned": [
+      "news"
+     ]
+    },
+    {
+     "id": "S:heldout:url:2",
+     "gold": [],
+     "assigned": []
+    }
+   ],
+   "cluster": [
+    [
+     17,
+     0.40476693286902354,
+     0.5395241405411093
+    ],
+    [
+     31,
+     0.29856247148096193,
+     0.5005221018021907
+    ],
+    [
+     53,
+     0.287809103718161,
+     0.48631241098731526
+    ]
+   ],
+   "retrieval": {
+    "all": {
+     "ndcg5": 0.45164141737567554,
+     "mrr10": 0.7083333333333334,
+     "recall5": 0.5833333333333334,
+     "n": 18
+    },
+    "by_language": {
+     "ru": {
+      "ndcg5": 0.49064059161091444,
+      "mrr10": 0.8214285714285714,
+      "recall5": 0.6428571428571429,
+      "n": 7
+     },
+     "en": {
+      "ndcg5": 0.40983238776531433,
+      "mrr10": 0.6428571428571429,
+      "recall5": 0.6428571428571429,
+      "n": 7
+     },
+     "mix": {
+      "ndcg5": 0.45655866428214,
+      "mrr10": 0.625,
+      "recall5": 0.375,
+      "n": 4
+     }
+    },
+    "per_query": [
+     {
+      "query": 0,
+      "lang": "ru",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d12c",
+       "d0b",
+       "d2b",
+       "d12a",
+       "d0c"
+      ]
+     },
+     {
+      "query": 1,
+      "lang": "en",
+      "ndcg5": 0.58688267143572,
+      "mrr10": 0.5,
+      "recall5": 1.0,
+      "top5": [
+       "d1c",
+       "d1b",
+       "d1a",
+       "d9c",
+       "d7b"
+      ]
+     },
+     {
+      "query": 2,
+      "lang": "ru",
+      "ndcg5": 0.27541155237618664,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d2b",
+       "d15b",
+       "d13a",
+       "d2c",
+       "d15c"
+      ]
+     },
+     {
+      "query": 3,
+      "lang": "mix",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d3c",
+       "d3b",
+       "d11b",
+       "d12a",
+       "d5c"
+      ]
+     },
+     {
+      "query": 4,
+      "lang": "en",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d4a",
+       "d7c",
+       "d11b",
+       "d3b",
+       "d4c"
+      ]
+     },
+     {
+      "query": 5,
+      "lang": "ru",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d5a",
+       "d3b",
+       "d5c",
+       "d13a",
+       "d11b"
+      ]
+     },
+     {
+      "query": 6,
+      "lang": "en",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d6c",
+       "d6b",
+       "d11a",
+       "d4b",
+       "d12c"
+      ]
+     },
+     {
+      "query": 7,
+      "lang": "ru",
+      "ndcg5": 0.35583989829307827,
+      "mrr10": 0.25,
+      "recall5": 0.5,
+      "top5": [
+       "d7c",
+       "d0c",
+       "d2b",
+       "d7a",
+       "d15b"
+      ]
+     },
+     {
+      "query": 8,
+      "lang": "mix",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d8a",
+       "d8c",
+       "d3b",
+       "d0a",
+       "d11b"
+      ]
+     },
+     {
+      "query": 9,
+      "lang": "en",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d9c",
+       "d9b",
+       "d1c",
+       "d11a",
+       "d16a"
+      ]
+     },
+     {
+      "query": 10,
+      "lang": "ru",
+      "ndcg5": 0.5950427489208391,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d10b",
+       "d4a",
+       "d10c",
+       "d7c",
+       "d10a"
+      ]
+     },
+     {
+      "query": 11,
+      "lang": "en",
+      "ndcg5": 0.6590018048024133,
+      "mrr10": 0.5,
+      "recall5": 1.0,
+      "top5": [
+       "d11c",
+       "d11a",
+       "d11b",
+       "d1a",
+       "d8b"
+      ]
+     },
+     {
+      "query": 12,
+      "lang": "ru",
+      "ndcg5": 0.9327783893101107,
+      "mrr10": 1.0,
+      "recall5": 1.0,
+      "top5": [
+       "d12a",
+       "d12c",
+       "d0b",
+       "d5a",
+       "d12b"
+      ]
+     },
+     {
+      "query": 13,
+      "lang": "mix",
+      "ndcg5": 0.8262346571285599,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d13a",
+       "d5c",
+       "d5a",
+       "d11b",
+       "d3b"
+      ]
+     },
+     {
+      "query": 14,
+      "lang": "en",
+      "ndcg5": 0.17376534287144002,
+      "mrr10": 0.5,
+      "recall5": 0.5,
+      "top5": [
+       "d14c",
+       "d14b",
+       "d0a",
+       "d11c",
+       "d13a"
+      ]
+     },
+     {
+      "query": 15,
+      "lang": "ru",
+      "ndcg5": 0.27541155237618664,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d15b",
+       "d15c",
+       "d2b",
+       "d7c",
+       "d2c"
+      ]
+     },
+     {
+      "query": 16,
+      "lang": "mix",
+      "ndcg5": 0.0,
+      "mrr10": 0.0,
+      "recall5": 0.0,
+      "top5": [
+       "d7c",
+       "d0c",
+       "d7a",
+       "d12c",
+       "d11b"
+      ]
+     },
+     {
+      "query": 17,
+      "lang": "en",
+      "ndcg5": 0.27541155237618664,
+      "mrr10": 1.0,
+      "recall5": 0.5,
+      "top5": [
+       "d17b",
+       "d11b",
+       "d11a",
+       "d17c",
+       "d0b"
+      ]
+     }
+    ]
+   },
+   "peak_rss_kib_whole_worker": 621372
+  }
+ },
+ "hybrid": {
+  "all": {
+   "ndcg5": 0.2829631561674298,
+   "mrr10": 0.5106481481481482,
+   "recall5": 0.3611111111111111,
+   "n": 18
+  },
+  "by_language": {
+   "ru": {
+    "ndcg5": 0.3604176593648779,
+    "mrr10": 0.6416666666666666,
+    "recall5": 0.35714285714285715,
+    "n": 7
+   },
+   "en": {
+    "ndcg5": 0.17469750138810142,
+    "mrr10": 0.4095238095238095,
+    "recall5": 0.42857142857142855,
+    "n": 7
+   },
+   "mix": {
+    "ndcg5": 0.33688267143572,
+    "mrr10": 0.4583333333333333,
+    "recall5": 0.25,
+    "n": 4
+   }
+  },
+  "per_query": [
+   {
+    "query": 0,
+    "lang": "ru",
+    "ndcg5": 0.0,
+    "mrr10": 0.16666666666666666,
+    "recall5": 0.0,
+    "top5": [
+     "d12c",
+     "d2b",
+     "d0c",
+     "d15c",
+     "d15b"
+    ]
+   },
+   {
+    "query": 1,
+    "lang": "en",
+    "ndcg5": 0.5950427489208391,
+    "mrr10": 1.0,
+    "recall5": 1.0,
+    "top5": [
+     "d1b",
+     "d9c",
+     "d9b",
+     "d7b",
+     "d1a"
+    ]
+   },
+   {
+    "query": 2,
+    "lang": "ru",
+    "ndcg5": 0.0,
+    "mrr10": 0.125,
+    "recall5": 0.0,
+    "top5": [
+     "d15b",
+     "d2c",
+     "d9a",
+     "d5c",
+     "d12c"
+    ]
+   },
+   {
+    "query": 3,
+    "lang": "mix",
+    "ndcg5": 0.0,
+    "mrr10": 0.16666666666666666,
+    "recall5": 0.0,
+    "top5": [
+     "d15c",
+     "d7c",
+     "d8a",
+     "d8c",
+     "d3c"
+    ]
+   },
+   {
+    "query": 4,
+    "lang": "en",
+    "ndcg5": 0.0,
+    "mrr10": 0.16666666666666666,
+    "recall5": 0.0,
+    "top5": [
+     "d4c",
+     "d17b",
+     "d14b",
+     "d15a",
+     "d17c"
+    ]
+   },
+   {
+    "query": 5,
+    "lang": "ru",
+    "ndcg5": 0.8262346571285599,
+    "mrr10": 1.0,
+    "recall5": 0.5,
+    "top5": [
+     "d5a",
+     "d5c",
+     "d13a",
+     "d0b",
+     "d3b"
+    ]
+   },
+   {
+    "query": 6,
+    "lang": "en",
+    "ndcg5": 0.17376534287144002,
+    "mrr10": 0.5,
+    "recall5": 0.5,
+    "top5": [
+     "d6c",
+     "d6b",
+     "d1a",
+     "d17c",
+     "d4b"
+    ]
+   },
+   {
+    "query": 7,
+    "lang": "ru",
+    "ndcg5": 0.3196311965446524,
+    "mrr10": 0.2,
+    "recall5": 0.5,
+    "top5": [
+     "d7c",
+     "d2b",
+     "d0c",
+     "d12c",
+     "d7a"
+    ]
+   },
+   {
+    "query": 8,
+    "lang": "mix",
+    "ndcg5": 0.52129602861432,
+    "mrr10": 0.5,
+    "recall5": 0.5,
+    "top5": [
+     "d8c",
+     "d8a",
+     "d0a",
+     "d3b",
+     "d2b"
+    ]
+   },
+   {
+    "query": 9,
+    "lang": "en",
+    "ndcg5": 0.10654373218155079,
+    "mrr10": 0.2,
+    "recall5": 0.5,
+    "top5": [
+     "d9c",
+     "d1c",
+     "d16a",
+     "d11a",
+     "d9b"
+    ]
+   },
+   {
+    "query": 10,
+    "lang": "ru",
+    "ndcg5": 0.27541155237618664,
+    "mrr10": 1.0,
+    "recall5": 0.5,
+    "top5": [
+     "d10b",
+     "d10c",
+     "d4a",
+     "d3b",
+     "d2b"
+    ]
+   },
+   {
+    "query": 11,
+    "lang": "en",
+    "ndcg5": 0.0,
+    "mrr10": 0.0,
+    "recall5": 0.0,
+    "top5": [
+     "d11c",
+     "d7b",
+     "d9c",
+     "d1a",
+     "d14b"
+    ]
+   },
+   {
+    "query": 12,
+    "lang": "ru",
+    "ndcg5": 0.8262346571285599,
+    "mrr10": 1.0,
+    "recall5": 0.5,
+    "top5": [
+     "d12a",
+     "d12c",
+     "d2b",
+     "d3b",
+     "d10c"
+    ]
+   },
+   {
+    "query": 13,
+    "lang": "mix",
+    "ndcg5": 0.8262346571285599,
+    "mrr10": 1.0,
+    "recall5": 0.5,
+    "top5": [
+     "d13a",
+     "d5a",
+     "d3b",
+     "d13c",
+     "d17a"
+    ]
+   },
+   {
+    "query": 14,
+    "lang": "en",
+    "ndcg5": 0.17376534287144002,
+    "mrr10": 0.5,
+    "recall5": 0.5,
+    "top5": [
+     "d14c",
+     "d14b",
+     "d3a",
+     "d1c",
+     "d17c"
+    ]
+   },
+   {
+    "query": 15,
+    "lang": "ru",
+    "ndcg5": 0.27541155237618664,
+    "mrr10": 1.0,
+    "recall5": 0.5,
+    "top5": [
+     "d15b",
+     "d15c",
+     "d2b",
+     "d7c",
+     "d12c"
+    ]
+   },
+   {
+    "query": 16,
+    "lang": "mix",
+    "ndcg5": 0.0,
+    "mrr10": 0.16666666666666666,
+    "recall5": 0.0,
+    "top5": [
+     "d2c",
+     "d7a",
+     "d13a",
+     "d11b",
+     "d12a"
+    ]
+   },
+   {
+    "query": 17,
+    "lang": "en",
+    "ndcg5": 0.17376534287144002,
+    "mrr10": 0.5,
+    "recall5": 0.5,
+    "top5": [
+     "d11c",
+     "d17b",
+     "d9c",
+     "d1c",
+     "d17c"
+    ]
+   }
+  ]
+ },
+ "wall_seconds": 24.202066318999982,
+ "versions": {
+  "pyarrow": "25.0.1",
+  "numpy": "2.3.5",
+  "onnxruntime": "1.23.2",
+  "tokenizers": "0.21.4",
+  "scikit-learn": "1.8.0",
+  "scipy": "1.17.0"
+ },
+ "hashes": {
+  "en-US-test.parquet": "c418da9a5f3a7425b5cf44941bcea032a31040dbda2da85e0dd9323785c7731e",
+  "ru-RU-validation.parquet": "49e6bcaa82d747583052e04f150b99a059eaa15834fced08aaec5548c58a8be4",
+  "en-US-validation.parquet": "cf22bf142963c86ee164c5bb1fe22c67c1261df5c52dfd7217ea87b977c7bb43",
+  "ru-RU-test.parquet": "d53f1c58d753e64b7cf7f10face6c4a57ac93e7f9db82826b43058eacaf2e46a"
+ },
+ "arch": "x86_64",
+ "pinned": 0,
+ "os": "6.18.64",
+ "allowed_cpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ]
+}
