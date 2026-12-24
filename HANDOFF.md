@@ -1,5 +1,13 @@
 # Likerx · передача исследований
 
+## 22:09 МСК — состояние для разработчика
+
+- [Text Lab 0.3](experiments/p2-android-tokenizer/REPORT.md): произвольный tokenizer+MiniLM, host 256/256×2 и 40/40 vectors; APK ожидает физической parity-проверки, 16 KiB blocker.
+- [Очередь](experiments/p2-durable-embedding-queue/REPORT.md): 15/15 SQLite включая 4 hard exits, 24/24 JVM; fixture only, реальный длительный фон/нагрев/энергия не измерены.
+- [Поиск и кластеры](experiments/p2-search-clustering/REPORT.md): MiniLM Top5 24/24, Top1 7/24, пары 1/12; E5 pairs 4/12. Проверяемые поля отдельно; без evidence неизвестно, кластеризация не автопапка. [OCR](experiments/p2-ocr-detector/REPORT.md) и [ASR](experiments/p2-asr-vad/REPORT.md) изолированные x86 эксперименты, не end-to-end video.
+- [P0](experiments/p0-content-sources-next/REPORT.md) 7 примеров редакционных описаний, не captions; масштаб и реальные RU/EN captions не подтверждены.
+- Astra начать с [актуального ТЗ](specs/DEVELOPER_TASK_LATEST.md) и [bridge/хранилища](experiments/p2-integration-bridge/REPORT.md), сохранять IndexedDB v2, ручные метки; Connect — Opus. Следом combined queue+ORT физический тест, no main changes.
+
 ## 24.12.2026 · 22:12 МСК — промежуточный результат
 
 **22:12 МСК — промежуточный R&D:** [дополнение журнала OCR/ASR](experiments/p2-fusion-ledger/REPORT.md): 22/22 host Node теста, плюс прежний L0–L5 19/19. Независимые задания OCR и ASR принимаются после обновления aggregate revision, но устаревшие по версии файла/модели или grant epoch отклоняются. Дубликаты строк внутри канала не усиливают evidence, пустой результат не назначает тему. Ручные метки неизменны. Готово как контракт для Astra; реальная SQLite CAS/удаление производных данных/Android и качество multimodal fusion ещё не проверены.

@@ -1,0 +1,18 @@
+test_blank_shapes (test_pipeline.Core.test_blank_shapes) ... ok
+test_hash_rejects_mismatch (test_pipeline.Core.test_hash_rejects_mismatch) ... ok
+test_iou_rotation_and_symmetry (test_pipeline.Core.test_iou_rotation_and_symmetry) ... ok
+test_labels_are_convex (test_pipeline.Core.test_labels_are_convex) ... ok
+test_one_to_one_and_insertions (test_pipeline.Core.test_one_to_one_and_insertions) ... ok
+test_reject_is_deletion_and_not_false_text (test_pipeline.Core.test_reject_is_deletion_and_not_false_text) ... ok
+test_retrieval_ignores_line_splits_not_script (test_pipeline.Core.test_retrieval_ignores_line_splits_not_script) ... ok
+test_small_change_and_disappearance (test_pipeline.Core.test_small_change_and_disappearance) ... ok
+test_temporal_heartbeat (test_pipeline.Core.test_temporal_heartbeat) ... ok
+test_unicode_no_confusable_fold (test_pipeline.Core.test_unicode_no_confusable_fold) ... ok
+test_abstain (test_pipeline.Integration.test_abstain) ... ok
+test_full_frame_cyrillic (test_pipeline.Integration.test_full_frame_cyrillic) ... ok
+test_full_frame_latin (test_pipeline.Integration.test_full_frame_latin) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.396s
+
+OK

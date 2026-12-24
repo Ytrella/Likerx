@@ -1,0 +1,170 @@
+{
+ "pairs": [
+  [
+   "ru",
+   "negation",
+   "Я сохранял вариант пирога без духовки. Нужна именно сковорода, а не форма для выпечки.",
+   "Я сохранял тот же пирог для духовки, не тот, который жарят под крышкой.",
+   "An apple pie sets in a covered skillet on a hob; an oven is not used.",
+   "An apple pie bakes in a tin on the middle oven rack, never in a skillet.",
+   "How to clean a skillet after cooking apples.",
+   "Choosing a tin for storing leftover pie."
+  ],
+  [
+   "en",
+   "negation",
+   "Find the commute note where bikes are allowed on board without folding, not the folding-only exception.",
+   "Find the commute note where folding the bike is mandatory, not the service accepting full-sized bikes.",
+   "На этом поезде оставляют велосипед в полном размере в отдельном отсеке.",
+   "В пригородном составе примут велосипед только в сложенном виде внутри чехла.",
+   "A bike lane beside the commuter railway.",
+   "Folding a map of the rail network."
+  ],
+  [
+   "mix",
+   "negation",
+   "Найди inbox rule: оставлять вложение в письме, не выгружать в cloud.",
+   "Найди inbox rule: сохранять вложение в cloud, а не только в письме.",
+   "Правило оставляет документ внутри почтового сообщения без копирования в облако.",
+   "Почтовый фильтр складывает копию приложения в облачную папку.",
+   "Создание подписи для корпоративной почты.",
+   "Changing the background of a cloud dashboard."
+  ],
+  [
+   "ru",
+   "number",
+   "Какой сохранённый вариант добраться до терминала укладывается в 25 минут, даже если стоит дороже?",
+   "Где был бюджетный вариант до того же терминала, который едет дольше получаса?",
+   "Экспресс до аэропорта: двадцать минут в дороге, тариф повышенный.",
+   "Обычный автобус до аэропорта: сорок пять минут, билет дешевле.",
+   "Часовой трансфер между двумя терминалами без сравнения цен.",
+   "Как провести свободное время в терминале."
+  ],
+  [
+   "en",
+   "number",
+   "Which guide holds the dough under 8 degrees, not the warm overnight method?",
+   "Which guide deliberately leaves the dough above 20 degrees overnight rather than chilling it?",
+   "Retard the dough overnight in a refrigerator at 5 °C.",
+   "Ferment the dough overnight in a warm room at 23 °C.",
+   "How to calibrate a kitchen thermometer.",
+   "Cooling a cooked loaf before slicing it."
+  ],
+  [
+   "mix",
+   "number",
+   "Из двух офферов на luggage нужен тот, где чемодан 18 кг проходит бесплатно.",
+   "Из двух офферов на luggage найди тот, где за чемодан 18 кг уже будет доплата.",
+   "Checked baggage allowance is twenty kilos included in this fare.",
+   "This fare covers checked baggage only up to fifteen kilograms.",
+   "Taking an extra bag through airport security.",
+   "Storage lockers for bulky luggage at the station."
+  ],
+  [
+   "ru",
+   "order",
+   "Нужна памятка, где согласование происходит раньше рассылки договора, а не после.",
+   "Нужна памятка, где проект уже разослали и лишь затем собрали согласования.",
+   "The editor obtains approval first and only then emails the contract.",
+   "The editor circulates the draft contract before asking for approval.",
+   "Форматы электронной подписи.",
+   "Как подписать рассылку новостей."
+  ],
+  [
+   "en",
+   "order",
+   "Find the method where the tomatoes go in before the beans, not the other way round.",
+   "Find the method where beans simmer first and the tomatoes are added later.",
+   "Сначала прогревают помидоры, затем тушат в них фасоль.",
+   "Фасоль варят отдельно до мягкости, в конце кладут помидоры.",
+   "Growing beans next to tomatoes in a garden.",
+   "Sterilising empty canning jars."
+  ],
+  [
+   "mix",
+   "order",
+   "Тот ролик о свете: motion after sunset включает лампу, а не просто таймер на закате.",
+   "Тот ролик о свете: лампа включается точно на sunset, даже когда никто не проходит.",
+   "After dusk a motion sensor switches on the light only when someone walks by.",
+   "At sunset the light turns on by schedule even if the room is empty.",
+   "A photographer warms up a portrait at sunset.",
+   "Turning off a bedside light manually."
+  ],
+  [
+   "ru",
+   "conjunction",
+   "Где нашли ночной поезд с отдельной розеткой у каждой койки? Похожий ночной без розеток не годится.",
+   "Где предупреждали, что в ночном поезде у коек нет розеток, хотя в тамбуре есть одна?",
+   "The overnight sleeper has a charging outlet beside every berth.",
+   "The overnight sleeper has no berth sockets; a single outlet is in the vestibule.",
+   "A daytime express offers USB charging at each seat.",
+   "The platform has a socket beside the ticket office."
+  ],
+  [
+   "en",
+   "conjunction",
+   "I need the version with gluten-free flour and no eggs, not just one of those changes.",
+   "I need the gluten-free version that keeps eggs to bind the batter, not the vegan one.",
+   "Блины из рисовой муки замешивают без яиц, связка — льняной кисель.",
+   "Блины из рисовой муки замешивают с двумя яйцами для связки.",
+   "Wheat pancakes use flaxseed instead of eggs.",
+   "How to clean a whisk after making batter."
+  ],
+  [
+   "mix",
+   "conjunction",
+   "Ищу календари для двух timezone, где invite виден только как busy, без названия.",
+   "Ищу календари для двух timezone, где invite показывает коллеге название встречи, а не просто busy.",
+   "Two time zones are displayed; shared event details are hidden and colleagues see only occupied time.",
+   "Two time zones are displayed; the shared calendar exposes the title of each appointment.",
+   "A one-zone private calendar keeps appointment names hidden.",
+   "Setting two wall clocks in a meeting room."
+  ]
+ ],
+ "cat": {
+  "transport_ticket": [
+   "Покупка и оформление билета на поезд или автобус.",
+   "Buy or book a transport ticket."
+  ],
+  "transport_traffic": [
+   "Плотность дорожного движения и пробки на маршруте.",
+   "Road congestion and current traffic conditions."
+  ],
+  "calendar_set": [
+   "Назначить событие или занести встречу в ежедневник.",
+   "Add or schedule an appointment on the calendar."
+  ],
+  "calendar_remove": [
+   "Отменить встречу и удалить её из календаря.",
+   "Cancel an appointment or remove it from the calendar."
+  ],
+  "email_sendemail": [
+   "Написать, переслать или отправить письмо адресату.",
+   "Compose and send an email to someone."
+  ],
+  "email_query": [
+   "Проверить почтовый ящик и прочитать входящие письма.",
+   "Read incoming email or check the inbox."
+  ],
+  "lists_createoradd": [
+   "Создать список дел или добавить в него покупку.",
+   "Create a list or add an item to a checklist."
+  ],
+  "lists_remove": [
+   "Вычеркнуть позицию или удалить список покупок.",
+   "Remove an item or delete a shopping list."
+  ]
+ },
+ "near": [
+  "transport_taxi",
+  "calendar_query",
+  "email_querycontact",
+  "lists_query"
+ ],
+ "far": [
+  "weather_query",
+  "cooking_recipe",
+  "news_query",
+  "general_greet"
+ ]
+}

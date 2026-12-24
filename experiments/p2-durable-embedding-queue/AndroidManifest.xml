@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.connect.embedqueue" android:versionCode="1" android:versionName="0.1-fixture">
+ <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
+ <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+ <application android:label="Likerx Queue Lab" android:allowBackup="false" android:debuggable="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+  <service android:name=".QueueJob" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE"/>
+ </application>
+</manifest>

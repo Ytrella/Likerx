@@ -1,0 +1,11 @@
+tk33.jar: OK
+tk33.aar: OK
+fbjni.aar: OK
+ort.aar: OK
+tokenizer.json: OK
+arm.onnx: OK
+ort-jvm.jar: OK
+256/256 single + 256/256 padded batch; 13427 positions; total 19 ms
+PASS 4 input preconditions
+40/40 vectors min cos 1.0000000; max |delta| 0.000000
+PASS arbitrary text -> 384/L2, URL-only -> NEEDS_EVIDENCE

@@ -1,0 +1,114 @@
+{
+ "selection_digest": "ac2f09e4beb109d74d9cbfbaa888040308d1e5c25dfdd33cf167d9cf166520f6",
+ "posthoc": true,
+ "models": {
+  "e5": {
+   "calendar": {
+    "n": 28,
+    "lang_reference_ari": {
+     "min": -0.03764705882352941,
+     "median": -0.031341821743388835,
+     "max": 0.009417304296645085
+    },
+    "intent_reference_ari": {
+     "min": 0.3936731107205624,
+     "median": 0.6033300685602351,
+     "max": 0.8569746909947028
+    }
+   },
+   "email": {
+    "n": 28,
+    "lang_reference_ari": {
+     "min": 0.8569746909947028,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "intent_reference_ari": {
+     "min": -0.038461538461538464,
+     "median": -0.038461538461538464,
+     "max": -0.0329605650382578
+    }
+   },
+   "lists": {
+    "n": 28,
+    "lang_reference_ari": {
+     "min": 0.7247058823529412,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "intent_reference_ari": {
+     "min": -0.038461538461538464,
+     "median": -0.038461538461538464,
+     "max": -0.03764705882352941
+    }
+   },
+   "transport": {
+    "n": 24,
+    "lang_reference_ari": {
+     "min": -0.044136191677175286,
+     "median": -0.044136191677175286,
+     "max": -0.044136191677175286
+    },
+    "intent_reference_ari": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 1.0
+    }
+   }
+  },
+  "minilm": {
+   "calendar": {
+    "n": 28,
+    "lang_reference_ari": {
+     "min": -0.03764705882352941,
+     "median": -0.031341821743388835,
+     "max": -0.01647058823529412
+    },
+    "intent_reference_ari": {
+     "min": 0.3917727717923604,
+     "median": 0.5591894965367518,
+     "max": 0.8569746909947028
+    }
+   },
+   "email": {
+    "n": 28,
+    "lang_reference_ari": {
+     "min": 0.0984182776801406,
+     "median": 0.6033300685602351,
+     "max": 0.6033300685602351
+    },
+    "intent_reference_ari": {
+     "min": -0.031341821743388835,
+     "median": -0.02271316439282118,
+     "max": 0.0984182776801406
+    }
+   },
+   "lists": {
+    "n": 28,
+    "lang_reference_ari": {
+     "min": -0.03764705882352941,
+     "median": -0.0329605650382578,
+     "max": -0.01647058823529412
+    },
+    "intent_reference_ari": {
+     "min": 0.49176470588235294,
+     "median": 0.6027074749852854,
+     "max": 0.7247058823529412
+    }
+   },
+   "transport": {
+    "n": 24,
+    "lang_reference_ari": {
+     "min": -0.044136191677175286,
+     "median": -0.044136191677175286,
+     "max": -0.044136191677175286
+    },
+    "intent_reference_ari": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 1.0
+    }
+   }
+  }
+ }
+}

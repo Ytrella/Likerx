@@ -1,0 +1,25 @@
+{
+  "annotation_rows": 935,
+  "field_nonempty_rows": {
+    "is_eudaimonic_entertainment": 932,
+    "is_hedonic_entertainment": 932
+  },
+  "file_sha256": "031404ab12d4cf50847d32f36b770a1729e684bb74fb238e53b8c4693cd5fa18",
+  "ids_with_disagreeing_nonempty_labels": {
+    "is_eudaimonic_entertainment": 120,
+    "is_hedonic_entertainment": 88
+  },
+  "ids_with_nonempty_labels": {
+    "is_eudaimonic_entertainment": 360,
+    "is_hedonic_entertainment": 360
+  },
+  "media_downloads": 0,
+  "personal_records_accessed": 0,
+  "platform_requests": 0,
+  "repeated_rows_by_id": 575,
+  "revision": "64cc76147d2ffa0181d30b637e9180e660d0c454",
+  "size": 34688,
+  "source_license": "CC BY 4.0 on dataset; not a licence to underlying video or caption",
+  "unique_post_ids": 360,
+  "valid_string_id_rows": 935
+}

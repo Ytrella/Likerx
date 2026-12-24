@@ -1,0 +1,6 @@
+Likerx Text Lab 0.3 research build. Original Java lab code is separate from upstream artifacts.
+
+- Microsoft ONNX Runtime 1.23.2 (MIT and third-party notices), pinned Android ARM64 native libraries and classes. https://github.com/microsoft/onnxruntime/tree/v1.23.2
+- Deep Java Library 0.33.0, Apache License 2.0, Copyright Amazon and affiliates. Only unmodified two Java JNI binding classes TokenizersLibrary and CharSpan plus the prebuilt libdjl_tokenizer.so are packaged. Hugging Face Tokenizers is Apache License 2.0. Other dependencies retain their upstream terms; review the full transitive native SBOM before shipping a product. https://github.com/deepjavalibrary/djl/tree/v0.33.0/extensions/tokenizers
+- Android NDK libc++ shared runtime, from the arm64-v8a native dependency in com.facebook.fbjni:fbjni:0.7.0 (NDK27). No fbjni Java or C++ API is used or bundled. LLVM project, Apache 2.0 with LLVM exceptions, see bundled license & notices.
+- sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 tokenizer.json, revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42 (Apache-2.0 per model card). Model graph not distributed in APK. Bundled token/vectors fixtures are synthetic tests, not real posts or user data.

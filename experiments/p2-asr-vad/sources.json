@@ -1,0 +1,210 @@
+{
+ "fleurs_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+ "esc_revision": "33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6",
+ "speech": [
+  {
+   "lang": "ru",
+   "file": "ru_ru-0.wav",
+   "source": "10015465823387918619.wav",
+   "id": "1751",
+   "sha256": "5c7a6328c4afe385fc75dd0023ae094c6548d56eadebf71817a9d5482adb1176"
+  },
+  {
+   "lang": "ru",
+   "file": "ru_ru-1.wav",
+   "source": "10021068571959461962.wav",
+   "id": "1704",
+   "sha256": "0917a419b13b5feb194181cd1cf2dc486cca80710a49a7147c12e3b1147bf36c"
+  },
+  {
+   "lang": "ru",
+   "file": "ru_ru-2.wav",
+   "source": "10024935581249406669.wav",
+   "id": "1692",
+   "sha256": "2866329aac3f03a28dde4826d910a06c191df3c7921155b3431ec5b3d0b77e8a"
+  },
+  {
+   "lang": "ru",
+   "file": "ru_ru-3.wav",
+   "source": "10037381448507469978.wav",
+   "id": "1852",
+   "sha256": "1847ca4fd0b5c017d174a43b3fe7c97d8f90f841690b44225a2cb556f50a05ce"
+  },
+  {
+   "lang": "ru",
+   "file": "ru_ru-4.wav",
+   "source": "10040813106556859083.wav",
+   "id": "1757",
+   "sha256": "959af13a44f1124126a333f2b0f95787da606e8830db5176af9db341c46b2a9a"
+  },
+  {
+   "lang": "ru",
+   "file": "ru_ru-5.wav",
+   "source": "10042408394614123272.wav",
+   "id": "1791",
+   "sha256": "f23f60c73dccb0cb779cec7145cda9d3f38498b207e88dff654d5b2f0f973735"
+  },
+  {
+   "lang": "en",
+   "file": "en_us-0.wav",
+   "source": "10233995782544396174.wav",
+   "id": "1972",
+   "sha256": "bfa2f3fb72a05cbcb7c0000a460435f2d0eedca7c5cc90f01aacc89127df7f63"
+  },
+  {
+   "lang": "en",
+   "file": "en_us-1.wav",
+   "source": "10235738076911595987.wav",
+   "id": "1938",
+   "sha256": "3802ffc3e69c66e0d2e66652015bff0c6b1b8498bfb8670623eb4e34bc9e008d"
+  },
+  {
+   "lang": "en",
+   "file": "en_us-2.wav",
+   "source": "10323357556845456822.wav",
+   "id": "1876",
+   "sha256": "6b3081a29a5bb6fc6434e8525690edc26b23844841e119c916183f4ba1863372"
+  },
+  {
+   "lang": "en",
+   "file": "en_us-3.wav",
+   "source": "10335587906469246566.wav",
+   "id": "1914",
+   "sha256": "14c9f40d7087ed487823917a9bc1838a037d78d315a694f7ace632651c612a61"
+  },
+  {
+   "lang": "en",
+   "file": "en_us-4.wav",
+   "source": "10344335557154974057.wav",
+   "id": "1846",
+   "sha256": "8152d901627ad1bb88fee68b1f3adb706e33d2292bca02ef4d92465e2db4c84f"
+  },
+  {
+   "lang": "en",
+   "file": "en_us-5.wav",
+   "source": "1036771894648013441.wav",
+   "id": "1806",
+   "sha256": "9514bffb9e0bd3397f2cf90041eff51b87e68293335f7ff904515a19f8d416e3"
+  }
+ ],
+ "ambient": [
+  {
+   "file": "1-17367-A-10.wav",
+   "sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+   "name": "1-17367-A-10.wav",
+   "src_file": "17367",
+   "category": "rain",
+   "attribution": "- [1-17367-A.ogg]: clip derived from unlocki door to mod rain.wav (http://www.freesound.org/people/cognito%20perceptu/sounds/17367/) by cognito perceptu [CC0]"
+  },
+  {
+   "file": "1-21189-A-10.wav",
+   "sha256": "5f15ab2d8f6ef9932909b1b75c8ac254cbea46c93b4b2f0f3542abdf09b9abc0",
+   "name": "1-21189-A-10.wav",
+   "src_file": "21189",
+   "category": "rain",
+   "attribution": "- [1-21189-A.ogg]: clip derived from Louisiana Rain 1.wav (http://www.freesound.org/people/uberhuberman/sounds/21189/) by uberhuberman [CC0]"
+  },
+  {
+   "file": "1-26222-A-10.wav",
+   "sha256": "7a03695543a56d61464ea2bd87e0947bb994d38c914492c02be686693b6e1dac",
+   "name": "1-26222-A-10.wav",
+   "src_file": "26222",
+   "category": "rain",
+   "attribution": "- [1-26222-A.ogg]: clip derived from medium heavey rain.wav (http://www.freesound.org/people/Walter_Odington/sounds/26222/) by Walter_Odington [CC0]"
+  },
+  {
+   "file": "1-28135-A-11.wav",
+   "sha256": "4d04b84d490c4d9ab28a52c4c96d1b14c2f8b132fc4be38166197ae814920742",
+   "name": "1-28135-A-11.wav",
+   "src_file": "28135",
+   "category": "sea_waves",
+   "attribution": "- [1-28135-A.ogg]: clip derived from Branding_kort.wav (http://www.freesound.org/people/HerbertBoland/sounds/28135/) by HerbertBoland [CC-BY]"
+  },
+  {
+   "file": "1-39901-A-11.wav",
+   "sha256": "b1e33d5fe73bc31317fa9fa4e70d0fcaf761346f8a908c89cec50c6c23f41603",
+   "name": "1-39901-A-11.wav",
+   "src_file": "39901",
+   "category": "sea_waves",
+   "attribution": "- [1-39901-A.ogg]: clip derived from sea_water_passing_through_pier_hole_01.flac (http://www.freesound.org/people/aesqe/sounds/39901/) by aesqe [CC-BY]"
+  },
+  {
+   "file": "1-61252-A-11.wav",
+   "sha256": "fb76a05332ed37fa76ef09b878d28831d5c433554d317893a9911384bd84082b",
+   "name": "1-61252-A-11.wav",
+   "src_file": "61252",
+   "category": "sea_waves",
+   "attribution": "- [1-61252-A.ogg]: clip derived from mediterranean_sea_porticcio.flac (http://www.freesound.org/people/Corsica_S/sounds/61252/) by Corsica_S [CC-BY]"
+  },
+  {
+   "file": "1-17150-A-12.wav",
+   "sha256": "3d278bc2034dfb83881491a8eec97de6f1239f0a5b8a7c02be46b5aab0a51609",
+   "name": "1-17150-A-12.wav",
+   "src_file": "17150",
+   "category": "crackling_fire",
+   "attribution": "- [1-17150-A.ogg]: clip derived from lg fire5.wav (http://www.freesound.org/people/lgarrett/sounds/17150/) by lgarrett [CC-BY]"
+  },
+  {
+   "file": "1-17565-A-12.wav",
+   "sha256": "bf16e25363a2d5824c07e96dc05defcb87e1d9dcd47bfd241a9d25e01b411209",
+   "name": "1-17565-A-12.wav",
+   "src_file": "17565",
+   "category": "crackling_fire",
+   "attribution": "- [1-17565-A.ogg]: clip derived from fire.mp3 (http://www.freesound.org/people/markfrancombe/sounds/17565/) by markfrancombe [CC-BY]"
+  },
+  {
+   "file": "1-17742-A-12.wav",
+   "sha256": "57c4d44ed80ad163ac63353ea98a7b286cfbe5ceb844cc57959b70c08ce5dde9",
+   "name": "1-17742-A-12.wav",
+   "src_file": "17742",
+   "category": "crackling_fire",
+   "attribution": "- [1-17742-A.ogg]: clip derived from Fire_Crackles(No Room).wav (http://www.freesound.org/people/Krisboruff/sounds/17742/) by Krisboruff [CC-BY]"
+  },
+  {
+   "file": "1-21934-A-38.wav",
+   "sha256": "8d26e40e0e382b0d2d7f6dafcb132cfe703ee3f7f32780e878fdb5a1aaffcc28",
+   "name": "1-21934-A-38.wav",
+   "src_file": "21934",
+   "category": "clock_tick",
+   "attribution": "- [1-21934-A.ogg]: clip derived from 20060810.peters.clock.01.flac (http://www.freesound.org/people/dobroide/sounds/21934/) by dobroide [CC-BY]"
+  },
+  {
+   "file": "1-21935-A-38.wav",
+   "sha256": "4d7ad80cf2733e2d9260061afbbdb0bd3d64cfcbc3df5c8a0258639716a7329d",
+   "name": "1-21935-A-38.wav",
+   "src_file": "21935",
+   "category": "clock_tick",
+   "attribution": "- [1-21935-A.ogg]: clip derived from 20060810.peters.clock.02.flac (http://www.freesound.org/people/dobroide/sounds/21935/) by dobroide [CC-BY]"
+  },
+  {
+   "file": "1-35687-A-38.wav",
+   "sha256": "48f0b86e08a4349f66efed2b56405ba5b2b04cc01b8b5701465d9f283d4b5d8b",
+   "name": "1-35687-A-38.wav",
+   "src_file": "35687",
+   "category": "clock_tick",
+   "attribution": "- [1-35687-A.ogg]: clip derived from Clock-grandfather-ticks & striking once.MP3 (http://www.freesound.org/people/Bansemer/sounds/35687/) by Bansemer [CC0]"
+  }
+ ],
+ "models": {
+  "vad.onnx": {
+   "url": "https://raw.githubusercontent.com/snakers4/silero-vad/446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4/src/silero_vad/data/silero_vad.onnx",
+   "sha256": "f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31"
+  },
+  "whisper.bin": {
+   "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny-q5_1.bin",
+   "sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7"
+  },
+  "giga.onnx": {
+   "url": "https://huggingface.co/ai-babai/gigaam-v4-onnx/resolve/d39e2a200f596315acef7003d246b65a73e9a327/ctc-e2e/model.int8.onnx",
+   "sha256": "0f61ec8ca69517cb68e24531c5000053b80ab84cf7071cc294571edfae493462"
+  },
+  "tokens.txt": {
+   "url": "https://huggingface.co/ai-babai/gigaam-v4-onnx/resolve/d39e2a200f596315acef7003d246b65a73e9a327/ctc-e2e/tokens.txt",
+   "sha256": "c6a37fab667d53c37e66835c90083808daa116c3993c5e93ce518b5a3896de6e"
+  }
+ },
+ "licenses": {
+  "fleurs": "Google FLEURS — CC BY 4.0, https://huggingface.co/datasets/google/fleurs",
+  "esc10": "Karol J. Piczak, ESC-10 — CC BY 3.0 subset, https://github.com/karolpiczak/ESC-50/blob/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/LICENSE; individual credit under ambient. Resampled and conditionally mixed with corpus speech for tests only."
+ }
+}

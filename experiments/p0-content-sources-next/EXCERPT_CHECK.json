@@ -1,0 +1,30 @@
+{
+  "private_records_accessed": 0,
+  "tiktok_requests": 0,
+  "media_downloads": 0,
+  "human_reviewed_sources": [
+    {
+      "doi": "10.5281/zenodo.14507130",
+      "checked_rows_in_table_III": [
+        34,
+        49,
+        50,
+        51
+      ],
+      "syntax_valid_distinct_string_ids": 4,
+      "check_method": "manually transcribed contiguous wrapped cells in indexed publisher PDF; local exact string width and uniqueness guards",
+      "use": "scholar-defined format and duration; not licensed creator captions"
+    },
+    {
+      "doi": "10.1093/jiplp/jpae038",
+      "checked_footnotes": [
+        1,
+        2,
+        3
+      ],
+      "syntax_valid_distinct_string_ids": 3,
+      "check_method": "linked trend descriptions in article introduction and exact printed links in footnotes of publisher PDF; local exact string width and uniqueness guards",
+      "use": "researcher editorial context; not creator-authored captions"
+    }
+  ]
+}

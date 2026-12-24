@@ -1,0 +1,1446 @@
+{
+  "host": "x86_64",
+  "python": "3.12.16",
+  "opencv": "4.12.0",
+  "numpy": "2.2.6",
+  "ort": "1.23.2",
+  "long_edge": 640,
+  "replicates": 3,
+  "ort_cpu_threads": 1,
+  "opencv_threads": 1,
+  "model_bytes": {
+    "det.onnx": 4826518,
+    "rec.onnx": 7887627
+  },
+  "session_create_ms": 94.57,
+  "process_peak_mib": {
+    "pre_model": 116.04,
+    "loaded": 145.38,
+    "end": 346.99
+  },
+  "timing": {
+    "all": {
+      "n": 42,
+      "p50_ms": 123.54,
+      "p95_ms": 399.29
+    },
+    "positive": {
+      "n": 21,
+      "p50_ms": 137.41,
+      "p95_ms": 490.11
+    },
+    "negative": {
+      "n": 21,
+      "p50_ms": 116.85,
+      "p95_ms": 153.09
+    },
+    "detect": {
+      "n": 42,
+      "p50_ms": 89.32,
+      "p95_ms": 145.26
+    },
+    "decode_resize": {
+      "n": 42,
+      "p50_ms": 70.63,
+      "p95_ms": 169.5
+    }
+  },
+  "all": {
+    "tp": 27,
+    "fp": 7,
+    "fn": 6,
+    "ignored_boxes": 0,
+    "precision": 0.79412,
+    "recall": 0.81818,
+    "exact": 21,
+    "targets": 28,
+    "edit_errors_in_targets": 57,
+    "unmatched_insertions": 18,
+    "ref_chars": 209,
+    "e2e_layout_cer": 0.35885,
+    "matched_only_cer": 0.10059,
+    "detection_only_accepted": 1
+  },
+  "positive": {
+    "tp": 27,
+    "fp": 5,
+    "fn": 6,
+    "ignored_boxes": 0,
+    "precision": 0.84375,
+    "recall": 0.81818,
+    "exact": 21,
+    "targets": 28,
+    "edit_errors_in_targets": 57,
+    "unmatched_insertions": 18,
+    "ref_chars": 209,
+    "e2e_layout_cer": 0.35885,
+    "matched_only_cer": 0.10059,
+    "detection_only_accepted": 1
+  },
+  "new_positive": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 4,
+    "ignored_boxes": 0,
+    "precision": 1.0,
+    "recall": 0.81818,
+    "exact": 17,
+    "targets": 20,
+    "edit_errors_in_targets": 28,
+    "unmatched_insertions": 0,
+    "ref_chars": 153,
+    "e2e_layout_cer": 0.18301,
+    "matched_only_cer": 0.0458,
+    "detection_only_accepted": 0
+  },
+  "blanks": {
+    "n": 7,
+    "raw_regions": 2,
+    "emitting": 0
+  },
+  "rows": {
+    "english": {
+      "result": {
+        "status": "observed",
+        "rows": [
+          {
+            "box": [
+              [
+                327.1600036621094,
+                200.4499969482422
+              ],
+              [
+                449.0899963378906,
+                200.4499969482422
+              ],
+              [
+                449.0899963378906,
+                246.74000549316406
+              ],
+              [
+                327.1600036621094,
+                246.74000549316406
+              ]
+            ],
+            "det_conf": 0.9238,
+            "text": "FIRE",
+            "rec_conf": 0.99829,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                461.6700134277344,
+                198.8000030517578
+              ],
+              [
+                581.2000122070312,
+                198.8000030517578
+              ],
+              [
+                581.2000122070312,
+                247.24000549316406
+              ],
+              [
+                461.6700134277344,
+                247.24000549316406
+              ]
+            ],
+            "det_conf": 0.91263,
+            "text": "EXIT",
+            "rec_conf": 0.99897,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                260.1000061035156,
+                95.97000122070312
+              ],
+              [
+                643.030029296875,
+                94.58999633789062
+              ],
+              [
+                643.2999877929688,
+                172.6999969482422
+              ],
+              [
+                260.3800048828125,
+                174.0800018310547
+              ]
+            ],
+            "det_conf": 0.91179,
+            "text": "CAUTION",
+            "rec_conf": 0.99902,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                267.82000732421875,
+                269.5299987792969
+              ],
+              [
+                346.42999267578125,
+                269.5299987792969
+              ],
+              [
+                346.42999267578125,
+                312.9599914550781
+              ],
+              [
+                267.82000732421875,
+                312.9599914550781
+              ]
+            ],
+            "det_conf": 0.89739,
+            "text": "DO",
+            "rec_conf": 0.99572,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                461.80999755859375,
+                266.5899963378906
+              ],
+              [
+                641.8099975585938,
+                266.5899963378906
+              ],
+              [
+                641.8099975585938,
+                317.0400085449219
+              ],
+              [
+                461.80999755859375,
+                317.0400085449219
+              ]
+            ],
+            "det_conf": 0.87361,
+            "text": "BLOCK",
+            "rec_conf": 0.99717,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                345.45001220703125,
+                268.3800048828125
+              ],
+              [
+                457.8800048828125,
+                268.3800048828125
+              ],
+              [
+                457.8800048828125,
+                314.17999267578125
+              ],
+              [
+                345.45001220703125,
+                314.17999267578125
+              ]
+            ],
+            "det_conf": 0.85828,
+            "text": "NOT",
+            "rec_conf": 0.99882,
+            "accepted": true
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 83.57172699999182,
+        "total_ms": 206.34248300001445
+      },
+      "evaluation": {
+        "tp": 1,
+        "fp": 5,
+        "fn": 2,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [
+          "FIRE",
+          "EXIT",
+          "DO",
+          "BLOCK",
+          "NOT"
+        ],
+        "detection_only_accepted": [],
+        "transcripts": [
+          {
+            "reference": "CAUTION",
+            "script": "latin",
+            "prediction": "CAUTION",
+            "matched": true,
+            "iou": 0.84,
+            "chars": 7,
+            "errors": 0
+          },
+          {
+            "reference": "FIRE EXIT",
+            "script": "latin",
+            "prediction": "",
+            "matched": false,
+            "iou": null,
+            "chars": 8,
+            "errors": 8
+          },
+          {
+            "reference": "DO NOT BLOCK",
+            "script": "latin",
+            "prediction": "",
+            "matched": false,
+            "iou": null,
+            "chars": 10,
+            "errors": 10
+          }
+        ]
+      }
+    },
+    "exit": {
+      "result": {
+        "status": "observed",
+        "rows": [
+          {
+            "box": [
+              [
+                451.0400085449219,
+                33.15999984741211
+              ],
+              [
+                672.3800048828125,
+                38.040000915527344
+              ],
+              [
+                670.6799926757812,
+                110.76000213623047
+              ],
+              [
+                449.3399963378906,
+                105.87999725341797
+              ]
+            ],
+            "det_conf": 0.9443,
+            "text": "ВЫХОД",
+            "rec_conf": 0.96746,
+            "accepted": true
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 63.70245900001237,
+        "total_ms": 83.83490599999277
+      },
+      "evaluation": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": [
+          {
+            "reference": "ВЫХОД",
+            "script": "cyr",
+            "prediction": "ВЫХОД",
+            "matched": true,
+            "iou": 0.793,
+            "chars": 5,
+            "errors": 0
+          }
+        ]
+      }
+    },
+    "mixed": {
+      "result": {
+        "status": "observed",
+        "rows": [
+          {
+            "box": [
+              [
+                229.2899932861328,
+                179.44000244140625
+              ],
+              [
+                331.6199951171875,
+                154.5399932861328
+              ],
+              [
+                338.54998779296875,
+                183.02999877929688
+              ],
+              [
+                236.22000122070312,
+                207.9199981689453
+              ]
+            ],
+            "det_conf": 0.80742,
+            "text": "D'T7I",
+            "rec_conf": 0.81723,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                231.02999877929688,
+                209.47999572753906
+              ],
+              [
+                285.510009765625,
+                194.9499969482422
+              ],
+              [
+                289.5400085449219,
+                210.05999755859375
+              ],
+              [
+                235.07000732421875,
+                224.58999633789062
+              ]
+            ],
+            "det_conf": 0.79373,
+            "text": "ВРАДИМ",
+            "rec_conf": 0.98477,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                328.739990234375,
+                187.13999938964844
+              ],
+              [
+                362.8999938964844,
+                178.6300048828125
+              ],
+              [
+                366.6499938964844,
+                193.6699981689453
+              ],
+              [
+                332.489990234375,
+                202.17999267578125
+              ]
+            ],
+            "det_conf": 0.6764,
+            "text": "д",
+            "rec_conf": 0.61697,
+            "accepted": false
+          },
+          {
+            "box": [
+              [
+                235.39999389648438,
+                218.3300018310547
+              ],
+              [
+                366.8999938964844,
+                193.2100067138672
+              ],
+              [
+                371.5400085449219,
+                217.47000122070312
+              ],
+              [
+                240.02999877929688,
+                242.58999633789062
+              ]
+            ],
+            "det_conf": 0.6649,
+            "text": "VERADIM st.",
+            "rec_conf": 0.9646,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                348.82000732421875,
+                158.6999969482422
+              ],
+              [
+                374.54998779296875,
+                158.6999969482422
+              ],
+              [
+                374.54998779296875,
+                176.5500030517578
+              ],
+              [
+                348.82000732421875,
+                176.5500030517578
+              ]
+            ],
+            "det_conf": 0.65816,
+            "text": "'n",
+            "rec_conf": 0.6635,
+            "accepted": false
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 129.96417699997664,
+        "total_ms": 236.82832199995119
+      },
+      "evaluation": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [
+          "D'T7I"
+        ],
+        "transcripts": [
+          {
+            "reference": "ВРАДИМ",
+            "script": "cyr",
+            "prediction": "ВРАДИМ",
+            "matched": true,
+            "iou": 0.785,
+            "chars": 6,
+            "errors": 0
+          },
+          {
+            "reference": "VERADIM st.",
+            "script": "latin",
+            "prediction": "VERADIM st.",
+            "matched": true,
+            "iou": 0.701,
+            "chars": 9,
+            "errors": 0
+          }
+        ]
+      }
+    },
+    "metro": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [
+          {
+            "box": [
+              [
+                242.7899932861328,
+                335.0400085449219
+              ],
+              [
+                285.9599914550781,
+                335.0400085449219
+              ],
+              [
+                285.9599914550781,
+                599.8400268554688
+              ],
+              [
+                242.7899932861328,
+                599.8400268554688
+              ]
+            ],
+            "det_conf": 0.68933,
+            "text": "XO",
+            "rec_conf": 0.33113,
+            "accepted": false
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 86.6298949999873,
+        "total_ms": 120.10527199998933
+      },
+      "evaluation": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": [
+          {
+            "reference": "ПЕРЕХОД",
+            "script": "stacked",
+            "prediction": "",
+            "matched": true,
+            "iou": 0.645,
+            "chars": 7,
+            "errors": 7
+          }
+        ]
+      }
+    },
+    "stop": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [
+          {
+            "box": [
+              [
+                253.8300018310547,
+                276.3299865722656
+              ],
+              [
+                282.79998779296875,
+                276.3299865722656
+              ],
+              [
+                282.79998779296875,
+                397.54998779296875
+              ],
+              [
+                253.8300018310547,
+                397.54998779296875
+              ]
+            ],
+            "det_conf": 0.77647,
+            "text": "CTOC",
+            "rec_conf": 0.61561,
+            "accepted": false
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 69.82627600001479,
+        "total_ms": 88.86030000002165
+      },
+      "evaluation": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": [
+          {
+            "reference": "СТОП",
+            "script": "stacked",
+            "prediction": "",
+            "matched": true,
+            "iou": 0.554,
+            "chars": 4,
+            "errors": 4
+          }
+        ]
+      }
+    },
+    "saransk": {
+      "result": {
+        "status": "observed",
+        "rows": [
+          {
+            "box": [
+              [
+                215.72999572753906,
+                190.08999633789062
+              ],
+              [
+                285.9100036621094,
+                176.08999633789062
+              ],
+              [
+                289.25,
+                192.8300018310547
+              ],
+              [
+                219.07000732421875,
+                206.8300018310547
+              ]
+            ],
+            "det_conf": 0.73225,
+            "text": "ул. Кирова",
+            "rec_conf": 0.74619,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                216.19000244140625,
+                212.99000549316406
+              ],
+              [
+                287.75,
+                201.85000610351562
+              ],
+              [
+                289.989990234375,
+                216.27000427246094
+              ],
+              [
+                218.42999267578125,
+                227.41000366210938
+              ]
+            ],
+            "det_conf": 0.64749,
+            "text": "Кировонь куро",
+            "rec_conf": 0.96466,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                213.52000427246094,
+                203.6300048828125
+              ],
+              [
+                289.82000732421875,
+                189.77000427246094
+              ],
+              [
+                292.5199890136719,
+                204.60000610351562
+              ],
+              [
+                216.22000122070312,
+                218.47000122070312
+              ]
+            ],
+            "det_conf": 0.60749,
+            "text": "Кировонь курось",
+            "rec_conf": 0.98169,
+            "accepted": true
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 73.33175099995515,
+        "total_ms": 133.70935000000372
+      },
+      "evaluation": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 4,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": [
+          {
+            "reference": "ул. Кирова",
+            "script": "cyr",
+            "prediction": "ул. Кирова",
+            "matched": true,
+            "iou": 0.603,
+            "chars": 8,
+            "errors": 0
+          },
+          {
+            "reference": "Кировонь курось",
+            "script": "cyr",
+            "prediction": "Кировонь курось",
+            "matched": true,
+            "iou": 0.639,
+            "chars": 14,
+            "errors": 0
+          },
+          {
+            "reference": "Кировонь куро",
+            "script": "cyr",
+            "prediction": "Кировонь куро",
+            "matched": true,
+            "iou": 0.523,
+            "chars": 12,
+            "errors": 0
+          },
+          {
+            "reference": "ул. Александра Невского",
+            "script": "cyr",
+            "prediction": "",
+            "matched": false,
+            "iou": null,
+            "chars": 20,
+            "errors": 20
+          },
+          {
+            "reference": "55",
+            "script": "number",
+            "prediction": "",
+            "matched": false,
+            "iou": null,
+            "chars": 2,
+            "errors": 2
+          }
+        ]
+      }
+    },
+    "kaliningrad": {
+      "result": {
+        "status": "observed",
+        "rows": [
+          {
+            "box": [
+              [
+                486.6300048828125,
+                215.22999572753906
+              ],
+              [
+                515.739990234375,
+                215.22999572753906
+              ],
+              [
+                515.739990234375,
+                243.6300048828125
+              ],
+              [
+                486.6300048828125,
+                243.6300048828125
+              ]
+            ],
+            "det_conf": 0.93539,
+            "text": "13",
+            "rec_conf": 0.99722,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                221.08999633789062,
+                144.14999389648438
+              ],
+              [
+                342.239990234375,
+                142.4199981689453
+              ],
+              [
+                342.6400146484375,
+                171.3800048828125
+              ],
+              [
+                221.49000549316406,
+                173.1199951171875
+              ]
+            ],
+            "det_conf": 0.89939,
+            "text": "MOCKBA",
+            "rec_conf": 0.98762,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                218.32000732421875,
+                288.8599853515625
+              ],
+              [
+                379.04998779296875,
+                288.8599853515625
+              ],
+              [
+                379.04998779296875,
+                316.1099853515625
+              ],
+              [
+                218.32000732421875,
+                316.1099853515625
+              ]
+            ],
+            "det_conf": 0.89249,
+            "text": "LADUSHKIN",
+            "rec_conf": 0.99752,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                219.4499969482422,
+                262.6000061035156
+              ],
+              [
+                381.29998779296875,
+                262.6000061035156
+              ],
+              [
+                381.29998779296875,
+                289.8599853515625
+              ],
+              [
+                219.4499969482422,
+                289.8599853515625
+              ]
+            ],
+            "det_conf": 0.88542,
+            "text": "ЛАДУШКИН",
+            "rec_conf": 0.99207,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                307.8299865722656,
+                206.1699981689453
+              ],
+              [
+                384.04998779296875,
+                206.1699981689453
+              ],
+              [
+                384.04998779296875,
+                232.13999938964844
+              ],
+              [
+                307.8299865722656,
+                232.13999938964844
+              ]
+            ],
+            "det_conf": 0.88397,
+            "text": "ПОРТ",
+            "rec_conf": 0.90717,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                455.70001220703125,
+                154.1699981689453
+              ],
+              [
+                516.2999877929688,
+                154.1699981689453
+              ],
+              [
+                516.2999877929688,
+                183.6999969482422
+              ],
+              [
+                455.70001220703125,
+                183.6999969482422
+              ]
+            ],
+            "det_conf": 0.88064,
+            "text": "1220",
+            "rec_conf": 0.99864,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                220.39999389648438,
+                170.38999938964844
+              ],
+              [
+                342.8900146484375,
+                168.83999633789062
+              ],
+              [
+                343.2200012207031,
+                196.02000427246094
+              ],
+              [
+                220.74000549316406,
+                197.57000732421875
+              ]
+            ],
+            "det_conf": 0.86147,
+            "text": "MOSCOW",
+            "rec_conf": 0.99239,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                216.39999389648438,
+                340.7300109863281
+              ],
+              [
+                380.44000244140625,
+                343.6400146484375
+              ],
+              [
+                379.9700012207031,
+                370.5400085449219
+              ],
+              [
+                215.92999267578125,
+                367.6199951171875
+              ]
+            ],
+            "det_conf": 0.85579,
+            "text": "MAMONOVO",
+            "rec_conf": 0.99836,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                217.27999877929688,
+                315.8800048828125
+              ],
+              [
+                382.6499938964844,
+                317.6199951171875
+              ],
+              [
+                382.3699951171875,
+                345.0899963378906
+              ],
+              [
+                217.0,
+                343.3500061035156
+              ]
+            ],
+            "det_conf": 0.84886,
+            "text": "МАМОНОВО",
+            "rec_conf": 0.6904,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                221.4600067138672,
+                116.05999755859375
+              ],
+              [
+                457.57000732421875,
+                112.16000366210938
+              ],
+              [
+                458.0,
+                139.05999755859375
+              ],
+              [
+                221.88999938964844,
+                142.9499969482422
+              ]
+            ],
+            "det_conf": 0.84135,
+            "text": "BAGRATIONOVSK",
+            "rec_conf": 0.99858,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                306.1400146484375,
+                228.42999267578125
+              ],
+              [
+                384.6099853515625,
+                228.42999267578125
+              ],
+              [
+                384.6099853515625,
+                256.67999267578125
+              ],
+              [
+                306.1400146484375,
+                256.67999267578125
+              ]
+            ],
+            "det_conf": 0.83921,
+            "text": "PORT",
+            "rec_conf": 0.99943,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                480.2300109863281,
+                274.95001220703125
+              ],
+              [
+                514.27001953125,
+                274.95001220703125
+              ],
+              [
+                514.27001953125,
+                306.04998779296875
+              ],
+              [
+                480.2300109863281,
+                306.04998779296875
+              ]
+            ],
+            "det_conf": 0.83785,
+            "text": "29",
+            "rec_conf": 0.99945,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                220.55999755859375,
+                90.22000122070312
+              ],
+              [
+                462.760009765625,
+                85.0
+              ],
+              [
+                463.3699951171875,
+                114.38999938964844
+              ],
+              [
+                221.1699981689453,
+                119.61000061035156
+              ]
+            ],
+            "det_conf": 0.80855,
+            "text": "БАГРАТИОНОВСК",
+            "rec_conf": 0.99547,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                221.35000610351562,
+                64.83000183105469
+              ],
+              [
+                369.510009765625,
+                59.810001373291016
+              ],
+              [
+                370.3999938964844,
+                86.83999633789062
+              ],
+              [
+                222.24000549316406,
+                91.86000061035156
+              ]
+            ],
+            "det_conf": 0.7648,
+            "text": "БАЛТИЙСК",
+            "rec_conf": 0.77505,
+            "accepted": true
+          },
+          {
+            "box": [
+              [
+                482.1099853515625,
+                321.7200012207031
+              ],
+              [
+                515.489990234375,
+                330.2099914550781
+              ],
+              [
+                507.1099853515625,
+                364.0799865722656
+              ],
+              [
+                473.739990234375,
+                355.5799865722656
+              ]
+            ],
+            "det_conf": 0.67733,
+            "text": "48",
+            "rec_conf": 0.99686,
+            "accepted": true
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 98.10538099998212,
+        "total_ms": 407.83576900003027
+      },
+      "evaluation": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": [
+          {
+            "reference": "БАЛТИЙСК",
+            "script": "cyr",
+            "prediction": "БАЛТИЙСК",
+            "matched": true,
+            "iou": 0.819,
+            "chars": 8,
+            "errors": 0
+          },
+          {
+            "reference": "БАГРАТИОНОВСК",
+            "script": "cyr",
+            "prediction": "БАГРАТИОНОВСК",
+            "matched": true,
+            "iou": 0.744,
+            "chars": 13,
+            "errors": 0
+          },
+          {
+            "reference": "BAGRATIONOVSK",
+            "script": "latin",
+            "prediction": "BAGRATIONOVSK",
+            "matched": true,
+            "iou": 0.835,
+            "chars": 13,
+            "errors": 0
+          },
+          {
+            "reference": "МОСКВА",
+            "script": "cyr",
+            "prediction": "MOCKBA",
+            "matched": true,
+            "iou": 0.797,
+            "chars": 6,
+            "errors": 6
+          },
+          {
+            "reference": "MOSCOW",
+            "script": "latin",
+            "prediction": "MOSCOW",
+            "matched": true,
+            "iou": 0.836,
+            "chars": 6,
+            "errors": 0
+          },
+          {
+            "reference": "1220",
+            "script": "number",
+            "prediction": "1220",
+            "matched": true,
+            "iou": 0.764,
+            "chars": 4,
+            "errors": 0
+          },
+          {
+            "reference": "ПОРТ",
+            "script": "cyr",
+            "prediction": "ПОРТ",
+            "matched": true,
+            "iou": 0.811,
+            "chars": 4,
+            "errors": 0
+          },
+          {
+            "reference": "PORT",
+            "script": "latin",
+            "prediction": "PORT",
+            "matched": true,
+            "iou": 0.705,
+            "chars": 4,
+            "errors": 0
+          },
+          {
+            "reference": "13",
+            "script": "number",
+            "prediction": "13",
+            "matched": true,
+            "iou": 0.776,
+            "chars": 2,
+            "errors": 0
+          },
+          {
+            "reference": "ЛАДУШКИН",
+            "script": "cyr",
+            "prediction": "ЛАДУШКИН",
+            "matched": true,
+            "iou": 0.865,
+            "chars": 8,
+            "errors": 0
+          },
+          {
+            "reference": "LADUSHKIN",
+            "script": "latin",
+            "prediction": "LADUSHKIN",
+            "matched": true,
+            "iou": 0.871,
+            "chars": 9,
+            "errors": 0
+          },
+          {
+            "reference": "29",
+            "script": "number",
+            "prediction": "29",
+            "matched": true,
+            "iou": 0.73,
+            "chars": 2,
+            "errors": 0
+          },
+          {
+            "reference": "МАМОНОВО",
+            "script": "cyr",
+            "prediction": "МАМОНОВО",
+            "matched": true,
+            "iou": 0.889,
+            "chars": 8,
+            "errors": 0
+          },
+          {
+            "reference": "MAMONOVO",
+            "script": "latin",
+            "prediction": "MAMONOVO",
+            "matched": true,
+            "iou": 0.853,
+            "chars": 8,
+            "errors": 0
+          },
+          {
+            "reference": "48",
+            "script": "number",
+            "prediction": "48",
+            "matched": true,
+            "iou": 0.627,
+            "chars": 2,
+            "errors": 0
+          }
+        ]
+      }
+    },
+    "grass": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [],
+        "recognition_budget_skipped": 0,
+        "det_ms": 107.89335300000857,
+        "total_ms": 107.90345800000978
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    },
+    "gravel": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [],
+        "recognition_budget_skipped": 0,
+        "det_ms": 193.49760500000457,
+        "total_ms": 193.51575199999616
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    },
+    "sky": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [],
+        "recognition_budget_skipped": 0,
+        "det_ms": 93.90987099999393,
+        "total_ms": 93.920106999974
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    },
+    "wall": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [],
+        "recognition_budget_skipped": 0,
+        "det_ms": 98.56365899997854,
+        "total_ms": 98.61335499999768
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    },
+    "houses_wood": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [
+          {
+            "box": [
+              [
+                461.0400085449219,
+                350.7900085449219
+              ],
+              [
+                555.9600219726562,
+                350.7900085449219
+              ],
+              [
+                555.9600219726562,
+                388.3399963378906
+              ],
+              [
+                461.0400085449219,
+                388.3399963378906
+              ]
+            ],
+            "det_conf": 0.79076,
+            "text": "",
+            "rec_conf": 0.0,
+            "accepted": false
+          },
+          {
+            "box": [
+              [
+                291.32000732421875,
+                297.8299865722656
+              ],
+              [
+                564.969970703125,
+                304.3299865722656
+              ],
+              [
+                563.7100219726562,
+                357.6199951171875
+              ],
+              [
+                290.05999755859375,
+                351.1300048828125
+              ]
+            ],
+            "det_conf": 0.7082,
+            "text": "",
+            "rec_conf": 0.0,
+            "accepted": false
+          }
+        ],
+        "recognition_budget_skipped": 0,
+        "det_ms": 78.9796390000106,
+        "total_ms": 118.72675699999036
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    },
+    "dark_trees": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [],
+        "recognition_budget_skipped": 0,
+        "det_ms": 97.51588899996477,
+        "total_ms": 97.52776699997412
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    },
+    "red_paint": {
+      "result": {
+        "status": "no_accepted_text",
+        "rows": [],
+        "recognition_budget_skipped": 0,
+        "det_ms": 47.792222999987644,
+        "total_ms": 47.802267999998094
+      },
+      "evaluation": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "ignored_boxes": 0,
+        "unmatched_accepted": [],
+        "detection_only_accepted": [],
+        "transcripts": []
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "results-640": {
+    "tp": 30,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.90909,
+    "recall": 0.81081,
+    "rows": {
+      "english": {
+        "tp": 6,
+        "extras": [],
+        "missed": []
+      },
+      "exit": {
+        "tp": 1,
+        "extras": [],
+        "missed": []
+      },
+      "mixed": {
+        "tp": 3,
+        "extras": [
+          "d",
+          "t7i"
+        ],
+        "missed": []
+      },
+      "metro": {
+        "tp": 0,
+        "extras": [],
+        "missed": [
+          "переход"
+        ]
+      },
+      "stop": {
+        "tp": 0,
+        "extras": [],
+        "missed": [
+          "стоп"
+        ]
+      },
+      "saransk": {
+        "tp": 6,
+        "extras": [],
+        "missed": [
+          "ул",
+          "александра",
+          "невского",
+          "55"
+        ]
+      },
+      "kaliningrad": {
+        "tp": 14,
+        "extras": [
+          "mockba"
+        ],
+        "missed": [
+          "москва"
+        ]
+      },
+      "grass": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "gravel": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "sky": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "wall": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "houses_wood": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "dark_trees": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "red_paint": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      }
+    }
+  },
+  "results-960": {
+    "tp": 30,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.90909,
+    "recall": 0.81081,
+    "rows": {
+      "english": {
+        "tp": 6,
+        "extras": [],
+        "missed": []
+      },
+      "exit": {
+        "tp": 1,
+        "extras": [],
+        "missed": []
+      },
+      "mixed": {
+        "tp": 3,
+        "extras": [
+          "d",
+          "t7i"
+        ],
+        "missed": []
+      },
+      "metro": {
+        "tp": 0,
+        "extras": [],
+        "missed": [
+          "переход"
+        ]
+      },
+      "stop": {
+        "tp": 0,
+        "extras": [],
+        "missed": [
+          "стоп"
+        ]
+      },
+      "saransk": {
+        "tp": 6,
+        "extras": [],
+        "missed": [
+          "ул",
+          "александра",
+          "невского",
+          "55"
+        ]
+      },
+      "kaliningrad": {
+        "tp": 14,
+        "extras": [
+          "mockba"
+        ],
+        "missed": [
+          "москва"
+        ]
+      },
+      "grass": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "gravel": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "sky": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "wall": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "houses_wood": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "dark_trees": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      },
+      "red_paint": {
+        "tp": 0,
+        "extras": [],
+        "missed": []
+      }
+    }
+  }
+}

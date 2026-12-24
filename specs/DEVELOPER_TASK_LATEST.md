@@ -1,5 +1,13 @@
 # Likerx — компактная передача разработчику (24.12.2026)
 
+## 22:09 МСК — интеграционные задачи, не продукт
+
+1. [Native tokenizer и encoder](../experiments/p2-android-tokenizer/INTEGRATION.md): pinned MiniLM ARM64 INT8 + DJL 0.33.0 (4 KiB-only) + ORT 1.23.2. Host parity 256/256 в двух режимах + 40/40, физический 0.3 ожидается. Не дублировать завершённый 0.2. 16 KiB сборка требует отдельной приёмки.
+2. [Durable очередь](../experiments/p2-durable-embedding-queue/ASTRA_TASK.md) — 15/15 SQLite, 24/24 JVM, 5/5 static; 4 hard exit, indexed dirty queue; fixture only. Подключить реальный encoder на отдельном стенде, проверять recovery и реальные device metrics, не обещать фоновую работу без этого.
+3. [Bridge и хранение](../experiments/p2-integration-bridge/REPORT.md): IDB v2 master, exact appassets origin/main frame, bounded async запросы, native sidecar; revision + grant + model/tk fingerprint; outbox/invalidate/purge. Не мигрировать library, не менять визуал и ручные метки. [L3/L4 ledger](../experiments/p2-fusion-ledger/REPORT.md) 22/22 host.
+4. [Поиск](../experiments/p2-search-clustering/REPORT.md): MiniLM semantic candidate retrieval + verified facets tri-state; без полей unknown. Не автокатегоризировать: near-negative и language clustering мешают. [OCR](../experiments/p2-ocr-detector/REPORT.md), [ASR](../experiments/p2-asr-vad/REPORT.md) — selective evidence после Android/published-license приёмки; не массовое декодирование.
+5. [P0](../experiments/p0-content-sources-next/REPORT.md): exact licensed editorial context 7 examples, не source captions, не масштабировать. Реальный TikTok RU/EN corpus ещё требуется; не подменять MASSIVE или synthetic. Connect отдельно у Opus.
+
 ## 22:12 МСК — независимые результаты L3/L4
 
 **22:12 МСК — промежуточный R&D:** [дополнение журнала OCR/ASR](../experiments/p2-fusion-ledger/REPORT.md): 22/22 host Node теста, плюс прежний L0–L5 19/19. Независимые задания OCR и ASR принимаются после обновления aggregate revision, но устаревшие по версии файла/модели или grant epoch отклоняются. Дубликаты строк внутри канала не усиливают evidence, пустой результат не назначает тему. Ручные метки неизменны. Готово как контракт для Astra; реальная SQLite CAS/удаление производных данных/Android и качество multimodal fusion ещё не проверены.

@@ -1,0 +1,417 @@
+[
+ {
+  "fields": [
+   {
+    "pie.heat": "hob"
+   },
+   {
+    "pie.heat": "oven"
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "pie.heat",
+     "eq",
+     "hob"
+    ]
+   ],
+   [
+    [
+     "pie.heat",
+     "eq",
+     "oven"
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "rail.bike_rule": "unfolded_allowed"
+   },
+   {
+    "rail.bike_rule": "folded_required"
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "rail.bike_rule",
+     "eq",
+     "unfolded_allowed"
+    ]
+   ],
+   [
+    [
+     "rail.bike_rule",
+     "eq",
+     "folded_required"
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "mail.attachment_cloud_copy": false
+   },
+   {
+    "mail.attachment_cloud_copy": true
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "mail.attachment_cloud_copy",
+     "eq",
+     false
+    ]
+   ],
+   [
+    [
+     "mail.attachment_cloud_copy",
+     "eq",
+     true
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "airport.duration_minutes": 20,
+    "airport.fare": "higher"
+   },
+   {
+    "airport.duration_minutes": 45,
+    "airport.fare": "lower"
+   },
+   {
+    "airport.duration_minutes": 60
+   },
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "airport.duration_minutes",
+     "le",
+     25
+    ]
+   ],
+   [
+    [
+     "airport.duration_minutes",
+     "gt",
+     30
+    ],
+    [
+     "airport.fare",
+     "eq",
+     "lower"
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "dough.hold_c": 5,
+    "dough.overnight": true
+   },
+   {
+    "dough.hold_c": 23,
+    "dough.overnight": true
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "dough.hold_c",
+     "lt",
+     8
+    ]
+   ],
+   [
+    [
+     "dough.hold_c",
+     "gt",
+     20
+    ],
+    [
+     "dough.overnight",
+     "eq",
+     true
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "fare.included_kg": 20
+   },
+   {
+    "fare.included_kg": 15
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "fare.included_kg",
+     "ge",
+     18
+    ]
+   ],
+   [
+    [
+     "fare.included_kg",
+     "lt",
+     18
+    ],
+    [
+     "fare.excess_charge_confirmed",
+     "eq",
+     true
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "contract.approval_before_mail": true
+   },
+   {
+    "contract.approval_before_mail": false
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "contract.approval_before_mail",
+     "eq",
+     true
+    ]
+   ],
+   [
+    [
+     "contract.approval_before_mail",
+     "eq",
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "cooking.tomatoes_before_beans": true
+   },
+   {
+    "cooking.tomatoes_before_beans": false
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "cooking.tomatoes_before_beans",
+     "eq",
+     true
+    ]
+   ],
+   [
+    [
+     "cooking.tomatoes_before_beans",
+     "eq",
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "light.trigger": "motion",
+    "light.after_dusk": true
+   },
+   {
+    "light.trigger": "sunset_timer",
+    "light.empty_ok": true
+   },
+   {},
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "light.trigger",
+     "eq",
+     "motion"
+    ],
+    [
+     "light.after_dusk",
+     "eq",
+     true
+    ]
+   ],
+   [
+    [
+     "light.trigger",
+     "eq",
+     "sunset_timer"
+    ],
+    [
+     "light.empty_ok",
+     "eq",
+     true
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "train.overnight": true,
+    "train.outlet_location": "every_berth"
+   },
+   {
+    "train.overnight": true,
+    "train.outlet_location": "vestibule_only"
+   },
+   {
+    "train.overnight": false,
+    "train.outlet_location": "every_seat"
+   },
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "train.overnight",
+     "eq",
+     true
+    ],
+    [
+     "train.outlet_location",
+     "eq",
+     "every_berth"
+    ]
+   ],
+   [
+    [
+     "train.overnight",
+     "eq",
+     true
+    ],
+    [
+     "train.outlet_location",
+     "eq",
+     "vestibule_only"
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "batter.flour": "rice",
+    "batter.eggs": false
+   },
+   {
+    "batter.flour": "rice",
+    "batter.eggs": true
+   },
+   {
+    "batter.flour": "wheat",
+    "batter.eggs": false,
+    "batter.gluten_free_declared": false
+   },
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "batter.gluten_free_declared",
+     "eq",
+     true
+    ],
+    [
+     "batter.eggs",
+     "eq",
+     false
+    ]
+   ],
+   [
+    [
+     "batter.gluten_free_declared",
+     "eq",
+     true
+    ],
+    [
+     "batter.eggs",
+     "eq",
+     true
+    ]
+   ]
+  ]
+ },
+ {
+  "fields": [
+   {
+    "agenda.zone_count": 2,
+    "agenda.share_visibility": "busy_only"
+   },
+   {
+    "agenda.zone_count": 2,
+    "agenda.share_visibility": "title"
+   },
+   {
+    "agenda.zone_count": 1,
+    "agenda.share_visibility": "busy_only"
+   },
+   {}
+  ],
+  "pred": [
+   [
+    [
+     "agenda.zone_count",
+     "eq",
+     2
+    ],
+    [
+     "agenda.share_visibility",
+     "eq",
+     "busy_only"
+    ]
+   ],
+   [
+    [
+     "agenda.zone_count",
+     "eq",
+     2
+    ],
+    [
+     "agenda.share_visibility",
+     "eq",
+     "title"
+    ]
+   ]
+  ]
+ }
+]
