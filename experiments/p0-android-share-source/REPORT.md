@@ -32,3 +32,6 @@ Founder 01:56 МСК: не повторять облачный прямой за
 **Резервная архитектура** (если browser/Android/API не дают permitted auto source): существующий локальный импорт ID/метаданных, обычное открытие оригинала; отдельный opt-in user-directed share разрешённого локального медиа через URI access; индекс exact IDs, binding только с подтверждённым совпадением; разрешённый provider plug-in только при письменной/документированной upstream authority, privacy/retention + budget gate, пилот 1 затем 10. Не выдавать fallback за полную синхронизацию. Текущий статус: автоматическое получение real TikTok source **не доказано**. Astra остаётся на паузе.
 
 Исходники: [manifest](AndroidManifest.xml), [MainActivity.java](src/lab/connect/shareprobe/MainActivity.java), [build.sh](build.sh). Воспроизведение: `ANDROID_JAR=/.../android.jar BUILD_TOOLS=/.../build-tools ECJ=/.../ecj.jar OUT_DIR=/... bash build.sh`; временная подпись меняет SHA.
+
+
+**Физический результат 02:04:** открытие браузер→TikTok, отправка не сработала; входящая ссылка/файл не подтверждены. Исторический 0.1 закрыт, [новый отдельный прототип](../p0-share-inbox/REPORT.md) проверяет system share независимо и хранит ссылки.

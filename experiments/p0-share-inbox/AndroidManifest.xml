@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="lab.connect.shareinbox" android:versionCode="1" android:versionName="0.2">
+ <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36"/>
+ <queries><package android:name="com.zhiliaoapp.musically"/><package android:name="com.ss.android.ugc.trill"/></queries>
+ <application android:label="Likerx Share Inbox" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@android:drawable/ic_menu_share">
+   <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+   <activity android:name=".ShareActivity" android:label="Likerx Share Inbox" android:exported="true" android:excludeFromRecents="true" android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar">
+     <intent-filter><action android:name="android.intent.action.SEND"/><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/*"/><data android:mimeType="video/*"/><data android:mimeType="application/octet-stream"/></intent-filter>
+   </activity>
+ </application>
+</manifest>
