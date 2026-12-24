@@ -1,0 +1,110 @@
+PASS no local permitted asset means no analysis
+FAIL OCR and ASR independently scheduled Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   'ocr',
+-   'asr'
+- ]
+
+FAIL permission revoke invalidates in-flight OCR Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'stale'
+
+FAIL new asset bytes invalidate in-flight ASR Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'stale'
+
+FAIL model version invalidates in-flight OCR Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'stale'
+
+FAIL parallel OCR/ASR both accepted after revision changes Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'accepted'
+
+FAIL retry same result is idempotent Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'duplicate'
+
+FAIL duplicate OCR chunks do not amplify identical evidence Expected values to be strictly equal:
+
+0 !== 1
+
+FAIL URL-only and empty do not become semantic evidence Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'accepted'
+
+FAIL empty analysis marks complete without false category Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'accepted'
+
+FAIL failed analysis remains retryable Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'invalid'
+
+PASS manual choice survives analysis
+PASS revoking asset makes stored derived evidence unavailable
+FAIL new analyzer supersedes previous derived data Expected values to be strictly equal:
+
+0 !== 1
+
+FAIL same ID from different record rejected Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'stale'
+
+FAIL invalid segment times rejected Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'invalid'
+
+FAIL manual note independent of media permission Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   {
+-     id: 'n',
+-     kind: 'user_note',
+-     permission: 'allowed',
+-     text: 'sports'
+-   }
+- ]
+
+FAIL same chunk ID conflict invalid Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'invalid'
+
+FAIL oversized payload rejected Expected values to be strictly equal:
++ actual - expected
+
++ 'unimplemented'
+- 'invalid'
+
+FAIL distinct conflicting channels preserved, no auto category Expected values to be strictly equal:
+
+0 !== 2
+
+3/20

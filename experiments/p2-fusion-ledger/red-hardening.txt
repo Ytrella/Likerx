@@ -1,0 +1,59 @@
+FAIL non-boolean local flag is invalid Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     analyzer: 'ocr-v1',
++     assetId: 'local-a',
++     assetVersion: 'bytes-v1',
++     grantEpoch: 1,
++     key: '["9007199254740993001",1,"local-a","bytes-v1","ocr","ocr-v1"]',
++     kind: 'ocr',
++     recordId: '9007199254740993001'
++   },
++   {
++     analyzer: 'asr-v1',
++     assetId: 'local-a',
++     assetVersion: 'bytes-v1',
++     grantEpoch: 1,
++     key: '["9007199254740993001",1,"local-a","bytes-v1","asr","asr-v1"]',
++     kind: 'asr',
++     recordId: '9007199254740993001'
++   }
++ ]
+- []
+
+FAIL unknown source kind cannot become semantic input Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   {
++     id: 'x',
++     kind: 'video_id',
++     permission: 'allowed',
++     text: 'sports'
++   }
++ ]
+- []
+
+PASS no local permitted asset means no analysis
+PASS OCR and ASR independently scheduled
+PASS permission revoke invalidates in-flight OCR
+PASS new asset bytes invalidate in-flight ASR
+PASS model version invalidates in-flight OCR
+PASS parallel OCR/ASR both accepted after revision changes
+PASS retry same result is idempotent
+PASS duplicate OCR chunks do not amplify identical evidence
+PASS URL-only and empty do not become semantic evidence
+PASS empty analysis marks complete without false category
+PASS failed analysis remains retryable
+PASS manual choice survives analysis
+PASS revoking asset makes stored derived evidence unavailable
+PASS new analyzer supersedes previous derived data
+PASS same ID from different record rejected
+PASS invalid segment times rejected
+PASS manual note independent of media permission
+PASS same chunk ID conflict invalid
+PASS oversized payload rejected
+PASS distinct conflicting channels preserved, no auto category
+20/22
