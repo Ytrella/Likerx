@@ -14,3 +14,6 @@
 Проверки на Android, их исходники и отчёты: [experiments/](../experiments/README.md). Задания для разработчика: [specs/](../specs/README.md). Принятые и отвергнутые решения: [decisions/CONNECT.md](../decisions/CONNECT.md).
 
 Не хранить приватные выгрузки, реальные ID публикаций, cookies, credentials либо ключи.
+
+- [Дополнительные проекты и metadata](P0_ALTERNATIVES_LOCAL_METADATA.md) — разрешённые локальные источники, точный join, новый автоматический источник не доказан.
+- [Progressive enrichment](PROGRESSIVE_ENRICHMENT.md) — отсутствие содержания, независимые этапы, модели и ограничения.

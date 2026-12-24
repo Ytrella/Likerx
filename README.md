@@ -18,3 +18,5 @@
 Вносите в ветку только обезличенные результаты и воспроизводимые условия. Архивы владельца, ссылки на личные записи, учётные данные, cookies, токены, ключи, приватные логи и снимки личного кабинета сюда не помещают. Файл [research/HANDOFF.md](research/HANDOFF.md) — указатель на корневой HANDOFF, не вторая версия статуса.
 
 Новый этап: [проверка источников, метаданных и синхронизации](research/P0_METADATA_AND_SYNC.md); [политика синхронизации](experiments/p0-sync-policy/check_sync_policy.js), [Share fallback](experiments/p1-share-inbox/REPORT.md), только стенды.
+
+Актуальный цикл: [завершение WebView](experiments/WEBVIEW_PHYSICAL_TEST_05.md), [Archive Inbox](experiments/archive-inbox/REPORT.md), [текстовый бенчмарк](experiments/p2-text-benchmark/REPORT.md), [OCR](experiments/p2-ocr-bench/REPORT.md), [поэтапное обогащение](research/PROGRESSIVE_ENRICHMENT.md).

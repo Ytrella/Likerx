@@ -49,3 +49,8 @@ CHROMIUM_BIN=/path/to/chrome-headless-shell python3 experiments/webview-v02/test
 
 - [P0 sync policy](p0-sync-policy/check_sync_policy.js): 20/20 чистая JS-модель, не сеть/Android.
 - [P1 share inbox](p1-share-inbox/REPORT.md): 43/43 Java проверки, синтетические ссылки, не автоматический лайк.
+
+- [Физический контроль WebView 05](WEBVIEW_PHYSICAL_TEST_05.md) — белый экран, вход не достигнут, v0.2 не повторять.
+- [Archive Inbox](archive-inbox/REPORT.md): 28 host-тестов уже доставленного файла; Android не измерен.
+- [Text](p2-text-benchmark/REPORT.md): четыре алгоритма, RU/EN synthetic x86.
+- [OCR](p2-ocr-bench/REPORT.md): Tesseract 3 конфигурации, синтетические карточки, x86.

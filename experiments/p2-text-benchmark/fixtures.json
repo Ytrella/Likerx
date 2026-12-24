@@ -1,0 +1,646 @@
+[
+ {
+  "split": "prototype",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Кулинария: готовлю еду, замешиваю тесто, готовлю ужин."
+ },
+ {
+  "split": "prototype",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Рецепт: как сварить суп, испечь хлеб или сделать десерт."
+ },
+ {
+  "split": "prototype",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "en",
+  "text": "Cooking meals, mixing ingredients and making dinner."
+ },
+ {
+  "split": "prototype",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "en",
+  "text": "Recipes for soup, bread, pastry or homemade dessert."
+ },
+ {
+  "split": "calibration",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Покажу как замесить блинчики"
+ },
+ {
+  "split": "calibration",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "en",
+  "text": "My loaf needs longer in the oven"
+ },
+ {
+  "split": "heldout",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Простой рецепт грибного супа"
+ },
+ {
+  "split": "heldout",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Белки перестают стекать с венчика — теперь вводим желтки"
+ },
+ {
+  "split": "heldout",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Сначала прогрейте сковороду, потом добавьте смесь"
+ },
+ {
+  "split": "heldout",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "en",
+  "text": "How to bake bread with a crisp crust"
+ },
+ {
+  "split": "heldout",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "en",
+  "text": "Simmer until the lentils fall apart"
+ },
+ {
+  "split": "heldout",
+  "label": "cooking",
+  "kind": "text",
+  "lang": "en",
+  "text": "Chill the bowl before folding in the cream"
+ },
+ {
+  "split": "prototype",
+  "label": "travel",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Планирование путешествия: выбрать маршрут, забронировать жильё."
+ },
+ {
+  "split": "prototype",
+  "label": "travel",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Отпуск и поездка: билеты, экскурсии и достопримечательности."
+ },
+ {
+  "split": "prototype",
+  "label": "travel",
+  "kind": "text",
+  "lang": "en",
+  "text": "Planning a trip, booking accommodation and choosing an itinerary."
+ },
+ {
+  "split": "prototype",
+  "label": "travel",
+  "kind": "text",
+  "lang": "en",
+  "text": "Travel tips for sightseeing, train tickets and holidays."
+ },
+ {
+  "split": "calibration",
+  "label": "travel",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Выбираем гостиницу на выходные"
+ },
+ {
+  "split": "calibration",
+  "label": "travel",
+  "kind": "text",
+  "lang": "en",
+  "text": "Three-day itinerary for a city break"
+ },
+ {
+  "split": "heldout",
+  "label": "travel",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Билеты на поезд и жильё для короткой поездки"
+ },
+ {
+  "split": "heldout",
+  "label": "travel",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Где переночевать между двумя пересадками"
+ },
+ {
+  "split": "heldout",
+  "label": "travel",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Нашли тихую бухту по пути с вокзала в старый город"
+ },
+ {
+  "split": "heldout",
+  "label": "travel",
+  "kind": "text",
+  "lang": "en",
+  "text": "Booking a hostel for our next trip"
+ },
+ {
+  "split": "heldout",
+  "label": "travel",
+  "kind": "text",
+  "lang": "en",
+  "text": "A layover long enough to explore the old town"
+ },
+ {
+  "split": "heldout",
+  "label": "travel",
+  "kind": "text",
+  "lang": "en",
+  "text": "We crossed the valley with just a map and backpacks"
+ },
+ {
+  "split": "prototype",
+  "label": "software",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Разработка программ: исправляю код, тестирую приложение."
+ },
+ {
+  "split": "prototype",
+  "label": "software",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Программирование: алгоритмы, ошибки сборки и работа с базой данных."
+ },
+ {
+  "split": "prototype",
+  "label": "software",
+  "kind": "text",
+  "lang": "en",
+  "text": "Software development, writing code, testing and debugging applications."
+ },
+ {
+  "split": "prototype",
+  "label": "software",
+  "kind": "text",
+  "lang": "en",
+  "text": "Programming algorithms, build errors, databases and source control."
+ },
+ {
+  "split": "calibration",
+  "label": "software",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Исправляю ошибку в тестах приложения"
+ },
+ {
+  "split": "calibration",
+  "label": "software",
+  "kind": "text",
+  "lang": "en",
+  "text": "The database query now passes every test"
+ },
+ {
+  "split": "heldout",
+  "label": "software",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Тестируем код мобильного приложения"
+ },
+ {
+  "split": "heldout",
+  "label": "software",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Переименовал переменную — сборка снова зелёная"
+ },
+ {
+  "split": "heldout",
+  "label": "software",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Два потока записывали один ключ, показываю причину"
+ },
+ {
+  "split": "heldout",
+  "label": "software",
+  "kind": "text",
+  "lang": "en",
+  "text": "Debugging an application that crashes on startup"
+ },
+ {
+  "split": "heldout",
+  "label": "software",
+  "kind": "text",
+  "lang": "en",
+  "text": "My commit made the pipeline green again"
+ },
+ {
+  "split": "heldout",
+  "label": "software",
+  "kind": "text",
+  "lang": "en",
+  "text": "The callback fires twice after a single tap"
+ },
+ {
+  "split": "prototype",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Фитнес: выполняю упражнения, тренирую мышцы и выносливость."
+ },
+ {
+  "split": "prototype",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Спортивная тренировка: бег, сила и техника приседаний."
+ },
+ {
+  "split": "prototype",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "en",
+  "text": "Fitness training, exercising muscles and improving endurance."
+ },
+ {
+  "split": "prototype",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "en",
+  "text": "A strength or running workout, including squats and technique."
+ },
+ {
+  "split": "calibration",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "ru",
+  "text": "План силовой тренировки на неделю"
+ },
+ {
+  "split": "calibration",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "en",
+  "text": "A five minute squat workout"
+ },
+ {
+  "split": "heldout",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Техника приседаний на тренировке"
+ },
+ {
+  "split": "heldout",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Держим спину ровно, на выдохе поднимаем гантели"
+ },
+ {
+  "split": "heldout",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Пять кругов по стадиону, потом лёгкая заминка"
+ },
+ {
+  "split": "heldout",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "en",
+  "text": "Strength training for runners"
+ },
+ {
+  "split": "heldout",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "en",
+  "text": "Keep your elbows tucked for the next ten reps"
+ },
+ {
+  "split": "heldout",
+  "label": "fitness",
+  "kind": "text",
+  "lang": "en",
+  "text": "Alternating short sprints with a slow jog"
+ },
+ {
+  "split": "prototype",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Садоводство: выращиваю растения, поливаю и пересаживаю рассаду."
+ },
+ {
+  "split": "prototype",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Огород и сад: семена, почва и уход за цветами."
+ },
+ {
+  "split": "prototype",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "en",
+  "text": "Gardening, growing plants, watering and transplanting seedlings."
+ },
+ {
+  "split": "prototype",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "en",
+  "text": "Soil preparation, sowing vegetables and caring for flowers."
+ },
+ {
+  "split": "calibration",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Пикируем молодые баклажаны"
+ },
+ {
+  "split": "calibration",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "en",
+  "text": "When to water those seedlings"
+ },
+ {
+  "split": "heldout",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Как пересадить рассаду помидоров"
+ },
+ {
+  "split": "heldout",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Первые листочки появились после недели под лампой"
+ },
+ {
+  "split": "heldout",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Накрыли грядки перед ночным заморозком"
+ },
+ {
+  "split": "heldout",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "en",
+  "text": "Preparing the soil for young plants"
+ },
+ {
+  "split": "heldout",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "en",
+  "text": "Pinching off the tips makes the basil bushier"
+ },
+ {
+  "split": "heldout",
+  "label": "gardening",
+  "kind": "text",
+  "lang": "en",
+  "text": "These bulbs will come up after the last frost"
+ },
+ {
+  "split": "prototype",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Шитьё: раскрой ткани, швейная машина и обработка швов."
+ },
+ {
+  "split": "prototype",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Как сшить одежду, подогнуть край или пришить пуговицу."
+ },
+ {
+  "split": "prototype",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "en",
+  "text": "Sewing garments, cutting fabric and stitching seams by machine."
+ },
+ {
+  "split": "prototype",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "en",
+  "text": "How to hem clothing, sew on buttons and adjust a pattern."
+ },
+ {
+  "split": "calibration",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Укорачиваю рукава на пальто"
+ },
+ {
+  "split": "calibration",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "en",
+  "text": "Stitch a button onto this shirt"
+ },
+ {
+  "split": "heldout",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Швейная машина пропускает стежки"
+ },
+ {
+  "split": "heldout",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Сметала боковые срезы и примерила юбку"
+ },
+ {
+  "split": "heldout",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Чтобы воротник лежал ровно, надсекаем припуск"
+ },
+ {
+  "split": "heldout",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "en",
+  "text": "Sewing a hem on linen pants"
+ },
+ {
+  "split": "heldout",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "en",
+  "text": "Press the dart flat before fitting the bodice"
+ },
+ {
+  "split": "heldout",
+  "label": "sewing",
+  "kind": "text",
+  "lang": "en",
+  "text": "A ladder stitch makes this opening invisible"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Лунное затмение этой ночью"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Рецензия на новый роман"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Птенец вернулся в гнездо"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "A rehearsal for tomorrow’s concert"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "Local election results were announced"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "Sketching the skyline in charcoal"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "url_only",
+  "lang": "n/a",
+  "text": "https://example.invalid/a"
+ },
+ {
+  "split": "calibration",
+  "label": "unknown",
+  "kind": "url_only",
+  "lang": "n/a",
+  "text": "www.example.invalid/clip/17"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Откуда у кометы хвост"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Слушаем квартет в малом зале"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Кот устроился на подоконнике"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "ru",
+  "text": "Как правильно расставить свет для портрета"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "The jury awarded this film a prize"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "An owl returned to the roof at dusk"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "A watercolor study of afternoon shadows"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "text",
+  "lang": "en",
+  "text": "What caused the recent lunar eclipse?"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "url_only",
+  "lang": "n/a",
+  "text": "https://example.invalid/fitness/run"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "url_only",
+  "lang": "n/a",
+  "text": "http://example.invalid/recipe"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "url_only",
+  "lang": "n/a",
+  "text": "www.example.invalid/travel/buj"
+ },
+ {
+  "split": "heldout",
+  "label": "unknown",
+  "kind": "url_only",
+  "lang": "n/a",
+  "text": "https://example.invalid/сад https://example.invalid/sew"
+ }
+]

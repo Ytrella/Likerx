@@ -49,3 +49,9 @@ transaction:
 - [Лабораторная политика синхронизации](../experiments/p0-sync-policy/check_sync_policy.js): 20/20, без сети. Это задел для будущего разрешённого источника, не новая задача Astra сейчас. Не автоматически повторять неизвестный POST после тайм-аута, хранить request ID, стоп при отказе/отзыве/лимите, partial не продвигает checkpoint. Никаких изменений существующего ядра ради этой модели.
 
 - [Share-to-Likerx, 43/43 JVM](../experiments/p1-share-inbox/REPORT.md) — политика ручного fallback подтверждена только на синтетических строках, не на реальном TikTok. Пока не добавлять UI; после физической проверки, только если понадобится, передавать ID/локальную закладку в существующий merge как `shared_by_user`, не ставить liked=true автоматически. Не открывать короткие ссылки в фоне, не отправлять сырые payload на сервер.
+
+## 21:07 · новые результаты для Astra (изолированные стенды, не продукт)
+
+- WebView v0.2 закрыт как практический путь без разрешённого источника: [протокол 05](../experiments/WEBVIEW_PHYSICAL_TEST_05.md); вход не достигнут, не повторять. Не добавлять GeckoView/скриптовый сборщик.
+- [Archive Inbox](../experiments/archive-inbox/ASTRA_TASK.md) — 28/28 local host, отдельно 3 crash/restart. Разрешённый fallback: уже скачанный ZIP, read-only SAF folder, WorkManager; **сначала отдельный Android стенд**, необязательное действие переноса файла сохраняется. Не заменять merge Astra.
+- [Progressive enrichment](../research/PROGRESSIVE_ENRICHMENT.md): не классифицировать URL-only; только evidence с provenance, пользовательские метки сохранять, index revision обновлять по changed evidence. [Текст E5-small / MiniLM](../experiments/p2-text-benchmark/REPORT.md) и [OCR rus+eng PSM6](../experiments/p2-ocr-bench/REPORT.md) — измерено x86 synthetic; рекомендованы для дальнейшей ARM/реальной blind приёмки, не автокластеризация и не интеграция без проверки. Не подключать MobileCLIP weights для product development. 

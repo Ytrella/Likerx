@@ -1,0 +1,2248 @@
+{
+ "utc": "2026-12-24T18:10:44.651960+00:00",
+ "cpu": "AMD EPYC 9V74 80-Core Processor",
+ "memtotal": "10206448 kB",
+ "arch": "x86_64",
+ "linux": "6.18.64",
+ "cpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "pinned": 0,
+ "assets_sha256": {
+  "minilm.onnx": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+  "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "e5.onnx": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+  "e5tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+ },
+ "fixture_sha256": "d27d5fa35ded926bbbdbc0a715e3bcbbf53cc28cba9f8f0b7038848a7c319ebe",
+ "models": [
+  {
+   "model": "word",
+   "size": {
+    "lexical_snapshot_pickle_bytes": 38268,
+    "features": 312
+   },
+   "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+   },
+   "setup_with_prototypes_s": 1.0661170429999913,
+   "fresh_process_rss_baseline_kib": 25924,
+   "threshold": 0.2,
+   "margin": 0.02,
+   "calibration": {
+    "total": 20,
+    "correct_assign": 4,
+    "wrong_assign": 0,
+    "abstain": 16,
+    "coverage": 0.2,
+    "precision": 1.0,
+    "topic_denominator": 12,
+    "topic_recall": 0.3333333333333333,
+    "outside_false": 0
+   },
+   "heldout": {
+    "total": 48,
+    "correct_assign": 9,
+    "wrong_assign": 3,
+    "abstain": 36,
+    "coverage": 0.25,
+    "precision": 0.75,
+    "topic_denominator": 36,
+    "topic_recall": 0.25,
+    "outside_false": 0
+   },
+   "batch8_changed": 0,
+   "groups": {
+    "ru": {
+     "total": 22,
+     "correct_assign": 6,
+     "wrong_assign": 0,
+     "abstain": 16,
+     "coverage": 0.2727272727272727,
+     "precision": 1.0,
+     "topic_denominator": 18,
+     "topic_recall": 0.3333333333333333,
+     "outside_false": 0
+    },
+    "en": {
+     "total": 22,
+     "correct_assign": 3,
+     "wrong_assign": 3,
+     "abstain": 16,
+     "coverage": 0.2727272727272727,
+     "precision": 0.5,
+     "topic_denominator": 18,
+     "topic_recall": 0.16666666666666666,
+     "outside_false": 0
+    },
+    "url_only": {
+     "total": 4,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 4,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    },
+    "topic": {
+     "total": 36,
+     "correct_assign": 9,
+     "wrong_assign": 3,
+     "abstain": 24,
+     "coverage": 0.3333333333333333,
+     "precision": 0.75,
+     "topic_denominator": 36,
+     "topic_recall": 0.25,
+     "outside_false": 0
+    },
+    "other_text": {
+     "total": 8,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 8,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    }
+   },
+   "predictions": [
+    {
+     "id": 0,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 1,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 2,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 3,
+     "label": "cooking",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 4,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 5,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 6,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 7,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 8,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 9,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 10,
+     "label": "travel",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 11,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 12,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 13,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 14,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 15,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 16,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 17,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 18,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 19,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 20,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 21,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 22,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 23,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 24,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 25,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 26,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 27,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 28,
+     "label": "gardening",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 29,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 30,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 31,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 32,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 33,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 34,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 35,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 36,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 37,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 38,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 39,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 40,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 41,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 42,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 43,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 44,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 45,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 46,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 47,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    }
+   ],
+   "latency": {
+    "1": {
+     "batch": 1,
+     "p50_batch_ms": 0.1620299999984809,
+     "p95_batch_ms": 0.3139670000180672,
+     "texts_s": 3865.58553753501,
+     "estimate_23k_s": 5.949939479198937,
+     "estimate_100k_s": 25.869302083473638,
+     "raw_ms": [
+      0.1667319999967276,
+      0.15574599999013117,
+      0.15031800000997464,
+      0.19860000000448963,
+      0.17326200000411518,
+      0.15393300000710042,
+      0.15004599998746926,
+      0.1476029999878392,
+      0.1471029999891016,
+      0.14511000000538843,
+      2.300877999999784,
+      0.20276600000102007,
+      0.17072800000050847,
+      0.15693700001406796,
+      0.16654099999868777,
+      0.21760900000344918,
+      0.16206500001203494,
+      0.15194000002338726,
+      0.16402800000037132,
+      0.1564259999895512,
+      0.14767400000437192,
+      0.1945139999861567,
+      0.15197000001876404,
+      0.18129400001498652,
+      0.17056799998727,
+      0.15056699999149714,
+      0.14391700000260244,
+      0.19729800001755393,
+      0.14797399998656147,
+      0.14486899999610614,
+      0.1450290000093446,
+      0.14273499999717387,
+      0.1442580000059479,
+      2.219114000013178,
+      0.2214149999986148,
+      0.21932100000299215,
+      0.17441299999632065,
+      0.1579690000141909,
+      0.21076900000593923,
+      0.16442899999447036,
+      0.15028699999675155,
+      0.1531919999990805,
+      0.19667800000888747,
+      0.16076299999667754,
+      0.196977999991077,
+      0.1514280000094459,
+      0.1488949999952638,
+      0.15467400001512033,
+      0.14780399999381189,
+      0.14506900001265421,
+      2.2729750000110016,
+      0.21538600000781116,
+      0.1762560000031499,
+      0.16333700000359386,
+      0.15521500000659216,
+      0.1891359999888209,
+      0.1926109999885739,
+      0.15615600000273844,
+      0.1504770000053668,
+      0.15412300001571566,
+      0.14562999999157,
+      0.1933219999727953,
+      0.16798400000084257,
+      0.1540330000011636,
+      0.14282600000115053,
+      0.14532000000144762,
+      0.14634100000421313,
+      0.13948000000141292,
+      2.301447999997208,
+      0.20260600001620332,
+      0.16825399998765533,
+      0.16211499999485568,
+      0.18920600001592902,
+      0.22077300002365519,
+      0.16392800000630814,
+      0.1525200000003224,
+      0.14863399999853755,
+      0.15122900001074413,
+      0.14570999999818923,
+      0.21524500002101377,
+      0.16586999998935426,
+      0.19759799999974348,
+      0.21267100001409744,
+      0.14931499998738218,
+      0.3925729999991745,
+      0.19613599999956932,
+      0.1650089999998272,
+      0.1543529999992188,
+      0.16132400000401503,
+      0.2877650000243648,
+      0.16633099997420686,
+      0.16199499998492684,
+      0.15055700001198602,
+      0.1479139999958079,
+      0.20183499998438492,
+      0.16677200000003722
+     ]
+    },
+    "8": {
+     "batch": 8,
+     "p50_batch_ms": 0.23338299997988088,
+     "p95_batch_ms": 0.278375000000608,
+     "texts_s": 33384.81027708355,
+     "estimate_23k_s": 0.6889360702998505,
+     "estimate_100k_s": 2.995374218695002,
+     "raw_ms": [
+      0.2694579999911184,
+      0.27832099999614,
+      0.2366079999944759,
+      0.2272140000059153,
+      0.2201519999971424,
+      0.25537499999472857,
+      0.2270429999953194,
+      0.2120609999849421,
+      0.22108400000320216,
+      0.22397799997975198,
+      0.25821099998779573,
+      0.21906100002411222,
+      0.21352199999569166,
+      0.2155459999926279,
+      0.27844100000606886,
+      0.23314299997423404,
+      0.285671999989745,
+      0.22944699998106444,
+      0.2564070000232732,
+      0.22761400001058973,
+      0.22681199999396995,
+      0.22541100000239567,
+      0.2585599999918031,
+      0.2531330000010712,
+      0.21918099997719764,
+      0.22023299999318624,
+      0.2614649999941321,
+      0.2336229999855277,
+      0.24731299998848044,
+      0.23791899999991983,
+      0.2578499999970063,
+      0.23830000000657492
+     ]
+    }
+   },
+   "peak_rss_classifier_kib": 138116,
+   "clustering": [
+    {
+     "seed": 17,
+     "ari": -0.0014234875444839859,
+     "nmi": 0.21683228985313016
+    },
+    {
+     "seed": 31,
+     "ari": -0.0014234875444839859,
+     "nmi": 0.21683228985313016
+    },
+    {
+     "seed": 53,
+     "ari": -0.011387900355871887,
+     "nmi": 0.20789189525312915
+    }
+   ]
+  },
+  {
+   "model": "char",
+   "size": {
+    "lexical_snapshot_pickle_bytes": 291880,
+    "features": 2608
+   },
+   "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+   },
+   "setup_with_prototypes_s": 0.8984852749999845,
+   "fresh_process_rss_baseline_kib": 25924,
+   "threshold": 0.42,
+   "margin": 0.15,
+   "calibration": {
+    "total": 20,
+    "correct_assign": 3,
+    "wrong_assign": 0,
+    "abstain": 17,
+    "coverage": 0.15,
+    "precision": 1.0,
+    "topic_denominator": 12,
+    "topic_recall": 0.25,
+    "outside_false": 0
+   },
+   "heldout": {
+    "total": 48,
+    "correct_assign": 5,
+    "wrong_assign": 0,
+    "abstain": 43,
+    "coverage": 0.10416666666666667,
+    "precision": 1.0,
+    "topic_denominator": 36,
+    "topic_recall": 0.1388888888888889,
+    "outside_false": 0
+   },
+   "batch8_changed": 0,
+   "groups": {
+    "ru": {
+     "total": 22,
+     "correct_assign": 3,
+     "wrong_assign": 0,
+     "abstain": 19,
+     "coverage": 0.13636363636363635,
+     "precision": 1.0,
+     "topic_denominator": 18,
+     "topic_recall": 0.16666666666666666,
+     "outside_false": 0
+    },
+    "en": {
+     "total": 22,
+     "correct_assign": 2,
+     "wrong_assign": 0,
+     "abstain": 20,
+     "coverage": 0.09090909090909091,
+     "precision": 1.0,
+     "topic_denominator": 18,
+     "topic_recall": 0.1111111111111111,
+     "outside_false": 0
+    },
+    "url_only": {
+     "total": 4,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 4,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    },
+    "topic": {
+     "total": 36,
+     "correct_assign": 5,
+     "wrong_assign": 0,
+     "abstain": 31,
+     "coverage": 0.1388888888888889,
+     "precision": 1.0,
+     "topic_denominator": 36,
+     "topic_recall": 0.1388888888888889,
+     "outside_false": 0
+    },
+    "other_text": {
+     "total": 8,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 8,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    }
+   },
+   "predictions": [
+    {
+     "id": 0,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 1,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 2,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 3,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 4,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 5,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 6,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 7,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 8,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 9,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 10,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 11,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 12,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 13,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 14,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 15,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 16,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 17,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 18,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 19,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 20,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 21,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 22,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 23,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 24,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 25,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 26,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 27,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 28,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 29,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 30,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 31,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 32,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 33,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 34,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 35,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 36,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 37,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 38,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 39,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 40,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 41,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 42,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 43,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 44,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 45,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 46,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 47,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    }
+   ],
+   "latency": {
+    "1": {
+     "batch": 1,
+     "p50_batch_ms": 0.2417200000053299,
+     "p95_batch_ms": 0.5080277500084662,
+     "texts_s": 3594.6597285802904,
+     "estimate_23k_s": 6.398380302072108,
+     "estimate_100k_s": 27.81904479161786,
+     "raw_ms": [
+      0.20037300001263247,
+      0.49914399997419423,
+      0.3051119999781804,
+      0.21765899998626992,
+      0.3487569999833795,
+      0.3003239999941343,
+      0.2018950000035602,
+      0.49953500001720386,
+      0.2784609999935128,
+      0.21274100001278384,
+      0.20334699999580153,
+      0.2697680000096625,
+      0.26363800000694937,
+      0.3848019999850294,
+      0.36624400001983304,
+      0.30631300001005,
+      0.21651700001257268,
+      0.433676000000105,
+      0.2794819999962783,
+      0.34342899999728616,
+      0.5491999999946984,
+      0.487816999992674,
+      0.21975199999246797,
+      0.25568600000269726,
+      0.23580699999570243,
+      0.2786910000054377,
+      0.20316700002354082,
+      0.36716500000011365,
+      0.4230589999849599,
+      0.21463499999185842,
+      0.2791619999982231,
+      0.41224299999953473,
+      0.255035999998654,
+      0.24178500001426073,
+      0.19156999999836444,
+      0.18489999999360407,
+      0.19561599998496604,
+      0.17721799997616472,
+      0.21517600001175197,
+      0.1891659999841977,
+      0.22554099999183563,
+      0.18568999999502012,
+      0.19663800000557785,
+      0.388316999988092,
+      0.20763399999168541,
+      0.1846290000173667,
+      0.18396799998754432,
+      0.26067400000329144,
+      0.20102400000610032,
+      0.44881800002372074,
+      0.32267800000340685,
+      0.28715400000578484,
+      0.2181090000021868,
+      0.20349800001895346,
+      0.2685450000114997,
+      0.2100879999886729,
+      0.26739400001929425,
+      0.5954100000167273,
+      0.24172499999508545,
+      0.21393299999772353,
+      0.20599199999082884,
+      0.25103999999487314,
+      0.36624400001983304,
+      0.47675000001845547,
+      0.29038899998568013,
+      0.5335059999822533,
+      0.6045639999854302,
+      0.30238700000495555,
+      0.20686299998828872,
+      0.24875600001905696,
+      0.29482499999744505,
+      0.20901600001366205,
+      0.5909030000168514,
+      0.23536500000886917,
+      0.19462399998815272,
+      0.1990110000065215,
+      0.3538850000097682,
+      0.19875999998930638,
+      0.18120400000043446,
+      0.17747799998346636,
+      0.18905499999277708,
+      0.2605130000006284,
+      0.28033399999571884,
+      0.20450899998536443,
+      0.18422799999484596,
+      0.23566599998048332,
+      0.20557099998086414,
+      0.3671439999948234,
+      0.24171500001557433,
+      0.2421959999878709,
+      0.18927600001461542,
+      0.19070799999099108,
+      0.1871929999879285,
+      0.18696300000442534,
+      0.21671800001854535,
+      0.1833970000006957
+     ]
+    },
+    "8": {
+     "batch": 8,
+     "p50_batch_ms": 0.492955500007497,
+     "p95_batch_ms": 0.7962093500111678,
+     "texts_s": 14793.844027214865,
+     "estimate_23k_s": 1.5547007226579534,
+     "estimate_100k_s": 6.759568359382406,
+     "raw_ms": [
+      0.4984239999998863,
+      0.5944389999967825,
+      0.4897809999988567,
+      0.43201300002237986,
+      0.8045160000165197,
+      0.4668549999848892,
+      0.4801449999831675,
+      0.38639400000306523,
+      0.45514800001456024,
+      0.6057659999783027,
+      0.4878379999979643,
+      0.5532059999779904,
+      0.4558390000113377,
+      0.4516620000174498,
+      0.45086200000810095,
+      0.4924549999998362,
+      0.515989999996691,
+      1.0620150000022477,
+      0.5224899999802801,
+      0.49345600001515777,
+      0.5628709999996317,
+      0.6799269999930857,
+      0.49823300000184645,
+      0.5047719999993205,
+      0.46119699999280783,
+      0.42146699999534576,
+      0.4686390000188112,
+      0.7894130000067889,
+      0.7468889999984185,
+      0.4659939999953622,
+      0.4417270000089957,
+      0.5640720000030797
+     ]
+    }
+   },
+   "peak_rss_classifier_kib": 139272,
+   "clustering": [
+    {
+     "seed": 17,
+     "ari": 0.014349775784753363,
+     "nmi": 0.2801822085398829
+    },
+    {
+     "seed": 31,
+     "ari": 0.0017391304347826088,
+     "nmi": 0.25920498328821
+    },
+    {
+     "seed": 53,
+     "ari": -0.03318777292576419,
+     "nmi": 0.19975331132393664
+    }
+   ]
+  },
+  {
+   "model": "minilm",
+   "size": {
+    "weights_bytes": 118453870,
+    "tokenizer_bytes": 9081518,
+    "prototype_bytes": 36864
+   },
+   "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.21.4"
+   },
+   "setup_with_prototypes_s": 1.179970093999998,
+   "fresh_process_rss_baseline_kib": 25924,
+   "threshold": 0.47,
+   "margin": 0.02,
+   "calibration": {
+    "total": 20,
+    "correct_assign": 10,
+    "wrong_assign": 0,
+    "abstain": 10,
+    "coverage": 0.5,
+    "precision": 1.0,
+    "topic_denominator": 12,
+    "topic_recall": 0.8333333333333334,
+    "outside_false": 0
+   },
+   "heldout": {
+    "total": 48,
+    "correct_assign": 17,
+    "wrong_assign": 1,
+    "abstain": 30,
+    "coverage": 0.375,
+    "precision": 0.9444444444444444,
+    "topic_denominator": 36,
+    "topic_recall": 0.4722222222222222,
+    "outside_false": 0
+   },
+   "batch8_changed": 1,
+   "groups": {
+    "ru": {
+     "total": 22,
+     "correct_assign": 9,
+     "wrong_assign": 0,
+     "abstain": 13,
+     "coverage": 0.4090909090909091,
+     "precision": 1.0,
+     "topic_denominator": 18,
+     "topic_recall": 0.5,
+     "outside_false": 0
+    },
+    "en": {
+     "total": 22,
+     "correct_assign": 8,
+     "wrong_assign": 1,
+     "abstain": 13,
+     "coverage": 0.4090909090909091,
+     "precision": 0.8888888888888888,
+     "topic_denominator": 18,
+     "topic_recall": 0.4444444444444444,
+     "outside_false": 0
+    },
+    "url_only": {
+     "total": 4,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 4,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    },
+    "topic": {
+     "total": 36,
+     "correct_assign": 17,
+     "wrong_assign": 1,
+     "abstain": 18,
+     "coverage": 0.5,
+     "precision": 0.9444444444444444,
+     "topic_denominator": 36,
+     "topic_recall": 0.4722222222222222,
+     "outside_false": 0
+    },
+    "other_text": {
+     "total": 8,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 8,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    }
+   },
+   "predictions": [
+    {
+     "id": 0,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 1,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 2,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 3,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 4,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 5,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 6,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 7,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 8,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 9,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 10,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "travel"
+    },
+    {
+     "id": 11,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 12,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 13,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 14,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 15,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 16,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 17,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 18,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 19,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 20,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 21,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 22,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 23,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 24,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 25,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 26,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 27,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 28,
+     "label": "gardening",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 29,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 30,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 31,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 32,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 33,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 34,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 35,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 36,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 37,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 38,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 39,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 40,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 41,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 42,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 43,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 44,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 45,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 46,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 47,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    }
+   ],
+   "latency": {
+    "1": {
+     "batch": 1,
+     "p50_batch_ms": 4.910462499992718,
+     "p95_batch_ms": 6.345702999986713,
+     "texts_s": 199.41844471425358,
+     "estimate_23k_s": 115.33536946874031,
+     "estimate_100k_s": 501.45812812495785,
+     "raw_ms": [
+      4.523356000021295,
+      4.5469819999937044,
+      4.6930320000058146,
+      5.320380999989993,
+      4.5802630000082445,
+      5.494985000012775,
+      4.908899999975347,
+      5.6795030000103,
+      5.4022950000103265,
+      4.297586000006959,
+      5.665964000002077,
+      5.666414000017994,
+      4.743719000003921,
+      4.858643999995138,
+      4.666473000014548,
+      5.198848000020462,
+      6.610910999995667,
+      5.605621999990262,
+      4.453581000007034,
+      5.184485999990329,
+      4.93342599997959,
+      5.414522999984683,
+      6.278438999999025,
+      5.614005000012412,
+      5.092437000001837,
+      7.204397999998946,
+      4.638690999996697,
+      5.082242000014503,
+      5.831032999992658,
+      6.314342999985456,
+      4.838433000003306,
+      4.858151999997062,
+      4.836388999990504,
+      4.534812999992255,
+      5.039947000000211,
+      4.311706999999387,
+      4.426921000003858,
+      4.611789999984239,
+      4.420791000001145,
+      4.144303000003902,
+      5.088800999999421,
+      4.0528359999996155,
+      6.439782999990484,
+      5.4933419999940725,
+      4.393270000008442,
+      4.82795700000338,
+      5.249444000014591,
+      5.1263779999999315,
+      4.949431000000004,
+      5.789721000013515,
+      4.508184000002302,
+      4.650889000004099,
+      5.608166000001802,
+      3.8795640000159892,
+      5.887819000008676,
+      5.4079539999918325,
+      4.315231999981961,
+      4.046826000006831,
+      5.210295000011911,
+      4.91202500001009,
+      6.9101340000088385,
+      5.480742999992572,
+      4.3791479999981675,
+      5.3341819999843665,
+      5.080829000007725,
+      4.731911999982685,
+      4.799953999992113,
+      5.25865800000247,
+      4.824992999999722,
+      4.487412999992557,
+      5.033166999993455,
+      4.212295999991511,
+      4.7820780000051855,
+      5.075752000010425,
+      4.459770000011076,
+      5.0479399999971974,
+      5.004222999986041,
+      4.450447000010627,
+      4.422094000005927,
+      3.9843829999881564,
+      3.944281999991972,
+      4.73647799998389,
+      4.583698000004688,
+      4.266779000005272,
+      5.122442000015326,
+      3.9611169999886897,
+      6.466673000005585,
+      5.408463999998503,
+      4.4910679999929926,
+      4.555404999990742,
+      5.378828999994312,
+      5.915650999980926,
+      4.866515000003346,
+      5.842099999995298,
+      4.37555399997791,
+      5.357986999996456
+     ]
+    },
+    "8": {
+     "batch": 8,
+     "p50_batch_ms": 27.244612000004054,
+     "p95_batch_ms": 32.7916150499874,
+     "texts_s": 292.70774808934857,
+     "estimate_23k_s": 78.5766695624992,
+     "estimate_100k_s": 341.6376937499965,
+     "raw_ms": [
+      35.933069000009255,
+      22.68542699999898,
+      31.199263999980076,
+      27.11640300000795,
+      29.167023000013614,
+      24.52391500000317,
+      26.3732710000113,
+      19.80862900001057,
+      31.22702599998206,
+      28.896303999999873,
+      27.372821000000158,
+      25.531668000013497,
+      24.436662999988812,
+      31.086343999987776,
+      29.19981299999108,
+      26.918644999994967,
+      23.6176160000241,
+      25.77494599998431,
+      21.276988000010988,
+      32.52674099999808,
+      29.52493399999412,
+      30.7606920000012,
+      26.025886000013543,
+      23.757235999994464,
+      31.805120000001352,
+      29.29231199999549,
+      27.901168999989068,
+      23.681672999998682,
+      26.320660999999745,
+      20.06732000000966,
+      33.11534999997434,
+      27.66756700000883
+     ]
+    }
+   },
+   "peak_rss_classifier_kib": 470204,
+   "clustering": [
+    {
+     "seed": 17,
+     "ari": 0.5176470588235295,
+     "nmi": 0.7220855903083655
+    },
+    {
+     "seed": 31,
+     "ari": 0.38448275862068965,
+     "nmi": 0.6269208593133855
+    },
+    {
+     "seed": 53,
+     "ari": 0.3665399239543726,
+     "nmi": 0.6321319875678002
+    }
+   ]
+  },
+  {
+   "model": "e5",
+   "size": {
+    "weights_bytes": 118346824,
+    "tokenizer_bytes": 17082730,
+    "prototype_bytes": 36864
+   },
+   "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.21.4"
+   },
+   "setup_with_prototypes_s": 0.9147550350000131,
+   "fresh_process_rss_baseline_kib": 25924,
+   "threshold": 0.82,
+   "margin": 0.01,
+   "calibration": {
+    "total": 20,
+    "correct_assign": 9,
+    "wrong_assign": 0,
+    "abstain": 11,
+    "coverage": 0.45,
+    "precision": 1.0,
+    "topic_denominator": 12,
+    "topic_recall": 0.75,
+    "outside_false": 0
+   },
+   "heldout": {
+    "total": 48,
+    "correct_assign": 23,
+    "wrong_assign": 0,
+    "abstain": 25,
+    "coverage": 0.4791666666666667,
+    "precision": 1.0,
+    "topic_denominator": 36,
+    "topic_recall": 0.6388888888888888,
+    "outside_false": 0
+   },
+   "batch8_changed": 2,
+   "groups": {
+    "ru": {
+     "total": 22,
+     "correct_assign": 13,
+     "wrong_assign": 0,
+     "abstain": 9,
+     "coverage": 0.5909090909090909,
+     "precision": 1.0,
+     "topic_denominator": 18,
+     "topic_recall": 0.7222222222222222,
+     "outside_false": 0
+    },
+    "en": {
+     "total": 22,
+     "correct_assign": 10,
+     "wrong_assign": 0,
+     "abstain": 12,
+     "coverage": 0.45454545454545453,
+     "precision": 1.0,
+     "topic_denominator": 18,
+     "topic_recall": 0.5555555555555556,
+     "outside_false": 0
+    },
+    "url_only": {
+     "total": 4,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 4,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    },
+    "topic": {
+     "total": 36,
+     "correct_assign": 23,
+     "wrong_assign": 0,
+     "abstain": 13,
+     "coverage": 0.6388888888888888,
+     "precision": 1.0,
+     "topic_denominator": 36,
+     "topic_recall": 0.6388888888888888,
+     "outside_false": 0
+    },
+    "other_text": {
+     "total": 8,
+     "correct_assign": 0,
+     "wrong_assign": 0,
+     "abstain": 8,
+     "coverage": 0.0,
+     "precision": null,
+     "topic_denominator": 0,
+     "topic_recall": null,
+     "outside_false": 0
+    }
+   },
+   "predictions": [
+    {
+     "id": 0,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 1,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 2,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 3,
+     "label": "cooking",
+     "prediction": "cooking",
+     "batch8": "cooking"
+    },
+    {
+     "id": 4,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 5,
+     "label": "cooking",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 6,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 7,
+     "label": "travel",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 8,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 9,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 10,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 11,
+     "label": "travel",
+     "prediction": "travel",
+     "batch8": "travel"
+    },
+    {
+     "id": 12,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 13,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 14,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 15,
+     "label": "software",
+     "prediction": "software",
+     "batch8": "software"
+    },
+    {
+     "id": 16,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 17,
+     "label": "software",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 18,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 19,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 20,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 21,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 22,
+     "label": "fitness",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 23,
+     "label": "fitness",
+     "prediction": "fitness",
+     "batch8": "fitness"
+    },
+    {
+     "id": 24,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 25,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 26,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 27,
+     "label": "gardening",
+     "prediction": "gardening",
+     "batch8": "gardening"
+    },
+    {
+     "id": 28,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 29,
+     "label": "gardening",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 30,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 31,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "unknown"
+    },
+    {
+     "id": 32,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 33,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 34,
+     "label": "sewing",
+     "prediction": "sewing",
+     "batch8": "sewing"
+    },
+    {
+     "id": 35,
+     "label": "sewing",
+     "prediction": "unknown",
+     "batch8": "sewing"
+    },
+    {
+     "id": 36,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 37,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 38,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 39,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 40,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 41,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 42,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 43,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 44,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 45,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 46,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    },
+    {
+     "id": 47,
+     "label": "unknown",
+     "prediction": "unknown",
+     "batch8": "unknown"
+    }
+   ],
+   "latency": {
+    "1": {
+     "batch": 1,
+     "p50_batch_ms": 4.335980999996991,
+     "p95_batch_ms": 5.89835399999572,
+     "texts_s": 221.46804662491036,
+     "estimate_23k_s": 103.85245343746577,
+     "estimate_100k_s": 451.53240624985114,
+     "raw_ms": [
+      4.332009999984621,
+      4.036264000006895,
+      4.23697599998718,
+      4.785744999992403,
+      4.025476999999,
+      4.866477000007308,
+      3.4495280000044204,
+      4.665332000001854,
+      5.214782999985346,
+      3.2329009999898517,
+      5.897642999997288,
+      5.76542400000335,
+      4.546503999989682,
+      4.380753000020832,
+      4.176113999989184,
+      4.116224000000557,
+      4.894218999993427,
+      4.703780999989249,
+      4.057033999998794,
+      4.6010260000173275,
+      3.818123999991485,
+      4.633724999990818,
+      4.692914999992581,
+      4.497719999989158,
+      4.736420999989832,
+      4.822019000016553,
+      4.296565999993618,
+      4.214082000004282,
+      5.0725279999994655,
+      4.697751000009021,
+      4.197877999985167,
+      4.344399000018484,
+      4.326992000017071,
+      3.6405760000093323,
+      4.029252999998789,
+      4.036143999996966,
+      4.250737000006666,
+      4.048380999989831,
+      4.2897269999855325,
+      4.038786999984723,
+      4.708367000006319,
+      4.158618000019487,
+      6.743330000006154,
+      5.900486999991017,
+      4.811684000003424,
+      4.413373000005549,
+      4.77976599998442,
+      4.72141699998474,
+      4.479752999998254,
+      5.264568000001191,
+      3.545972999972946,
+      5.607114000014235,
+      7.01501099999291,
+      3.6109509999846523,
+      5.084646000000248,
+      4.9326669999913975,
+      4.2782680000073015,
+      4.024966000002905,
+      4.177475999995295,
+      4.286702000001696,
+      4.951594999994313,
+      7.4420249999889165,
+      5.396916999984569,
+      4.668256999991627,
+      4.019628000008879,
+      4.342616000002408,
+      5.996572999976024,
+      4.9910550000049625,
+      4.469458000016857,
+      4.267952999981617,
+      4.173640999994177,
+      3.848118999997041,
+      4.658722999977272,
+      4.4104779999827315,
+      3.81321599999751,
+      4.151997999997548,
+      4.333591999994724,
+      3.5276960000203417,
+      3.9974549999897135,
+      3.771603000018331,
+      3.68950999998674,
+      4.434624999987591,
+      4.081551000012951,
+      3.9640440000141552,
+      4.338369999999259,
+      3.460033999999723,
+      5.36097300002325,
+      4.974380000021483,
+      3.880369000000883,
+      4.214943999983234,
+      4.232148999989249,
+      4.948120000022982,
+      4.121612000005825,
+      5.638903000004802,
+      3.4210540000003675,
+      4.263796999993019
+     ]
+    },
+    "8": {
+     "batch": 8,
+     "p50_batch_ms": 29.56686050001167,
+     "p95_batch_ms": 36.64627690000941,
+     "texts_s": 267.34342035791457,
+     "estimate_23k_s": 86.03166657031623,
+     "estimate_100k_s": 374.0507242187662,
+     "raw_ms": [
+      27.370570000016414,
+      25.429449999990084,
+      32.13744599997881,
+      30.162965000016584,
+      29.488387000014882,
+      26.359674000019595,
+      27.87944799999309,
+      21.66012899999714,
+      35.007008000008,
+      30.74567499999148,
+      36.906054000013455,
+      26.94621900002403,
+      28.48781699998426,
+      32.360652999983586,
+      29.64533400000846,
+      29.027189999993652,
+      27.253903000001856,
+      31.01813600000014,
+      24.556202000013627,
+      32.83099300000458,
+      30.627546999994593,
+      28.22269600000027,
+      27.016255000006595,
+      27.169936000007056,
+      33.65948399999752,
+      38.523443000002544,
+      32.71307499997533,
+      28.259740999999394,
+      30.313261999992847,
+      23.75305000001049,
+      35.60437999999522,
+      36.4337320000061
+     ]
+    }
+   },
+   "peak_rss_classifier_kib": 474988,
+   "clustering": [
+    {
+     "seed": 17,
+     "ari": 0.2732824427480916,
+     "nmi": 0.5491679357069682
+    },
+    {
+     "seed": 31,
+     "ari": 0.05512367491166078,
+     "nmi": 0.3591804378172336
+    },
+    {
+     "seed": 53,
+     "ari": 0.1214574898785425,
+     "nmi": 0.4005805978465719
+    }
+   ]
+  }
+ ]
+}
