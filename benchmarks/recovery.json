@@ -1,0 +1,13 @@
+{
+  "n": 100000,
+  "bytes": 36588188,
+  "exportMs": 1359.8,
+  "restoreMs": 1414.7,
+  "firstSearchMs": 126.5,
+  "searchMedianMs": 21.65,
+  "heapMiB": 74.16,
+  "maxRendererMiB": 514,
+  "checked": 100000,
+  "collectionLinks": 150000,
+  "errors": 0
+}
