@@ -8,7 +8,8 @@ import {mkdtempSync,readFileSync,rmSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 const {chromium}=createRequire(import.meta.url)('playwright')
-const [apk,archive]=process.argv.slice(2)
+const [apk,...args]=process.argv.slice(2)
+const folder=args.includes('--folder'),archive=args.find(x=>x!=='--folder')
 const root='https://appassets.androidplatform.net'
 const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
 const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:8000000})
@@ -26,6 +27,7 @@ const link=n=>'https://www.tiktok.com/share/video/'+(7000000000000000000n+BigInt
 let body=archive?readFileSync(archive):Buffer.from(JSON.stringify({
  'Like List':Array.from({length:2050},(_,i)=>link(i)),'Favorite Videos':[link(2050)]
 }))
+const files=new Map()
 let ctx,reads=0,errors=0,outside=0
 async function open(epoch){
  ctx=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM||undefined,
@@ -34,17 +36,26 @@ async function open(epoch){
  const p=ctx.pages()[0]
  p.setDefaultTimeout(15000)
  p.on('pageerror',()=>{errors++})
- await p.addInitScript(epoch=>{
+ await p.addInitScript(({epoch,folder})=>{
+   const now=Date.now
+   window.delta=0
+   Date.now=()=>now()+window.delta
    window.epoch=epoch
-   window.LocalSource={grant:()=>window.epoch,manage:()=>{window.menuSeen=true}}
+   window.LocalSource={folder:()=>folder,grant:()=>window.epoch,manage:()=>{window.menuSeen=true}}
    window.chunks=[]
    window.LocalWriter={choose:()=>queueMicrotask(()=>window.backupTarget(true)),start:()=>true,
     append:x=>{window.chunks.push(x);return true},finish:()=>{window.saved=true;return true}}
- },epoch)
+ },{epoch,folder})
  await ctx.route('**/*',route=>{
    const u=new URL(route.request().url()),f=u.pathname.slice(1)||'index.html'
    if(u.origin!==root){outside++;return route.abort()}
    if(f==='auth/status')return route.fulfill({json:{account:null,ready:false}})
+   if(f==='connect/inbox')return route.fulfill({json:[...files.keys()]})
+   if(f.startsWith('connect/inbox/')){
+     const bytes=files.get(f.split('/').pop())
+     reads++
+     return bytes?route.fulfill({body:bytes,contentType:'application/octet-stream'}):route.fulfill({status:404})
+   }
    if(f==='connect/document'){reads++;return route.fulfill({body,contentType:'application/octet-stream'})}
    if(!assets.has(f)){errors++;return route.abort()}
    const type=({html:'text/html; charset=utf-8',js:'application/javascript',css:'text/css',ttf:'font/ttf',webp:'image/webp',png:'image/png',webmanifest:'application/manifest+json'})[f.split('.').pop()]
@@ -66,7 +77,46 @@ async function finished(p){
    }
  })
 }
+async function folderTest(){
+ const a='a'.repeat(64),b='b'.repeat(64),c='c'.repeat(64),d='d'.repeat(64)
+ const pulse=async(p,ms=0)=>p.evaluate(async ms=>{window.delta+=ms;await connectPulse('check')},ms)
+ const until=async(p,predicate)=>{
+   await p.waitForFunction(predicate)
+ }
+ files.set(a,Buffer.from('PKpartial'))
+ let p=await open(123)
+ await until(p,()=>document.querySelector('#demo').hidden)
+ await p.waitForFunction(()=>window.connectPulse!==undefined)
+ const state=()=>p.evaluate(()=>storage.connect('folder-receipts',false,s=>({reply:Object.keys(s?.entries||{}).length})))
+ for(let i=0;i<100&&!await state();i++)await new Promise(r=>setTimeout(r,20))
+ assert.equal(await state(),1)
+ files.set(a,body)
+ await pulse(p,31000)
+ assert.equal(await p.evaluate(()=>records.length),0)
+ await ctx.close();ctx=null
+ p=await open(123)
+ await pulse(p,66000)
+ await finished(p)
+ const counts=await p.evaluate(()=>[records.length,records.filter(x=>x.sources.like!=null).length,records.filter(x=>x.sources.favorite!=null).length])
+ assert.equal(counts[0],archive?2475:2051)
+ const before=reads
+ await pulse(p)
+ assert.equal(reads,before)
+ files.set(b,body)
+ files.set(c,Buffer.from('PKbroken'))
+ files.set(d,Buffer.from(JSON.stringify({'Favorite Videos':[await p.evaluate(()=>records.find(x=>x.sources.favorite==null).url)]})))
+ await p.evaluate(()=>connectPulse('folderChanged'))
+ await pulse(p,31000)
+ await until(p,()=>records.filter(x=>x.sources.favorite!=null).length=== (records.length===2475?27:2))
+ assert.equal(await p.evaluate(()=>records.length),counts[0])
+ await p.evaluate(async()=>{window.epoch=0;await connectPulse('drop')})
+ assert.equal(await state(),0)
+ assert.equal(outside+errors,0)
+ console.log({counts,stable:true,reopen:true,duplicateSkipped:true,increment:1,revoked:true,errors,outside})
+}
 try{
+ if(folder)await folderTest()
+ else{
  let p=await open(0)
  assert.equal(reads,0)
  const btn=p.locator('header .import')
@@ -171,4 +221,5 @@ try{
  assert.equal(errors,0);assert.equal(outside,0)
  console.log({initial:partial[1],total:counts[0],unique:counts[1],likes:counts[2],favorites:counts[3],
    reads,repeat:stats.received,increment:changed[5],manual:true,collections:2,copySanitized:true,disconnected,rollback,picked,errors,outside})
+ }
 }finally{if(ctx)await ctx.close();rmSync(profile,{recursive:true,force:true})}

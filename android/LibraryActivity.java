@@ -51,8 +51,9 @@ public final class LibraryActivity extends Activity {
     });
     web.setWebViewClient(new WebViewClient(){
       @Override public WebResourceResponse shouldInterceptRequest(WebView w,WebResourceRequest req){
-        if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&(HOME+"/connect/document").equals(req.getUrl().toString()))
-          return source.document();
+        if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&req.getUrl().toString().startsWith(HOME+"/connect/")&&
+            req.getUrl().getPath().matches("/connect/(document|inbox(/[0-9a-f]{64})?)"))
+          return source.document(req.getUrl().getPath());
         return serve(req.getUrl());
       }
       @Override public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail detail){
@@ -165,7 +166,7 @@ public final class LibraryActivity extends Activity {
     if(web==null){finish();return;}
     web.evaluateJavascript("window.localBack && localBack()",v->{if(!"true".equals(v))moveTaskToBack(true);});
   }
-  @Override protected void onPause(){if(web!=null)web.onPause();super.onPause();}
+  @Override protected void onPause(){source.pause();if(web!=null)web.onPause();super.onPause();}
   @Override protected void onResume(){super.onResume();source.check();if(web!=null)web.onResume();}
   @Override protected void onDestroy(){
     if(chooser!=null)chooser.onReceiveValue(null);

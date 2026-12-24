@@ -12,8 +12,8 @@ git ls-files -z public | while IFS= read -r -d '' source; do
   *.js|*.html|*.css|*.ttf|*.txt|*.png|*.webp|*.mp4|*.webmanifest) cp "$source" "$work/assets/";;
  esac
 done
-cp android/local.js android/connect.js connect/{dot-contract,engine,bridge,file-source}.js "$work/assets/"
-sed -i 's|</body>|<script src="/local.js"></script><script src="/dot-contract.js"></script><script src="/engine.js"></script><script src="/bridge.js"></script><script src="/file-source.js"></script><script src="/connect.js"></script></body>|' "$work/assets/index.html"
+cp android/local.js android/connect.js connect/{dot-contract,engine,bridge,file-source,inbox}.js "$work/assets/"
+sed -i 's|</body>|<script src="/local.js"></script><script src="/dot-contract.js"></script><script src="/engine.js"></script><script src="/bridge.js"></script><script src="/file-source.js"></script><script src="/inbox.js"></script><script src="/connect.js"></script></body>|' "$work/assets/index.html"
 grep -q 'src="/local.js"' "$work/assets/index.html"
 # Same interface. Open the empty, isolated library without seeding sample rows.
 sed -i 's/let page=-10,/let page=-3,/' "$work/assets/app.js"

@@ -3,12 +3,21 @@
 ;(()=>{
  if(!globalThis.LocalSource)return
  const grant=()=>Number(LocalSource.grant())
- const source=LikerxFileSource({grant,async open(signal){
-   const res=await fetch('/connect/document',{cache:'no-store',credentials:'omit',signal})
+ const folder=()=>!!LocalSource.folder?.()
+ async function get(path,signal){
+   const res=await fetch('/connect/'+path,{cache:'no-store',credentials:'omit',signal})
    if(!res.ok)throw res
-   const blob=await res.blob()
+   return res
+ }
+ async function file(path,signal){
+   const blob=await (await get(path,signal)).blob()
    return new File([blob],(await blob.slice(0,2).text())==='PK'?'export.zip':'export.json')
- }})
+ }
+ const single=LikerxFileSource({grant,open:signal=>file('document',signal)})
+ const inbox=LikerxInbox({grant,transaction:storage.connect,scan:async signal=>(await get('inbox',signal)).json(),
+   read:(key,signal)=>file('inbox/'+key,signal)})
+ const source={...single,list:args=>folder()?inbox.list(args):single.list(args),
+   async revoke(){single.revoke();await inbox.clear()}}
  let dirty=false,alarm,running,queued=false,manual=false,summary='',opening=true
  const core=LikerxConnect.create({transaction:storage.connect,library:LikerxBridge.bridge(storage.connect),
    afterCommit(){dirty=true}})
@@ -45,13 +54,15 @@
      opening=false
      const results=await running,out=results.document
      await refresh()
-     summary=describe(out)
+     summary=folder()&&out.status==="ready"&&inbox.note?inbox.note:describe(out)
      if(announce||out.status==='ready'&&(out.progress.added||out.progress.changed))tip(summary)
      const scheduled=Object.values(results).filter(x=>!['invalid','authorization','paused','disconnected','storage','superseded'].includes(x.status))
      if(scheduled.length){
        const next=Math.min(...scheduled.map(x=>x.due||0))
        const delay=Math.max(200,Math.min(86400000,next-Date.now()))
-       alarm=setTimeout(()=>pulse(),delay)
+       if(folder()&&out.status==='ready'&&inbox.delay){
+         alarm=setTimeout(()=>{opening=true;void pulse()},Math.min(delay,inbox.delay))
+       }else alarm=setTimeout(()=>pulse(),delay)
      }
    }catch{summary='Не удалось сохранить прогресс. Проверь свободное место';if(announce)tip(summary)}
    finally{
@@ -60,6 +71,7 @@
    }
  }
  window.connectPulse=async command=>{
+   if(command==='folderChanged')opening=true
    if(command==='drop'||command==='picked'){
      clearTimeout(alarm)
      await local.disconnect()
