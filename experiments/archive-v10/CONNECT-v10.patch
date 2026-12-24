@@ -1,0 +1,346 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index a42bcdc..7b450a7 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -33,3 +33,6 @@
+ | /root/reader | Проверка кода завершена. Замечания по черновику, видимости вкладки и границам плейлиста учтены в v7 | Независимо от QA пройти восстановление, исправление ошибочной категории, поиск объекта и открытие каждого источника. Физический телефон не проверен |
+ 
+ После паузы читать текущий раздел PROGRESS, D06–D10 и шаг 2.0 ROADMAP. Сверить базовый коммит и изменения после него. Поднимать предыдущие поручения только для затронутой роли.
++
++## Connect · актуализация 24.12.2026
++Задачи: /root/import — разрешённость источника и проверка реального экспорта; /root/product — критерии gate и выбор архитектуры; /root/qa — полное восстановление и тесты Android/синхронизации; /root/reader — согласие/отмена и реальный пользовательский сценарий. Предпочтение Артёма: Astra 6.2 Ultra для независимых частей, параллельно при отсутствии зависимостей. Существующий технический чат остановлен лимитом, его агенты не доступны в Dot; этот изолированный проход выполнен Dot самостоятельно. Не создавать или заявлять выполненным независимый QA, пока он фактически не проведён.
+diff --git a/BUGS.md b/BUGS.md
+index e37aabc..e82ad87 100644
+--- a/BUGS.md
++++ b/BUGS.md
+@@ -53,3 +53,7 @@
+ - B15. Открытие оболочки не подтверждает воспроизведение. На Android проверить первое реальное событие воспроизведения, ошибку и открытие оригинала отдельно для видео и фото. HTTP 403 у HEAD не доказывает удаление публикации. Не обходить ограничения.
+ 
+ B16 · P0. В облачном браузере на 100 ID после готовности получена ошибка 2005. Подтверждён TOO_MANY_REQUESTS. Добавлены пауза и локальный файл, доступность TikTok этим не восстановлена. Следующий контроль на физическом устройстве по PERSONAL_100.md.
++
++- B17 · P0: нет подтверждённого разрешённого канала автоматического получения лайков/избранного/коллекций в конкретном регионе аккаунта; Chrome extension ≠ Android. До получения разрешения не запускать краулер. Адаптация локального экспорта не закрывает B17.
++- B18 · P0: local media player ≠ источник оригинального медиа. Не подтверждены доступ, права, реальное воспроизведение на Android. Проверять только разрешённые локальные файлы или документированный канал.
++- B19 · P1: новый адаптер не проверен на фактическом экспорте LikeVault; модульные проверки не заменяют реального экспорта и проверку транзакции в браузере. B11/B12 остаются gate полного импорта.
+diff --git a/DECISIONS.md b/DECISIONS.md
+index 3352737..97c055e 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -92,3 +92,6 @@ Oswald из карточек библиотеки используется по
+ 
+ ## D11 · Personal
+ Приоритет реального личного архива выше коммерческих задач. Внешние проверки ограничены первой выборкой и контрольной партией. Новые расходы и массовое извлечение видео не утверждены. Публичная страница используется без cookies, с проверкой ID. Сами видео не копируются. Прежние ограничения B11–B12 действуют.
++
++## D11 · Connect, 24.12.2026
++Не переиспользовать краулер стороннего расширения без прав на платформу и соблюдения GPL; локальный clean-room импорт формата возможен. Источник, проигрыватель и классификация — отдельные проверки. Не покупать сервер и не публиковать непроверенный прототип. Сохраняем v10 и не трогаем пользовательский профиль. Не считать повтор локального экспорта автоматическим переносом из TikTok. См. CONNECT_RESEARCH.md.
+diff --git a/MASTER_TZ.md b/MASTER_TZ.md
+index fdeeb0c..52c2025 100644
+--- a/MASTER_TZ.md
++++ b/MASTER_TZ.md
+@@ -87,3 +87,6 @@ Apple Health, Health Connect на Android, тренировки, питание,
+ ## 18–19. Разработка · У
+ 
+ Сохранить текущий визуал. Новые изображения, случайные шаблоны и демо не утверждены как будущий дизайн. Отдельный этап визуального языка — после решения владельца. Сначала документация и аудит, затем последовательные проверяемые изменения. Публичный запуск требует комплексного тестирования и решения Артёма.
++
++## Актуальный приоритет Connect · 24.12.2026
++Personal + Connect, Android — основной рынок устройств. См. PROJECT_STATE.md и CONNECT_RESEARCH.md. Автоматический импорт и собственный проигрыватель оригиналов — два независимых P0, пока не доказаны. Ручной импорт остаётся резервом. Запрещено обходить ограничения, DRM, CAPTCHA и лимиты; секреты сессии не передаются. Не менять визуал, не расширять коммерческий функционал и не приобретать сервер до доказательства источника.
+diff --git a/PROGRESS.md b/PROGRESS.md
+index 44443be..2ddab69 100644
+--- a/PROGRESS.md
++++ b/PROGRESS.md
+@@ -70,3 +70,6 @@ QA добавил проверки Android POST, манифеста и Range. Т
+ 
+ ## Personal · 100 публикаций
+ [Методика, результаты и ограничения](PERSONAL_100.md). Import проверил официальные способы доступа, Product сравнил локальные модели, QA определил критерии и дал независимые метки. Codex проверил Embed в Chrome, выполнил OCR и MiniLM, добавил обработку событий, локальное воспроизведение при сбое и три регрессионных теста. Пройдено 37/37. Массовой обработки нет.
++
++## Connect · изолированный прототип 24.12.2026
++База v10, Git 491a1b6d0571ee94a16278e064edb4f7688796ee; опубликованный архив v10 сохранён. Изучена LikeVault GPL-3.0 и документы трёх расширений. Самостоятельно реализован адаптер предоставленного LikeVault JSON в существующий импорт, атомарное обогащение без удаления и перезаписи ручных полей. 41/41 тестов (4 новых), 0 ₽, без публикации, реального TikTok/Android и независимого QA. Прямой Connect остаётся блокером. Подробности: PROJECT_STATE.md, CONNECT_RESEARCH.md.
+diff --git a/ROADMAP.md b/ROADMAP.md
+index e3864e9..32b2842 100644
+--- a/ROADMAP.md
++++ b/ROADMAP.md
+@@ -50,3 +50,6 @@
+ После пилота 30 + 10 проверить на Android восстановление подготовленного файла, видимость избранного через поиск и реальные события официального плеера. Следующая партия для оценки классификации должна быть независимой, с ручной разметкой до корректировки правил. До расширения проверить доступ к источникам и сбои. Не начинать коммерческую разработку. Этап 2.0 остаётся обязательным до миграции.
+ 
+ После теста 100 приоритет у B16. Не расширять выборку и не включать принудительную автосортировку. Критерии в PERSONAL_100.md.
++
++## P0 Connect · приоритет Артёма 24.12.2026
++1. Разрешённый источник библиотеки (gate до разработки краулера). 2. Изолированный адаптер + 10 реальных записей и один новый лайк, только если источник разрешён. 3. Media3 с локальными разрешёнными файлами отдельно. 4. Полный export/restore в изолированной базе до интеграции. 5. AI-классификация содержимого. См. CONNECT_RESEARCH.md. Beta/Public и P2 приостановлены.
+diff --git a/public/index.html b/public/index.html
+index e2ee128..6a907a1 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -15,5 +15,5 @@
+ <main><p>Открываю библиотеку…</p></main>
+ <div class="foot"><span id="demo">Демо-библиотека · </span>Тестовая версия Likerx</div></div>
+ <dialog></dialog><div id="toast" role="status"></div>
+-<script src="/import.js"></script><script src="/genres.js"></script><script src="/classify.js"></script><script src="/library.js"></script><script src="/app.js"></script><script src="/playback.js"></script><script src="/studio.js"></script><script src="/intake.js"></script><script src="/profile.js"></script>
++<script src="/import.js"></script><script src="/genres.js"></script><script src="/classify.js"></script><script src="/library.js"></script><script src="/connect.js"></script><script src="/app.js"></script><script src="/playback.js"></script><script src="/studio.js"></script><script src="/intake.js"></script><script src="/profile.js"></script>
+ </body></html>
+diff --git a/public/intake.js b/public/intake.js
+index bdb8b00..96feaa3 100644
+--- a/public/intake.js
++++ b/public/intake.js
+@@ -64,6 +64,23 @@ function previewRows(out,rows,stats={},verify=false){
+  }
+  out.append(save)
+ }
++function previewConnect(out,parsed){
++ const {rows,stats}=parsed, plan=likerxConnect.plan(demo?[]:records,rows)
++ out.textContent='Новых · '+plan.added.length+' · Обогащение · '+plan.updated.length+' · Пропущено · '+stats.skipped+' · Повторов · '+stats.duplicates
++ if(!plan.added.length&&!plan.updated.length)return
++ const check=document.createElement('label'),box=document.createElement('input')
++ box.type='checkbox';check.append(box,document.createTextNode(' Это моя выгрузка, полученная с разрешением'))
++ const save=document.createElement('button');save.className='action active wide';save.textContent='Добавить в библиотеку';save.disabled=true
++ box.onchange=()=>save.disabled=!box.checked
++ save.onclick=async()=>{
++   save.disabled=true
++   try{
++     await storage.applyConnect(rows)
++     records=await storage.list();demo=false;$('#demo').hidden=true;dlg.close();go(-3)
++   }catch{problem();save.disabled=false}
++ }
++ out.append(check,save)
++}
+ async function readFile(el,backup=false){
+  const f=el.files[0],out=$('#result')
+  if(!f)return
+@@ -71,7 +88,12 @@ async function readFile(el,backup=false){
+  out.textContent='Проверяю…'
+  try{
+    if(backup&&f.size>80000000)throw Error('Копия больше 80 МБ.')
+-   if(!backup&&/\.json$/i.test(f.name)&&f.size<=80000000)backup=/^\s*\{\s*"format"\s*:\s*"likerx:1"/.test(await f.slice(0,128).text())
++   if(!backup&&/\.json$/i.test(f.name)&&f.size<=80000000){
++     const text=await f.text();let parsed
++     try{parsed=JSON.parse(text)}catch{}
++     if(likerxConnect.isLikeVault(parsed)){if(out.isConnected)previewConnect(out,likerxConnect.parse(parsed));return}
++     backup=parsed?.format==='likerx:1'
++   }
+    const data=backup?parseBackup(await f.text()):await readLikesFile(f,{personal:true})
+    if(out.isConnected)previewRows(out,data,backup?{}:readLikesFile.stats,!backup)
+  }catch(e){out.textContent=backup?'Не удалось прочитать копию Likerx. Выбери JSON, сохранённый из приложения.':e.message}
+diff --git a/public/library.js b/public/library.js
+index ce31ea5..635f0b5 100644
+--- a/public/library.js
++++ b/public/library.js
+@@ -139,14 +139,28 @@ const storage=(()=>{
+        info.put(true,'migrated')
+      })
+    }
+-   return (await run('readonly',s=>s.getAll())).sort((a,b)=>b.added-a.added)
++   return list()
+  }
++ const list=async()=>(await run('readonly',s=>s.getAll())).sort((a,b)=>b.added-a.added)
+  const add=rows=>run('readwrite',s=>{for(const r of rows)s.add(r)})
+  const put=(r,old)=>run('readwrite',s=>{
+    if(old&&old!==r.id){s.delete(old);s.add(r)}else s.put(r)
+  })
+  const merge=(id,r)=>run('readwrite',s=>{s.put(r);s.delete(id)})
+- return {open,add,put,merge}
++ // Read and merge current records inside one IndexedDB transaction, not a
++ // stale UI snapshot; this also preserves other tabs’ manual edits.
++ const applyConnect=rows=>run('readwrite',s=>{
++   const start=Date.now()*1000
++   rows.forEach((incoming,i)=>{
++     const req=s.get(incoming.id)
++     req.onsuccess=()=>{
++       const old=req.result
++       if(old){const next=likerxConnect.enrich(old,incoming);if(JSON.stringify(next)!==JSON.stringify(old))s.put(next)}
++       else s.add({...incoming,added:start-i})
++     }
++   })
++ })
++ return {open,list,add,put,merge,applyConnect}
+ })()
+ function pendingOrder(rows,now=Date.now()){
+  return rows.flatMap((r,i)=>r.folder<0&&!r.checked&&!r.locked&&!(r.retryAt>now)?[i]:[])
+diff --git a/PROJECT_STATE.md b/PROJECT_STATE.md
+new file mode 100644
+index 0000000..23c8a7d
+--- /dev/null
++++ b/PROJECT_STATE.md
+@@ -0,0 +1,27 @@
++# Likerx — состояние проекта (24.12.2026)
++
++## Цель и управление
++Артём — владелец продукта и всех решений о релизах и расходах. Likerx превращает личную библиотеку TikTok в локальную базу интересов: поиск, категории, книги и другие объекты, видео, ручные правки. Вильям — стратегическая роль. Сейчас только Personal + Connect, Android — основная платформа. Beta, Public, монетизация, социальные дополнения и редизайн заморожены. Приоритет: доказать доступ к библиотеке и оригиналам; не считать интерфейс или повторный oEmbed доказательством.
++
++## Исходное состояние и откат
++- Опубликованная приватная v10: https://likerx-7xf4.smilingporcupine64.chatgpt.site
++- Подтверждённая версия 10, Git `491a1b6d0571ee94a16278e064edb4f7688796ee`, архив сохранён в Sites. Версия 8 тоже сохранена (`5029a1930ca06b221dde55a022dff91ee2048882`). Эксперимент Connect не опубликован и не меняет эти версии.
++- v10 — PWA: HTML/JS, Cloudflare Worker, IndexedDB по профилю, локальные ZIP/TXT/JSON и системный Share Target, базовая классификация по тексту, локальное видео через HTML `<video>` при ручном выборе файла. В исходнике есть опциональная OAuth-авторизация (требует ключ и секрет); фактический вход владельца и разрешение на библиотеку не подтверждены. Автоматическая библиотека не реализована.
++- Библиотека пользователя по предыдущему отчёту: 2 449 лайков, 26 избранных, 2 475 уникальных. Не переносилась в эксперимент. 100 реальных публикаций: 0/100 воспроизведений, ошибка 2005, 31 доступна для классификации, охват 96,8% от доступных, точность около 80% на 25 оценках QA. MiniLM/Tesseract изучены; Whisper.cpp, PaddleOCR, CLIP не интегрированы полностью. Реальное устройство тоже не воспроизводит embed (сообщение Артёма).
++- B11/B12: существующий экспорт не покрывает закладки, коллекции, прогресс и точный порядок/очередь. До миграции в основной профиль необходимо полное обратимое восстановление в чистом профиле.
++
++## Эксперимент Connect (не релиз)
++- Изучен исходник LikeVault на коммите `2c99d6770be5a8638951969bdfd726b8b8129c70`, лицензия GPL-3.0. В Likerx добавлена независимо написанная совместимость с форматом его JSON-экспорта, без копирования реализации краулинга.
++- `public/connect.js`: проверка формата, точный ID, пары like/favorite, дедупликация и обогащение только пустых полей. Дата обнаружения не подменяет дату лайка. LikeVault хранит один savedType на ID (избранное имеет приоритет); исходную принадлежность к обеим группам нельзя восстановить, если её нет в экспорте. Никаких сетевых запросов, cookies, токенов или получения медиа. Неизвестные поля отбрасываются. Неудостоверенные ссылки не разрешаются автоматически.
++- В изолированной копии подключён существующий экран JSON-импорта, добавлена транзакционная запись в IndexedDB с сохранением ручных правок и повторного импорта; исходный ручной импорт сохранён. CSS/медиа не изменены. Нового интерфейса и демонстрационного контента нет.
++- `npm test`: 41/41 тестов пройдено (37 прежних + 4 новых). Это модульные и существующие Worker-тесты с фикстурами, не проверка входа или получения живых лайков. Реальный экспорт LikeVault, IndexedDB на физическом Android и воспроизведение реальных роликов в эксперименте не проверены. Платные запросы и инфраструктурные расходы: 0 ₽.
++- Не считать это Connect с авторизацией: адаптер принимает уже предоставленный файл. Источник автоматической синхронизации пока не доказан. Третья сторона должна предоставить разрешённые данные. Код и матрица в CONNECT_RESEARCH.md; P0 остаётся открытым.
++
++## Следующее решение (gate P0)
++1. Сначала проверить наличие документированного или явно разрешённого механизма автоматического доступа для региона аккаунта; Login Kit сам по себе не даёт лайки. До разрешения не создавать/запускать краулер, не извлекать cookie, не тестировать частные API.
++2. Если разрешение на браузерную интеграцию есть — один локальный эксперимент с 10 записями, затем повтор с одним новым лайком. Если нет — официальный API/партнёрское разрешение и ручной импорт остаются единственными подтверждёнными маршрутами. Не выдавать Firefox или WebView за гарантированный источник.
++3. На Android отдельная проверка Media3 с 3–5 собственными или явно разрешёнными локальными видео, перезагрузка, воспроизведение ≥2 секунд, перемотка, отказ при отсутствии прав. Не скачивать ролики по ссылкам без разрешения. Не повторять 100 embed-тестов.
++4. После подтверждения источника/плеера: полное восстановление профиля, затем классификация доступного контента (OCR + ASR + визуальный сигнал), охват и точность измерять отдельно. Без решения P0 не переходить к коммерции или платной инфраструктуре.
++
++## Агенты
++Реестр в AGENTS.md. Предыдущий технический чат завершился ошибкой лимита, существующие /root/import, /root/product, /root/qa, /root/reader из этого сеанса недоступны. В текущем цикле исследование, код и тест выполнены Dot самостоятельно, без подмены Astra. Независимая QA не проведена. Следующий цикл — вернуть прежним ролям работу, если они снова доступны.
+diff --git a/CONNECT_RESEARCH.md b/CONNECT_RESEARCH.md
+new file mode 100644
+index 0000000..355a640
+--- /dev/null
++++ b/CONNECT_RESEARCH.md
+@@ -0,0 +1,45 @@
++# Likerx Connect — исследование и ТЗ на проверку P0
++
++Дата: 24.12.2026. Базовая версия: v10. Исходные данные пользовательские, эксперимент изолирован. Ключевое решение: не покупать сервер и не начинать полную разработку Android, пока не подтвердится допустимый источник библиотеки. Разделить **источник данных** и **плеер**: успех одного не доказывает второй.
++
++## 1. Четыре референса
++
++| Референс | Что установлено | Авторизация, данные, медиа | Лицензия и Android |
++|---|---|---|---|
++| [LikeVault](https://github.com/netCrunch/LikeVault), 0.1.2 | Исходник изучен на `2c99d6770be5a8638951969bdfd726b8b8129c70`. Manifest V3; контент-скрипт, мост сообщений страницы, service worker, локальные IndexedDB и storage, JSON/CSV, пауза/продолжение. | Уже открытый браузерный сеанс. Читает загруженные данные страницы и DOM, нормализует метаданные; не сохраняет видео. В изученном экспорте один savedType на videoId, favorite имеет приоритет над like: пересечение групп может утратиться. Нет коллекций и медиа; факт даты лайка не гарантирован. | GPL-3.0: копирование/распространение производного кода требует соблюдения GPL. Likerx использует только совместимость с форматом через собственный адаптер. Firefox Android поддерживает совместимые расширения, но именно LikeVault на нём не подтверждён. |
++| [myfaveTT](https://chromewebstore.google.com/detail/myfavett-download-all-tik/gmajiifkcmjkehmngbopoobeplhoegad), [сайт автора](https://myfavett.com/) | По описанию автора расширение Chrome сохраняет лайки, избранное, ролики подписок в MP4 в выбранный каталог, синхронизирует повторные запуски. | Требует открытого TikTok в браузере. Механизм внутренних запросов и разрешённость скачивания не проверены. | Исходный репозиторий/лицензия не подтверждены; не брать код. Desktop Chrome не равен Android Chrome. |
++| [TT Saver](https://chromewebstore.google.com/detail/tt-saver/iajhokjfmedanbmnojibmjljajpncfll) | Разработчик заявляет локальную загрузку, инкрементальное обновление, библиотеку, поддержку каталога myfaveTT. | Открытый сеанс браузера и выбранная папка. Реализация запросов, лицензия и политика прав не проверены; заявления не считаются тестом. | Исходники и право повторного использования не найдены. Не устанавливать и не давать доступ к аккаунту без отдельного решения. |
++| [TikTap](https://chromewebstore.google.com/detail/tiktap-video-backup-expor/dkjlendekclhpigabncepbcafpdoakil) | По описанию разработчика экспорт собственных публикаций и пакетное архивирование сохранённых/понравившихся, CSV, состояние продолжения и паузы. | Расширение использует страницу TikTok, разрешения на загрузку и хранение. Политика передачи данных и права на просмотр/файлы не подтверждены. | Исходники/лицензия не подтверждены. Не путать с одноимёнными мобильными приложениями. |
++
++Вывод: технически браузерные расширения могут работать в контексте открытой страницы. Но наличие расширения в магазине и личный вход не доказывают, что автоматический сбор разрешён платформой или что все файлы можно воспроизводить у себя. Нельзя считать их разрешёнными API. Закрытые реализации не исследованы на уровне кода, поэтому детали внутренних запросов не выдумываются.
++
++## 2. Матрица вариантов
++
++| Вариант | Импорт/синхронизация | Android | Надёжность / безопасность | Затраты / решение |
++|---|---|---|---|---|
++| Login Kit + Display API | Вход; публичные собственные видео, не список лайков/избранного | Поддерживается | Документировано, но не решает P0 | Низкая инфраструктура, не основной источник |
++| Data Portability API | Одноразовый/повторный перенос после одобрения при поддерживаемом регионе; содержимое и коллекции проверять по scope. Прямое MP4 авторских постов не означает права на лайкнутые MP4. | Официальный путь | Наиболее устойчивый при одобрении, требует соблюдения scope | Нет основания покупать сервер до определения доступа. Пока резерв архитектуры для поддерживаемых регионов |
++| Браузерный локальный коннектор | Возможен при разрешении TikTok на автоматизацию и доступе нужных вкладок; экспорт данных отдельно от приложения | Firefox Android допускает расширения, Chrome Android не запускает десктопные расширения. Совместимость не проверена | Смена структуры страницы, сессии и лимитов; только минимальные разрешения, не передавать cookies/пароли. Без разрешения — no-go | Потенциально 0 ₽ за инфраструктуру; первый эксперимент лишь при доказанных правах |
++| Нативный Android + разрешённый источник | Раздельные source-adapter, Room, очередь, Media3, Storage Access Framework. При наличии разрешённого канала возможен инкрементальный импорт | Да, целевая архитектура | Sandbox не позволяет читать базу стороннего TikTok. WebView не является разрешением; Android не решает доступ к источнику сам | Разработка и физическое тестирование; 0 ₽ платных API в локальном пилоте. Не начинать полный APK до gate |
++| Ручной TikTok export / Share / пользовательские разрешённые локальные файлы | Разовое подтверждение файла/ссылки. Новые лайки автоматически не появляются | Да (PWA/SAF) | Уже проверенный резерв. Не требует входа/передачи сессии; файлы доступны только по явному разрешению | 0 ₽ платных API; единственный реализованный сейчас маршрут с известным источником |
++| Серверный скрейпер, копирование cookies или скрытые API | Не рассматриваем | Не нужен | Риск блокировок, нарушения прав, утечки сессии. Не соответствует условиям Артёма | Не строить |
++
++Первоисточники: [TikTok Login Kit](https://developers.tiktok.com/docs/en/login-kit-overview), [scopes](https://developers.tiktok.com/docs/en/tiktok-api-scopes), [Data Portability](https://developers.tiktok.com/products/data-portability-api/), [типы данных](https://developers.tiktok.com/docs/en/data-portability-data-types), [Developer Terms](https://t.tiktok.com/legal/page/global/tik-tok-developer-terms-of-service/en), [пример условий платформы для США](https://t.tiktok.com/legal/page/us/terms-of-service/en) — запрет автоматического сбора без письменного разрешения; применимые региональные условия отдельно подтвердить. [Firefox Android](https://support.mozilla.org/en-US/kb/find-and-install-add-ons-firefox-android), [Chrome Web Store Help](https://support.google.com/chrome_webstore/answer/1698338), [Android Sandbox](https://source.android.com/docs/security/app-sandbox). Источники проверены 24.12.2026. Это технический вывод, не юридическое заключение по всем регионам.
++
++## 3. Разрешённое видео и собственный плеер
++
++Плеер может работать только если есть доступный медиаресурс и право его использовать. Лайк, URL, подпись или обложка не являются разрешением получать MP4. [TikTok прямо описывает скачивание через штатный Save video только если автор его разрешает](https://support.tiktok.com/ru/using-tiktok/exploring-videos/video-downloads). Не использовать приватные CDN-URL из перехваченных ответов, извлечение ключей, обход DRM, CAPTCHA, региональных ограничений или ошибок 2005/429. Срок жизни ссылки не гарантируется: хранить `expiresAt` только если предоставил разрешённый API; иначе статус unknown, не вычислять по чужим подписанным URL. При отзыве разрешения прекращать получение, обработку и воспроизведение по соответствующему источнику; политика сохранения ранее полученной локальной копии зависит от прав. Удалённая/приватная публикация остаётся записью с известной ссылкой и состоянием, не удаляется молча.
++
++Выбор для APK: [Media3 ExoPlayer](https://developer.android.com/media/implement/playback-app), [поддерживаемые форматы](https://developer.android.com/media/media3/exoplayer/supported-formats), [DefaultDataSource](https://developer.android.com/reference/androidx/media3/datasource/DefaultDataSource), [Android SAF](https://developer.android.com/training/data-storage/shared/documents-files). Приоритет `content://` для пользовательских собственных/разрешённых файлов; никаких произвольных удалённых URL. Media3 не помогает добыть файл. Локальный кеш — ограниченный квотой приложения, без загрузок по умолчанию. Для ориентировки на 2 475 публикациях: при 5–20 МБ/видео 12,4–49,5 ГБ; реальный размер не замерен, платные API отсутствуют. Существующий PWA v10 умеет открыть выбранный локальный MP4/WebM; его не надо переписывать в рамках проверки источника.
++
++## 4. Минимальное ТЗ (приоритет P0, без редизайна)
++
++**Этап 0 — подтверждение источника (gate, один цикл).** Import: установить документированное/явно разрешённое право на доступ к лайкам, избранному, коллекциям, объёмам и медиа в регионе аккаунта. Не использовать cookies за пределами браузера и не переносить сессию на сервер. При отсутствии разрешения остановить автоматизацию и зафиксировать P0 открытым. Не отправлять обращение без решения Артёма.
++
++**Этап 1 — изолированный адаптер.** SourceAdapter возвращает только `videoId`, canonical link, source memberships, предоставленные даты, author, caption, cover reference, collection IDs, availability, разрешение и происхождение медиа отдельно. Один тестовый профиль; атомарный upsert, без перезаписи ручных полей. Коллекции не мигрировать в v10 до полноценной схемы и restore. Первая синхронизация 10 реальных записей в пределах выданных прав, затем пользователь добавляет один лайк: повторный запуск приносит только одну новую запись, без дубликатов и без удаления остальных. При 429/2005/403, CAPTCHA, истечении consent — немедленная остановка; при 429 соблюдать Retry-After, без автоматической смены IP/учётки. Ни одного секрета в логе или хранилище Likerx. Отдельная кнопка отключения/удаления локального профиля; проверка отказа разрешения, отмены и повторного входа. Не выдавать загруженную страницу за подтверждённую публикацию.
++
++**Этап 2 — проверка разрешённого проигрывания отдельно.** Native player QA: 3–5 пользовательских файлов, явно разрешённых для локального проигрывания. Проверить начало, ≥2 секунд реального advancing playback, seek, возврат из фонового режима, удаление/исчерпание grant. Считать недоступные отдельно от успешно проигранных, не принимать исчезнувшие или чужие приватные файлы. Ни одного массового embed-теста. При отсутствии источника файлов статус P0 остаётся открытым даже если local player работает.
++
++**Этап 3 — интеграция.** До записи в основной профиль сверить полный backup/restore записей, закладок, коллекций, шагов, ручных правок и количества. Без этой проверки — только отдельный профиль. QA проверяет повтор, конфликт полей и остановку; Reader проверяет согласие, отмену, воспроизведение. Открытый исходник, источники и лицензии задокументированы. Цель пилота — доказать жизнеспособность, а не достичь заранее заданного 90% охвата без данных. В следующих циклах отдельно измерять классификацию по реальным доступным видео (не только описаниям).
++
++**Сделано в этом проходе:** код чистого локального совместимого входа LikeVault JSON через существующий импорт v10, транзакционный merge, проверки дубликатов и сохранения ручных полей. Это интеграционный фундамент и резервный способ передачи разрешённого экспорта, НЕ источник автоматического сбора из TikTok. Публикация, вход, получение файлов, испытание в Android, прямой live sync не проводились. 41/41 автоматических тестов, включая 4 новых. Бюджет 0 ₽. Отдельная команда/агенты недоступны из текущего сеанса; собственной независимой оценки не выдумано.
+diff --git a/public/connect.js b/public/connect.js
+new file mode 100644
+index 0000000..de85726
+--- /dev/null
++++ b/public/connect.js
+@@ -0,0 +1,53 @@
++// Local-only compatibility layer. It never authenticates to TikTok, calls an
++// endpoint, loads media, reads cookies, or extracts data from a browser tab.
++// Only explicit, user-provided exports are accepted. LikeVault schema was
++// inspected at commit 2c99d6770be5a8638951969bdfd726b8b8129c70; no code copied.
++const likerxConnect = (() => {
++ const MAX_ROWS=150000,MAX_BYTES=80000000
++ const isLikeVault=data=>data?.metadata?.app==='LikeVault' && Array.isArray(data.records)
++ function parse(data){
++  if(!isLikeVault(data)||data.records.length>MAX_ROWS)throw Error('Неподдерживаемая выгрузка Connect.')
++  if(data.metadata.recordCount!==data.records.length)throw Error('Неполная выгрузка Connect.')
++  const rows=new Map();let skipped=0,duplicates=0
++  for(const x of data.records){
++   const item=typeof x?.url==='string'?parseShared(x.url)[0]:null
++   // Do not resolve short IDs or trust a record whose declared ID differs.
++   if(!item||item.id.startsWith('short:')||typeof x.videoId!=='string'||x.videoId!==item.id||!['like','favorite'].includes(x.savedType)) {skipped++;continue}
++   const r={...item,date:'',folder:-1,sources:{[x.savedType]:''}}
++   // discoveredAt / uploadedAt are not the date when the user liked the item.
++   if(typeof x.creatorHandle==='string')r.author=x.creatorHandle
++   else if(typeof x.creatorNickname==='string')r.author=x.creatorNickname
++   if(typeof x.caption==='string')r.caption=x.caption
++   if(typeof x.coverUrl==='string')r.cover=x.coverUrl
++   const clean=cleanRecord(r)
++   if(!clean){skipped++;continue}
++   const old=rows.get(item.id)
++   if(old){duplicates++;rows.set(item.id,enrich(old,clean))}
++   else rows.set(item.id,clean)
++  }
++  return {rows:[...rows.values()],stats:{skipped,duplicates}}
++ }
++ function parseText(text){
++  if(typeof text!=='string'||text.length>MAX_BYTES)throw Error('Выгрузка Connect слишком большая.')
++  return parse(JSON.parse(text))
++ }
++ // Add only missing source memberships or metadata. No silent deletion on an
++ // incomplete export, never overwrite manual category/books/title or progress.
++ function enrich(old,incoming){
++  const next={...old,sources:{...incoming.sources,...old.sources}}
++  for(const k of ['author','caption','cover','duration'])if(!old[k]&&incoming[k])next[k]=incoming[k]
++  return next
++ }
++ function plan(existing,incoming){
++  const byId=new Map(existing.map(r=>[r.id,r])), added=[],updated=[]
++  for(const row of incoming){
++   const old=byId.get(row.id)
++   if(!old){added.push(row);continue}
++   const next=enrich(old,row)
++   if(JSON.stringify(next)!==JSON.stringify(old))updated.push(next)
++  }
++  return {added,updated}
++ }
++ return {isLikeVault,parse,parseText,enrich,plan}
++})()
++Object.assign(globalThis,{likerxConnect})
+diff --git a/tests/connect.test.mjs b/tests/connect.test.mjs
+new file mode 100644
+index 0000000..0d430fe
+--- /dev/null
++++ b/tests/connect.test.mjs
+@@ -0,0 +1,42 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {readFileSync} from 'node:fs'
++import {runInNewContext} from 'node:vm'
++const context={URL,globalThis:null,fetch(){throw Error('No network allowed in Connect')}}
++context.globalThis=context
++const api=runInNewContext(['import','library','connect'].map(n=>readFileSync('public/'+n+'.js','utf8')).join('\n')+';({likerxConnect,parseBackup})',context)
++const {likerxConnect:lx}=api
++const id='7000000000000000001',url='https://www.tiktok.com/@test/video/'+id
++const record={videoId:id,url,savedType:'like',caption:'caption',creatorHandle:'test',discoveredAt:'2026-12-24T01:00:00Z',uploadedAt:'2025-01-01T00:00:00Z'}
++const feed=records=>({metadata:{app:'LikeVault',recordCount:records.length},records})
++const plain=x=>JSON.parse(JSON.stringify(x))
++test('Connect parses exact published LikeVault envelope, keeps both source memberships and never fabricates save date',()=>{
++ const result=lx.parse(feed([record,{...record,savedType:'favorite',coverUrl:'https://a.tiktokcdn.com/cover'}]))
++ assert.equal(result.rows.length,1);assert.deepEqual(plain(result.rows[0].sources),{favorite:'',like:''})
++ assert.equal(result.rows[0].date,'');assert.equal(result.rows[0].cover,'https://a.tiktokcdn.com/cover');assert.equal(result.stats.duplicates,1)
++ const restored=api.parseBackup(JSON.stringify({format:'likerx:1',rows:result.rows}))
++ assert.equal(restored[0].id,id)
++})
++test('Connect rejects forged IDs, unsupported sources, unsafe links and drops unknown fields',()=>{
++ const r=lx.parse(feed([{...record,password:'secret',cookies:'secret',videoUrl:'https://example.com/movie.mp4',coverUrl:'https://a.tiktokcdn.com.evil.test/x'}, {...record,videoId:'99999'}, {...record,savedType:'history'}, {...record,url:'https://example.com/@test/video/'+id}]))
++ assert.equal(r.rows.length,1);assert.equal(r.stats.skipped,3)
++ for(const k of ['password','cookies','videoUrl','cover']) assert.equal(r.rows[0][k],undefined)
++ assert.throws(()=>lx.parse({metadata:{app:'LikeVault',recordCount:2},records:[record]}))
++})
++test('Connect repeat/additive refresh preserves all existing manual fields and does not delete absent items',()=>{
++ const old={id,url,folder:0,locked:true,title:'manual',books:[{name:'manual',stage:'Читаю'}],added:123,caption:'manual',sources:{like:'2025-02-02'},retryAt:1234}
++ const incoming=lx.parse(feed([{...record,savedType:'favorite'}])).rows
++ const p=lx.plan([old,{id:'other'}],incoming)
++ assert.equal(p.added.length,0);assert.equal(p.updated.length,1)
++ const changed=p.updated[0];assert.deepEqual(plain(changed.sources),{favorite:'',like:'2025-02-02'})
++ for(const k of ['folder','locked','title','books','added','caption','retryAt']) assert.deepEqual(changed[k],old[k])
++ assert.equal(lx.plan([changed],incoming).updated.length,0)
++ assert.equal(lx.plan([old],[]).updated.length,0)
++})
++test('Connect stays at the existing import entrypoint without changing CSS or making a remote request',()=>{
++ const html=readFileSync('public/index.html','utf8'), intake=readFileSync('public/intake.js','utf8')
++ assert.match(html,/library\.js.*connect\.js.*intake\.js/)
++ assert.match(intake,/likerxConnect\.isLikeVault\(parsed\)/)
++ assert.match(intake,/await storage\.applyConnect\(rows\)/)
++ assert.doesNotMatch(readFileSync('public/connect.js','utf8'),/\bfetch\s*\(|XMLHttpRequest|document\.cookie/)
++})

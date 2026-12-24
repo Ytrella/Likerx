@@ -57,4 +57,4 @@ TikTok открывается один раз по явному подтверж
 - [WebSettings](https://developer.android.com/reference/android/webkit/WebSettings) — JS, DOM Storage, доступ к файлам, mixed content, media gesture.
 - [WebView native bridges security](https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges) — не добавлять JS bridge к недоверенному контенту.
 - [Mozilla GeckoView WebExtensions](https://mozilla.github.io/geckoview/consumer/docs/web-extensions) — потенциальная альтернатива только после подтверждения несовместимости.
-- Предыдущий подробный отчёт [ANDROID_CONNECT_EXPERIMENT_02.md](ANDROID_CONNECT_EXPERIMENT_02.md), текущий общий [HANDOFF.md](HANDOFF.md). Параллельное исследование [LIKERX_OFFLINE_CLASSIFICATION_PILOT.md](LIKERX_OFFLINE_CLASSIFICATION_PILOT.md).
+- Предыдущий подробный отчёт [ANDROID_CONNECT_EXPERIMENT_02.md](ANDROID_CONNECT_EXPERIMENT_02.md), текущий общий [HANDOFF.md](../HANDOFF.md). Параллельное исследование [LIKERX_OFFLINE_CLASSIFICATION_PILOT.md](../research/LIKERX_OFFLINE_CLASSIFICATION_PILOT.md).

@@ -1,0 +1,55 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node build.mjs && node test.mjs && node --test tests/*.test.mjs
+
+PASS
+✔ Both credentials are required (10.841135ms)
+✔ Consent declined or expired, no API calls (4.323343ms)
+✔ Token and profile requests, Unicode session and logout (71.521455ms)
+✔ Logout form must preserve same-origin POST Origin (1.098277ms)
+✔ Unavailable TikTok service does not create user session (2.0836ms)
+✔ Two TikTok identities receive distinct stable storage namespaces and the guest gets none (21.261417ms)
+✔ Порядок папок (17.02998ms)
+✔ Никаких выдуманных авторов (1.933303ms)
+✔ Список книг (0.412641ms)
+✔ Неоднозначные и пустые подписи (0.443827ms)
+✔ Краткость и очистка (0.62132ms)
+✔ Не угадываем назначение по форме подписи (0.331882ms)
+✔ Connect parses exact published LikeVault envelope, keeps both source memberships and never fabricates save date (15.309341ms)
+✔ Connect rejects forged IDs, unsupported sources, unsafe links and drops unknown fields (0.950848ms)
+✔ Connect repeat/additive refresh preserves all existing manual fields and does not delete absent items (0.718695ms)
+✔ Connect stays at the existing import entrypoint without changing CSS or making a remote request (0.8033ms)
+✔ Жанр по названию и автору примеров (4.293568ms)
+✔ Смешанный жанр, год и неизвестный жанр остаются без подсказки (0.548082ms)
+✔ Пользовательские жанры без дублей и лишних пробелов (14.296381ms)
+✔ TXT and JSON likes only, dates and repeated links (7.81961ms)
+✔ links pasted from mobile, tracking removed, short links preserved (1.136383ms)
+✔ no nested, credential, port, spoofed or unrelated URLs (0.58732ms)
+✔ ZIP JSON plus irrelevant files and malicious names (28.530395ms)
+✔ ZIP with deflated or stored TXT, UTF-8 filenames and duplicate entries (8.388472ms)
+✔ invalid ZIPs fail without returning partial results (20.995632ms)
+✔ 8,000 unique IDs remain exact across import formats (80.672751ms)
+✔ Манифест приложения и иконки доступны из стартовой страницы (63.913995ms)
+✔ Android POST /share передаёт поля в локальный предпросмотр без внешних запросов (4.527364ms)
+✔ Обычный GET возвращает целый MP4 для просмотра (153.510171ms)
+✔ Перемотка MP4 возвращает точные байты 206, включая открытый конец (131.541202ms)
+✔ The web app serves its CSS with the required media type (1.624977ms)
+✔ Personal separates dates and keeps both lists on a shared ID, excludes sounds (4.791686ms)
+✔ Personal validates public item ID and accepts anonymous export redirects (10.488842ms)
+✔ Real playback needs advancing time, correct origin, source and playing state (2.174099ms)
+✔ Ready followed by quota failure must not count as playback (2.095423ms)
+✔ One quota error stops the next embed request and offers local video (1.847366ms)
+✔ 25 tasks: three failures cannot starve 22 new items (2.010252ms)
+✔ metadata service failure remains retryable then succeeds (8.159213ms)
+✔ preserve manual fields and aliases; reject conflicts (0.255008ms)
+✔ dry run: 8000 records, repeat, isolation, two objects, rollback (34.371825ms)
+✔ share target POST opens only a preview, with the original text (1.723072ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 614.746877

@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"><title>Контроль</title><style>body{background:#fff;color:#172131;font:18px system-ui;margin:1.1em}button{background:#115cc7;color:white;border:0;border-radius:8px;font:inherit;padding:1em}.ok{background:#197044}output{display:block;margin:1em 0;white-space:pre-line}</style></head>
+<body><h3>Локальный контроль</h3><p>Эта страница встроена в APK. Нажми синюю кнопку: она должна стать зелёной.</p>
+<button id="tap" type="button">Проверить касание</button><output id="out">JavaScript пока не выполнен</output>
+<script>
+(function(){
+"use strict";
+var storage=0, clicked=0;
+try {localStorage.setItem("connect-diag-selftest","ok");storage=Number(localStorage.getItem("connect-diag-selftest")==="ok");localStorage.removeItem("connect-diag-selftest");} catch(e) {}
+function update(){
+document.getElementById("out").textContent="JavaScript: ДА\nDOM Storage: "+(storage?"ДА":"НЕТ")+"\nDOM-клик: "+(clicked?"ДА":"пока нет");
+document.title="LXR2-"+storage+"-"+clicked;
+}
+document.getElementById("tap").addEventListener("click",function(){clicked=1;this.className="ok";this.textContent="Касание сработало";update();});
+update();
+})();
+</script></body></html>

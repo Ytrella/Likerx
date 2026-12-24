@@ -1,2 +1,17 @@
-# Likerx
-Private Likerx workspace — isolated research, experiments, reports and developer handoff.
+# Likerx · исследовательская ветка
+
+**Начните с [HANDOFF.md](HANDOFF.md).** Если вы разрабатываете Likerx, следующий документ — [актуальное ТЗ](specs/DEVELOPER_TASK_LATEST.md). Короткий ответ на вопрос «можно ли включать Connect?» — **нет**: доказано объединение локальных записей, но не автоматическое получение личных лайков TikTok на Android в РФ.
+
+Это рабочая ветка `research` приватного репозитория `Ytrella/Likerx`, а не код релиза. Dot ведёт исследования и изолированные стенды. За основное приложение отвечает Astra 6.3. Не вносить изменения в `main`, не перезаписывать работу Astra и не публиковать содержимое репозитория.
+
+| Где искать | Что там находится |
+|---|---|
+| [HANDOFF](HANDOFF.md) / [задание разработчику](specs/DEVELOPER_TASK_LATEST.md) | Актуальный результат, следующий ручной контроль и границы реализации |
+| [ROADMAP](ROADMAP.md) / [решения по Connect](decisions/CONNECT.md) / [CHANGELOG](CHANGELOG.md) | Критерии переходов, основания решений, история изменений |
+| [Исследование Connect](research/LIKERX_CONNECT_DEEP_RESEARCH.md) / [пилот классификации](research/LIKERX_OFFLINE_CLASSIFICATION_PILOT.md) | Источники, сравнения и отдельный протокол на разрешённых видео |
+| [Эксперимент Android](experiments/ANDROID_CONNECT_EXPERIMENT_02.md) / [диагностика](experiments/WEBVIEW_DIAGNOSTIC_TECHNICAL_REPORT.md) / [физический тест](experiments/WEBVIEW_PHYSICAL_TEST_04.md) | Протоколы и их ограничения |
+| [WebView v0.1](experiments/webview-v01/) / [v0.2](experiments/webview-v02/) | Исходники отдельных пробников, не компоненты Likerx |
+| [Исторический изолированный v10](experiments/archive-v10/README.md) | Патч, состояние и 41/41 исторический тест до разделения ролей; не применять автоматически |
+| [Предыдущее ТЗ](specs/LIKERX_CONNECT_DEVELOPER_BRIEF.md) | Исторический материал. При расхождениях использовать актуальное ТЗ и HANDOFF |
+
+Вносите в ветку только обезличенные результаты и воспроизводимые условия. Архивы владельца, ссылки на личные записи, учётные данные, cookies, токены, ключи, приватные логи и снимки личного кабинета сюда не помещают. Файл [research/HANDOFF.md](research/HANDOFF.md) — указатель на корневой HANDOFF, не вторая версия статуса.

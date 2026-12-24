@@ -33,4 +33,4 @@ transaction:
 
 ## Подробные исследования
 
-[HANDOFF.md](HANDOFF.md), [физический тест v0.2](WEBVIEW_PHYSICAL_TEST_04.md), [полный отчёт по диагностике](WEBVIEW_DIAGNOSTIC_TECHNICAL_REPORT.md), [ANDROID_CONNECT_EXPERIMENT_02.md](ANDROID_CONNECT_EXPERIMENT_02.md), [LIKERX_CONNECT_DEEP_RESEARCH.md](LIKERX_CONNECT_DEEP_RESEARCH.md), [протокол классификации](LIKERX_OFFLINE_CLASSIFICATION_PILOT.md).
+[HANDOFF.md](../HANDOFF.md), [физический тест v0.2](../experiments/WEBVIEW_PHYSICAL_TEST_04.md), [полный отчёт по диагностике](../experiments/WEBVIEW_DIAGNOSTIC_TECHNICAL_REPORT.md), [ANDROID_CONNECT_EXPERIMENT_02.md](../experiments/ANDROID_CONNECT_EXPERIMENT_02.md), [LIKERX_CONNECT_DEEP_RESEARCH.md](../research/LIKERX_CONNECT_DEEP_RESEARCH.md), [протокол классификации](../research/LIKERX_OFFLINE_CLASSIFICATION_PILOT.md).
