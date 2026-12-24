@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+: "${ANDROID_JAR:?}" "${BUILD_TOOLS:?}" "${ECJ:?}" "${KEYSTORE:?}" "${STOREPASS:?}"
+out="${1:?absolute output .apk outside the repository}"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$work"/{classes,res/drawable,assets}
+# Allowlist tracked assets only. Never include test fixtures or local files.
+git ls-files -z public | while IFS= read -r -d '' source; do
+ case "$source" in
+  *.js|*.html|*.css|*.ttf|*.txt|*.png|*.webp|*.mp4|*.webmanifest) cp "$source" "$work/assets/";;
+ esac
+done
+cp android/local.js "$work/assets/"
+sed -i 's|</body>|<script src="/local.js"></script></body>|' "$work/assets/index.html"
+grep -q 'src="/local.js"' "$work/assets/index.html"
+# Same interface. Open the empty, isolated library without seeding sample rows.
+sed -i 's/let page=-10,/let page=-3,/' "$work/assets/app.js"
+sed -i 's/demo=!records.length/demo=false/g' "$work/assets/intake.js"
+cp public/icon192.png "$work/res/drawable/icon.png"
+"$BUILD_TOOLS/aapt2" compile --dir "$work/res" -o "$work/res.zip"
+"$BUILD_TOOLS/aapt2" link -I "$ANDROID_JAR" --manifest android/AndroidManifest.xml -A "$work/assets" -o "$work/base.apk" "$work/res.zip"
+java -jar "$ECJ" -proc:none -source 1.8 -target 1.8 -encoding UTF-8 -classpath "$ANDROID_JAR" -d "$work/classes" android/*.java
+"$BUILD_TOOLS/d8" --min-api 28 --lib "$ANDROID_JAR" --output "$work" "$work/classes/app/likerx/local/"*.class
+(cd "$work"; zip -q base.apk classes.dex)
+"$BUILD_TOOLS/zipalign" -f -p 4 "$work/base.apk" "$work/aligned.apk"
+"$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass env:STOREPASS --v4-signing-enabled false --out "$out" "$work/aligned.apk"
+"$BUILD_TOOLS/apksigner" verify --verbose "$out"
+"$BUILD_TOOLS/aapt2" dump permissions "$out"

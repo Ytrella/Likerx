@@ -23,16 +23,9 @@ const people=[
 const navItems=[['home','Главная','home'],['feed','Лента','feed'],['library','Библиотека','lib'],['learn','Развитие','grow'],['profile','Профиль','user']]
 const sections={home:-10,feed:-16,library:-2,match:-11,learn:-12,profile:-13,sets:-14,stars:-15}
 let slide=0,searchMode='',band=0,timer,collectionIndex=-1,profileIndex=-1
-const personalState=()=> 'studio1'+scope
-function state(){
- let result={stars:[],follows:[],done:[],topic:-1,lists:[]}
- try{Object.assign(result,JSON.parse(localStorage.getItem(personalState())||'{}'))}catch{}
- return result
-}
-function change(fn){
- const v=state();fn(v)
- try{localStorage.setItem(personalState(),JSON.stringify(v))}catch{problem();return false}
- return true
+function state(){return storage.profile()}
+async function change(fn){
+ try{await storage.mutate(fn);return true}catch{problem();return false}
 }
 function toggle(arr,n){const i=arr.indexOf(n);if(i<0)arr.push(n);else arr.splice(i,1)}
 function tip(text){clearTimeout(timer);$('#toast').textContent=text;timer=setTimeout(()=>$('#toast').textContent='',1900)}
@@ -48,9 +41,9 @@ function savedButton(i,extra=''){
  const yes=state().stars.includes(i)
  return '<button class="save round '+extra+'" aria-label="'+(yes?'Убрать из сохранённых':'Сохранить видео')+'" aria-pressed="'+yes+'" onclick="saveFilm('+i+',this)">'+ico('save',yes)+'</button>'
 }
-function saveFilm(i,btn){
- if(!change(v=>toggle(v.stars,i)))return
- btn.outerHTML=savedButton(i)
+async function saveFilm(i,btn){
+ if(!await change(v=>toggle(v.stars,i)))return
+ if(btn.isConnected)btn.outerHTML=savedButton(i)
  if(page!==sections.feed||searchMode)render()
  if(!dlg.open)tip(state().stars.includes(i)?'В библиотеке · Сохранённые':'Убрано из сохранённых')
 }
@@ -68,7 +61,7 @@ function topicBox(){
  const current=state().topic
  modal('Фокус ленты','<p class=muted>Выбранная тема поднимется первой в демоленте. Сохранённые ролики останутся на месте.</p>'+[-1,0,1,2,3,4].map(n=>'<button class="'+(n===current?'active':'')+'" onclick="focusOn('+n+')">'+(n<0?'Все интересы':films[n][1])+'</button>').join(''))
 }
-function focusOn(n){change(v=>v.topic=n);feedIndex=null;slide=0;dlg.close();render()}
+async function focusOn(n){await change(v=>v.topic=n);feedIndex=null;slide=0;dlg.close();render()}
 function order(){
  const first=state().topic
  const all=[0,1,4,3,2]
@@ -147,14 +140,14 @@ function results(){
  $('#scopes').innerHTML=tabs(['Мои видео','Лента','Match','Коллекции','Люди'],band,'pickScope')
  const matches=str=>fields(q.value).every(w=>key(str).includes(w))
  if(band===0){
-   const list=selectRows(records,-3,q.value)
+   const list=selectRows(records,-3,q.value,'','',limit+1)
    const saved=state().stars.filter(n=>matches(films[n].join(' ')))
    main.innerHTML=(saved.length?deck(saved):'')+list.slice(0,limit).map(({i,title})=>'<button class=item onclick="edit('+i+')">'+cover(i)+'<span>'+esc(title)+'<small>'+esc(cats[records[i].folder]||'Сортировка')+'</small></span>'+ico('next')+'</button>').join('')+(list.length>limit?'<button class=action onclick="limit+=60;render()">Ещё</button>':'')
  }else if(band===1)main.innerHTML=deck(films.map((f,i)=>i).filter(i=>matches(films[i].join(' '))))
  else if(band===2){
     const ids=ranked().filter(i=>matches([people[i][0],people[i][1],people[i][3],...people[i][2].map(n=>films[n][1])].join(' ')))
     main.innerHTML=ids.length?'<div class=pairs>'+ids.map(personCard).join('')+'</div>':''
- }else if(band===3)main.innerHTML=setsGrid(sets().map((s,i)=>i).filter(i=>matches(sets()[i].name)))
+ }else if(band===3){const all=sets();main.innerHTML=setsGrid(all.map((s,i)=>i).filter(i=>matches(all[i].name)))}
  else main.innerHTML=people.map((p,i)=>matches(p.join(' '))?personCard(i):'').join('')
  if(!main.textContent.trim())main.innerHTML='<p class=empty>Совпадений нет.</p>'
 }
@@ -173,26 +166,29 @@ function collections(bar){
  if(!s){main.innerHTML=headline('Библиотека')+bar+'<div class=row><h2>Коллекции</h2><button onclick="newSet()">'+ico('plus')+' Создать</button></div>'+setsGrid(list.map((s,i)=>i));return}
  main.innerHTML='<button class=inline onclick="route(\'sets\')">'+ico('back')+' Коллекции</button>'+headline(s.name,collectionIndex>=2?'<button onclick="chooseSet('+collectionIndex+')">Изменить</button>':'<button onclick="copySet('+collectionIndex+')">В библиотеку</button>')+importCards(s)+(s.ids.length||!selectedImports(s).length?deck(s.ids):'')
 }
-function copySet(i){let s=sets()[i];change(v=>v.lists.push({name:s.name+' · копия',ids:s.ids}));seeSet(sets().length-1)}
+async function copySet(i){let s=sets()[i];await change(v=>v.lists.push({name:s.name+' · копия',ids:s.ids}));seeSet(sets().length-1)}
 function newSet(){
  modal('Личная коллекция','<label>Название<input maxlength="60" id=setname placeholder="Моя подборка"></label><button class=active onclick="createSet()">Продолжить</button>')
 }
-function createSet(){
+async function createSet(){
  let name=chars($('#setname').value,60)
  if(!name)return $('#setname').focus()
- if(change(v=>v.lists.push({name,ids:[]})))chooseSet(sets().length-1)
+ if(await change(v=>v.lists.push({name,ids:[]})))chooseSet(sets().length-1)
 }
 function chooseSet(i){
  const s=sets()[i]
  modal(s.name,'<p class=muted>Выбери ролики из демоленты. Свои видео добавляй из карточки через «Мои коллекции».</p>'+films.map((f,n)=>'<label class=check><input type=checkbox value="'+n+'" '+(s.ids.includes(n)?'checked':'')+'>'+f[0]+'</label>').join('')+'<button class=active onclick="setVideos('+i+')">Сохранить</button>')
 }
-function setVideos(i){change(v=>v.lists[i-2].ids=Array.from(dlg.querySelectorAll('input:checked'),el=>+el.value));dlg.close();seeSet(i)}
+async function setVideos(i){
+ const ids=Array.from(dlg.querySelectorAll('input:checked'),el=>+el.value)
+ if(await change(v=>v.lists[i-2].ids=ids)){dlg.close();seeSet(i)}
+}
 function personCard(i){
  const p=people[i],v=state(),unique=p[2].filter(n=>!v.stars.includes(n))
  return '<div class=panel><button class="inline wide" onclick="person('+i+')"><div class=avatar>'+p[0][0]+'</div><div><h3>'+p[0]+'</h3><small>@'+p[1]+' · Демо</small></div>'+ico('next')+'</button><p>'+p[3]+'</p><div class=chips>'+p[2].map(n=>'<button onclick="watch('+n+')">'+films[n][1]+'</button>').join('')+'</div><button class=pill onclick="person('+i+')">Новые для тебя · '+unique.length+'</button></div>'
 }
 function person(i){exitFind();profileIndex=i;page=-11;render();scrollTo(0,0)}
-function follow(i){change(v=>toggle(v.follows,i));render()}
+async function follow(i){await change(v=>toggle(v.follows,i));render()}
 function ranked(){
  const v=state()
  const rank=i=>people[i][2].reduce((n,k)=>n+(v.topic===k?3:0)+Number(v.stars.includes(k)),0)
@@ -209,7 +205,7 @@ function matchPage(){
 const programs=[['Чтение','Дюна — Фрэнк Герберт',1,['Открыть карточку книги','Прочитать первую главу','Записать один вопрос по сюжету']],['Композиция','Съёмка в сумерках',0,['Выбрать точку съёмки','Найти ведущие линии в кадре','Сравнить два снимка']],['Шахматы','Расчёт вариантов',3,['Поставить позицию','Найти два хода соперника','Сравнить последствия']]]
 let program=0
 function chooseProgram(i){program=i;render()}
-function checkTask(i){change(v=>toggle(v.done,10*program+i));render()}
+async function checkTask(i){const id=10*program+i;await change(v=>toggle(v.done,id));render()}
 function learning(){
  const p=programs[program],v=state(),n=p[3].filter((x,i)=>v.done.includes(program*10+i)).length
  main.innerHTML=headline('Развитие','<small>Демопрограммы</small>')+tabs(programs.map(p=>p[0]),program,'chooseProgram')+'<div class=pairs><button class=collection onclick="watch('+p[2]+')">'+scene(p[2])+'<div><h2>'+p[1]+'</h2>'+ico('play',true)+' Смотреть · 0:09</div></button><div class=panel><div class=row><h3>Мои шаги</h3><small class=metric>'+n+' из 3</small></div><div class=meter><div style="width:'+n/3*100+'%"></div></div>'+p[3].map((x,i)=>'<label class=check><input type=checkbox onchange="checkTask('+i+')" '+(v.done.includes(program*10+i)?'checked':'')+'>'+x+'</label>').join('')+'</div></div><p class=muted>Занимайся в своём темпе. Прогресс хранится на этом устройстве.</p>'
@@ -288,20 +284,23 @@ function memberRows(i){
  const r=records[i]
  return state().lists.map((list,n)=>'<label class=check><input type=checkbox '+([r.id,...(r.aliases||[])].some(id=>list.sources?.includes(id))?'checked':'')+' onchange="membership('+i+','+n+',this)">'+esc(list.name)+'</label>').join('')
 }
-function membership(i,n,el){
- if(!change(v=>{
-   const row=records[i],s=v.lists[n]
+async function membership(i,n,el){
+ const row=records[i],checked=el.checked
+ if(!await change(v=>{
+   const s=v.lists[n]
    s.sources=(s.sources||[]).filter(id=>id!==row.id&&!row.aliases?.includes(id))
-   if(el.checked)s.sources.push(row.id)
- }))el.checked=!el.checked
+   if(checked)s.sources.push(row.id)
+ }))el.checked=!checked
  if(page===-14)render()
 }
-function addLocalList(i){
- const name=chars($('#localList').value,60)
- if(!name)return $('#localList').focus()
- if(change(v=>v.lists.push({name,ids:[],sources:[records[i].id]}))){
-   $('#localList').value='';$('#members').innerHTML=memberRows(i)
- }
+async function addLocalList(i){
+ const input=$('#localList'),members=$('#members'),id=records[i].id
+ const name=chars(input.value,60)
+ if(!name)return input.focus()
+ input.value=''
+ if(await change(v=>v.lists.push({name,ids:[],sources:[id]}))){
+   if(members.isConnected)members.innerHTML=memberRows(i)
+ }else if(!input.value)input.value=name
 }
 function importCards(s){
  const ids=selectedImports(s)

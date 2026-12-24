@@ -17,24 +17,48 @@ function titleOf(r){
  if(r.folder===0)return bookRows(r).map(labelOf).filter(Boolean).join(' · ')||'Указать книгу'
  return r.title || (r.id.startsWith('short:')?'Короткая ссылка · '+r.url.split('/').at(-2):'TikTok · '+r.id)
 }
-function selectRows(records,page,text='',genre='',stage=''){
+// Records are replaced on edit. Only cache normalized text for annotated rows.
+const indexedText=new WeakMap()
+const plainLabels=['tiktok ·','tiktok · лайк','tiktok · избранное','tiktok · лайк избранное']
+function matchesRow(r,words){
+ if(r.folder===-1&&!r.caption&&!r.author&&!r.title&&!r.id.startsWith('short:')){
+   const tags=plainLabels[(r.sources?.like!=null?1:0)+(r.sources?.favorite!=null?2:0)]
+   for(const w of words)if(!tags.includes(w)&&!r.id.includes(w)&&!r.date?.includes(w))return false
+   return true
+ }
+ let stack=indexedText.get(r)
+ if(stack===undefined){
+   stack=key([titleOf(r),cats[r.folder],sourceName(r),r.caption,r.author,r.id,r.date].join(' '))
+   indexedText.set(r,stack)
+ }
+ return words.every(w=>stack.includes(w))
+}
+function selectRows(records,page,text='',genre='',stage='',take=Infinity,countAll=false){
  const words=fields(text),out=[]
+ let total=0
  for(let i=0;i<records.length;i++){
    const r=records[i]
    if(page!==-3 && page!==-2 && r.folder!==page)continue
-   const books=page===0?bookRows(r):[null]
+   if(page!==0){
+     if(words.length&&!matchesRow(r,words))continue
+     if(total++<take)out.push({i,j:0,title:titleOf(r)})
+     if(!countAll&&total>=take)break
+     continue
+   }
+   const books=bookRows(r)
    for(let j=0;j<books.length;j++){
      const book=books[j]
-     if(book && ((genre==='-'?book.genre:genre && key(book.genre)!==key(genre))||(stage && book.stage!==stage)))continue
-     const title=book?labelOf(book)||'Указать книгу':titleOf(r)
+     if((genre==='-'?book.genre:genre && key(book.genre)!==key(genre))||(stage && book.stage!==stage))continue
+     const title=labelOf(book)||'Указать книгу'
      if(words.length){
-       const stack=key([title,cats[r.folder],sourceName(r),r.caption,r.author,r.id,r.date,book?.genre,book?.stage].join(' '))
+       const stack=key([title,cats[r.folder],sourceName(r),r.caption,r.author,r.id,r.date,book.genre,book.stage].join(' '))
        if(!words.every(w=>stack.includes(w)))continue
      }
-     out.push({i,j,title})
+     if(total++<take)out.push({i,j,title})
+     if(!countAll&&total>=take)return out
    }
  }
- return out
+ return countAll?{items:out,total}:out
 }
 function assignCaption(r,text){
  const {folder,title}=classifyCaption(text)
@@ -67,7 +91,9 @@ function cleanRecord(raw){
  if(!item||item.id!==raw.id)return null
  if(raw.folder!=null&&(!Number.isInteger(raw.folder)||raw.folder < -1||raw.folder>=cats.length))return null
  const r={...item,date:chars(raw.date,20),folder:Number.isInteger(raw.folder)&&cats[raw.folder]?raw.folder:-1,
-   title:chars(raw.title),locked:raw.locked===true,checked:raw.checked===true,added:Number(raw.added)||0}
+   title:chars(raw.title),locked:raw.locked===true,checked:raw.checked===true,added:Number.isSafeInteger(raw.added)?raw.added:0}
+ for(const k of ['retryAt','failures'])if(Number.isSafeInteger(raw[k])&&raw[k]>=0)r[k]=raw[k]
+ if(typeof raw.available==='boolean')r.available=raw.available
  if(raw.sources)r.sources=Object.fromEntries(['like','favorite'].filter(k=>typeof raw.sources[k]==='string').map(k=>[k,chars(raw.sources[k],20)]))
  const cover=coverUrl(raw.cover)
  if(cover){
@@ -84,12 +110,56 @@ function cleanRecord(raw){
  }))
  return r
 }
-function parseBackup(text){
+function parseLibraryCopy(text){
  const json=JSON.parse(text)
- if(json?.format!=='likerx:1'||!Array.isArray(json.rows)||json.rows.length>150000)throw Error('Это не резервная копия Likerx.')
+ if(!['likerx:1','likerx:2'].includes(json?.format)||!Array.isArray(json.rows)||json.rows.length>150000)throw Error('Это не резервная копия Likerx.')
  const rows=json.rows.map(cleanRecord)
  if(rows.some(r=>!r))throw Error('Повреждённая копия. Библиотека не изменена.')
- return rows
+ if(json.format==='likerx:1')return {rows}
+ const ids=new Set(rows.map(r=>r.id))
+ if(ids.size!==rows.length||json.count!==rows.length)throw Error('Неполная копия')
+ for(const r of rows)for(const alias of r.aliases||[])ids.add(alias)
+ return {rows,profile:cleanProfile(json.profile,ids)}
+}
+function parseBackup(text){return parseLibraryCopy(text).rows}
+function emptyProfile(){return {stars:[],follows:[],done:[],topic:-1,lists:[]}}
+function cleanProfile(raw,ids){
+ const check=ok=>{if(!ok)throw Error('Повреждены коллекции или настройки копии')}
+ const numbers=(a,allowed)=>{
+   check(Array.isArray(a)&&a.every(x=>Number.isSafeInteger(x)&&x>=0&&allowed(x)))
+   return [...new Set(a)]
+ }
+ const media=a=>numbers(a,n=>n<films.length)
+ check(raw&&Array.isArray(raw.lists)&&Number.isInteger(raw.topic)&&raw.topic>=-1&&raw.topic<films.length)
+ const lists=raw.lists.map(list=>{
+   check(list&&typeof list.name==='string'&&list.name.length>0&&list.name.length<=256)
+   const links=list.sources??[]
+   check(Array.isArray(links)&&links.every(id=>typeof id==='string'&&ids.has(id)))
+   return {name:list.name,ids:media(list.ids),sources:[...new Set(links)]}
+ })
+ return {stars:media(raw.stars),follows:numbers(raw.follows,n=>n<people.length),
+   done:numbers(raw.done,n=>n%10<programs[Math.floor(n/10)]?.[3].length),topic:raw.topic,lists}
+}
+// Collections with identical names are paired by occurrence, not collapsed.
+function mergeProfile(local,copy){
+ const union=(a,b)=>[...new Set([...(a||[]),...(b||[])])]
+ const lists=local.lists.slice(),byName=new Map()
+ for(const [i,l] of lists.entries()){
+   if(!byName.has(l.name))byName.set(l.name,[])
+   byName.get(l.name).push(i)
+ }
+ const seen=new Map()
+ for(const l of copy.lists){
+   const n=seen.get(l.name)||0,index=byName.get(l.name)?.[n]
+   seen.set(l.name,n+1)
+   if(index==null)lists.push(l)
+   else{
+     const old=lists[index]
+     lists[index]={name:l.name,ids:union(old.ids,l.ids),sources:union(old.sources,l.sources)}
+   }
+ }
+ return {stars:union(local.stars,copy.stars),follows:union(local.follows,copy.follows),
+   done:union(local.done,copy.done),topic:local.topic===-1?copy.topic:local.topic,lists}
 }
 function uniqueRows(rows,existing){
  const seen=new Set(existing.flatMap(r=>[r.id,...(r.aliases||[])]))
@@ -114,19 +184,20 @@ function enrichImport(old,incoming){
  }
  return next
 }
-function planImport(existing,incoming,start=Date.now()*1000){
- const byId=new Map(existing.map(row=>[row.id,row]))
+function planImport(existing,incoming,start=Date.now()*1000,{preview=false,restore=false}={}){
+ const byId=new Map()
  const aliases=new Map()
  const added=new Map(),updated=new Map()
  function remember(row){
    for(const alias of row.aliases||[])if(!aliases.has(alias))aliases.set(alias,row.id)
  }
- for(const row of existing)remember(row)
+ for(const row of existing){byId.set(row.id,row);remember(row)}
  for(const row of incoming){
    // Never resolve an unknown short link over the network during an import.
    const id=byId.has(row.id)?row.id:aliases.get(row.id)
    if(id==null){
-     const fresh={...row,folder:row.folder??-1,added:start-added.size}
+     const fresh=preview?row:{...row,folder:row.folder??-1,
+       added:restore&&!existing.length?row.added:start-added.size}
      added.set(row.id,fresh);byId.set(row.id,fresh);remember(fresh)
      continue
    }
@@ -136,7 +207,7 @@ function planImport(existing,incoming,start=Date.now()*1000){
    if(added.has(id))added.set(id,next)
    else updated.set(id,next)
  }
- const rows=[...byId.values()].sort((a,b)=>b.added-a.added)
+ const rows=preview?null:[...byId.values()].sort((a,b)=>b.added-a.added)
  return {added:[...added.values()],updated:[...updated.values()],rows}
 }
 const sampleTitles=['Атомные привычки — Джеймс Клир','1984 — Джордж Оруэлл','Дюна — Фрэнк Герберт','Обзор мыши WLmouse Beast X Mini Pro','Наушники ZiiGaat Doscinco для CS2','Oud Wood — Tom Ford','Fahrenheit — Dior','Техника подтягиваний','Mazda 6 2.5 Turbo — обзор салона','BMW M5 F90 — обвес CS','Зимние куртки свободного кроя','Кроссовки для бега','Беспроводные наушники для тренировок']
@@ -158,10 +229,10 @@ function samples(){
 }
 // Keep the previous localStorage snapshot for compatibility. Import it only once.
 const storage=(()=>{
- let db
+ let db,profile=emptyProfile()
  function run(mode,work){
   return new Promise((ok,fail)=>{
-   const tx=db.transaction(['posts','info'],mode),store=tx.objectStore('posts'),info=tx.objectStore('info')
+   const tx=db.transaction(['posts','info','pages'],mode),store=tx.objectStore('posts'),info=tx.objectStore('info')
    let cause
    tx.onabort=()=>fail(cause||tx.error||Error('Не удалось записать библиотеку'))
    const abort=err=>{
@@ -175,11 +246,15 @@ const storage=(()=>{
  }
  async function open(){
    db=await new Promise((ok,fail)=>{
-     const req=indexedDB.open('Likerx'+scope,1)
-     req.onupgradeneeded=()=>{
-       req.result.createObjectStore('posts',{keyPath:'id'})
-       req.result.createObjectStore('info')
+     const req=indexedDB.open('Likerx'+scope,2)
+     req.onupgradeneeded=e=>{
+       if(e.oldVersion===0){
+         req.result.createObjectStore('posts',{keyPath:'id'})
+         req.result.createObjectStore('info')
+       }
+       req.result.createObjectStore('pages')
      }
+     req.onblocked=()=>alert('Закрой другие вкладки Likerx для обновления хранилища.')
      req.onsuccess=()=>ok(req.result)
      req.onerror=()=>fail(req.error)
    })
@@ -193,29 +268,97 @@ const storage=(()=>{
        info.put(true,'migrated')
      })
    }
-   return (await run('readonly',s=>s.getAll())).sort((a,b)=>b.added-a.added)
- }
- // Recompute against the latest committed data inside the write transaction.
- // A preview can be stale if a second tab saved an edit or imported the file.
- async function importRows(rows){
-   let plan
-   await run('readwrite',(posts,info,abort)=>{
-     const all=posts.getAll()
-     all.onsuccess=()=>{
+   await run('readwrite',(_,info,abort)=>{
+     const req=info.get('profile')
+     req.onsuccess=()=>{
        try{
-         plan=planImport(all.result,rows)
-         for(const row of plan.added)posts.add(row)
-         for(const row of plan.updated)posts.put(row)
-       }catch(err){abort(err)}
+         profile=req.result
+         if(!profile){
+           const legacy=JSON.parse(localStorage.getItem('studio1'+scope)||'{}')
+           profile={...emptyProfile(),...legacy}
+           info.put(profile,'profile')
+         }
+       }catch(e){abort(e)}
      }
    })
+   return (await snapshot()).rows
+ }
+ async function mutate(fn){
+   let next
+   await run('readwrite',(_,info,abort)=>{
+     const req=info.get('profile')
+     req.onsuccess=()=>{
+       try{next=req.result;fn(next);info.put(next,'profile')}catch(e){abort(e)}
+     }
+   })
+   profile=next
+ }
+ async function refresh(){profile=await run('readonly',(_,i)=>i.get('profile'))}
+ // Bulk imports are stored in pages. The original v1 store remains readable
+ // as individual rows and takes precedence for edits between bulk writes.
+ function readRows(posts,info,abort,callback){
+   const profile=info.get('profile')
+   const pages=posts.transaction.objectStore('pages').getAll()
+   const edits=posts.getAll()
+   edits.onsuccess=()=>{
+     try{
+       const rows=[]
+       if(pages.result.length){
+         const changes=new Map()
+         for(const r of edits.result)changes.set(r.id,r)
+         for(const page of pages.result)for(const r of page){
+           if(!changes.has(r.id))rows.push(r)
+         }
+       }
+       for(const r of edits.result)if(!r.deleted)rows.push(r)
+       callback(rows,profile.result)
+     }catch(e){abort(e)}
+   }
+ }
+ async function snapshot(){
+   let copy
+   await run('readonly',(s,i,abort)=>readRows(s,i,abort,(rows,profile)=>{
+     copy={format:'likerx:2',count:rows.length,profile,rows}
+   }))
+   copy.rows.sort((a,b)=>b.added-a.added)
+   return copy
+ }
+ // No clears are visible until commit. Abort restores every old page and edit.
+ function compact(posts,rows){
+   const pages=posts.transaction.objectStore('pages')
+   pages.clear();posts.clear()
+   let page=[],size=0,key=0
+   function flush(){pages.add(page,key++);page=[];size=0}
+   for(const r of rows){
+     size+=(r.cover?.length||0)+(r.caption?.length||0)
+     page.push(r)
+     if(page.length===256||size>=512000)flush()
+   }
+   if(page.length)flush()
+ }
+ const receipt=()=>run('readonly',(_,i)=>i.get('import-v2'))
+ async function importRows(rows,copy,receipt){
+   let plan,next
+   await run('readwrite',(posts,info,abort)=>readRows(posts,info,abort,(current,settings)=>{
+     plan=planImport(current,rows,Date.now()*1000,{restore:!!copy})
+     next=copy?mergeProfile(settings,copy):settings
+     if(copy)info.put(next,'profile')
+     if(receipt)info.put(receipt,'import-v2')
+     else info.delete('import-v2')
+     if(plan.added.length+plan.updated.length>=512)compact(posts,plan.rows)
+     else{
+       for(const r of plan.added)posts.add(r)
+       for(const r of plan.updated)posts.put(r)
+     }
+   }))
+   profile=next
    return plan
  }
- const put=(r,old)=>run('readwrite',s=>{
-   if(old&&old!==r.id){s.delete(old);s.add(r)}else s.put(r)
+ const put=(r,old)=>run('readwrite',(s,info)=>{
+   if(old&&old!==r.id){info.delete('import-v2');s.put({id:old,deleted:true});s.add(r)}else s.put(r)
  })
- const merge=(id,r)=>run('readwrite',s=>{s.put(r);s.delete(id)})
- return {open,importRows,put,merge}
+ const merge=(id,r)=>run('readwrite',(s,info)=>{info.delete('import-v2');s.put(r);s.put({id,deleted:true})})
+ return {open,importRows,put,merge,mutate,snapshot,refresh,receipt,profile:()=>profile}
 })()
 function pendingOrder(rows,now=Date.now()){
  return rows.flatMap((r,i)=>r.folder<0&&!r.checked&&!r.locked&&!(r.retryAt>now)?[i]:[])

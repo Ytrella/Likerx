@@ -4,8 +4,8 @@ function importBox(){
  '<p>Выбери ZIP из TikTok, JSON с лайками и избранным или отдельный TXT со списком лайков.</p>'+
  '<input aria-label="Выгрузка TikTok" type=file accept=".txt,.json,.zip,text/plain,application/json,application/zip,application/x-zip-compressed" onchange="readFile(this)">'+
  '<div id=result></div><button onclick="pasteBox()">Вставить ссылку или список</button>'+
- '<details><summary style="padding:14px 0">Резервная копия</summary><p class=muted>В копии сохранятся ссылки, подписи, папки и жанры. При восстановлении дополнятся отметки и пустые данные. Ручные правки сохранятся.</p>'+
- (demo?'':'<button class=action onclick="exportCopy()">Скачать копию</button>')+
+ '<details><summary style="padding:14px 0">Резервная копия</summary><p class=muted>Копия сохранит карточки, отметки, коллекции и прогресс. Храни JSON в безопасном месте. При восстановлении ручные правки сохранятся.</p>'+
+ (demo&&!state().lists.length&&!state().stars.length&&!state().done.length&&!state().follows.length&&state().topic===-1?'':'<button class=action onclick="exportCopy()">Скачать копию</button>')+
  '<label>Восстановить из Likerx JSON<input type=file accept=".json,application/json" onchange="readFile(this,true)"></label></details>'+
  '<p class=muted>Архив обрабатывается на устройстве. Библиотека хранится в этом браузере. Перед очисткой его данных скачай копию.</p>')
 }
@@ -30,16 +30,20 @@ function inspectLinks(){
  })
  previewRows($('#result'),rows,parseShared.stats)
 }
-function previewRows(out,rows,stats={},verify=false){
- const {added,updated}=planImport(demo?[]:records,rows)
+function previewRows(out,rows,stats={},verify=false,profile,fingerprint){
+ const {added,updated}=demo&&verify?{added:rows,updated:[]}:planImport(demo?[]:records,rows,0,{preview:true})
+ const profileChanged=profile&&JSON.stringify(state())!==JSON.stringify(mergeProfile(state(),profile))
  const incoming=added.concat(updated)
  const duplicates=rows.length-incoming.length+(stats.duplicates||0)
  out.innerHTML='<p>Новых · '+added.length+(updated.length?'<br>Дополнится · '+updated.length:'')+'<br>Повторов · '+duplicates+'<br>Пропущено ссылок · '+(stats.skipped||0)+'</p>'
- if(rows.some(r=>r.sources)){
-   const count=k=>rows.filter(r=>r.sources?.[k]!=null).length
-   out.insertAdjacentHTML('beforeend','<p>Лайки · '+count('like')+' · Избранное · '+count('favorite')+'</p>')
+ let likes=0,favorites=0
+ for(const r of rows){
+   if(r.sources?.like!=null)likes++
+   if(r.sources?.favorite!=null)favorites++
  }
- if(!incoming.length){
+ if(likes||favorites)out.insertAdjacentHTML('beforeend','<p>Лайки · '+likes+' · Избранное · '+favorites+'</p>')
+ if(profileChanged)out.insertAdjacentHTML('beforeend','<p>В копии коллекций · '+profile.lists.length+'. Закладки и прогресс будут объединены.</p>')
+ if(!incoming.length&&!profileChanged){
    out.insertAdjacentHTML('beforeend',rows.length?'<p>Уже есть в библиотеке.</p>':'<p>Нет ссылок на ролики TikTok.</p>');return
  }
  const row=incoming[0]
@@ -52,12 +56,13 @@ function previewRows(out,rows,stats={},verify=false){
    check.querySelector('input').onchange=e=>save.disabled=!e.target.checked
    out.append(check)
  }
- save.className='action active wide';save.textContent=updated.length?'Объединить с библиотекой':'Добавить в библиотеку'
+ save.className='action active wide';save.textContent=updated.length||profileChanged?'Объединить с библиотекой':'Добавить в библиотеку'
  save.onclick=async()=>{
    save.disabled=true
    try{
-     const result=await storage.importRows(rows)
-     records=result.rows;demo=false;$('#demo').hidden=true
+     const receipt=fingerprint?{fingerprint,likes,favorites,duplicates:rows.length+(stats.duplicates||0),skipped:stats.skipped||0}:null
+     const result=await storage.importRows(rows,profile,receipt)
+     records=result.rows;demo=!records.length;if(demo)records=samples();$('#demo').hidden=!demo
      const next=result.added
      dlg.close();go(next.length===1&&next[0].folder>=0?next[0].folder:next.some(r=>r.folder<0)?-1:-3)
      tip('Добавлено · '+next.length+' · дополнено · '+result.updated.length)
@@ -65,23 +70,53 @@ function previewRows(out,rows,stats={},verify=false){
  }
  out.append(save)
 }
+// Bound temporary hashing buffers on phones. A miss or unsupported WebCrypto
+// always falls back to the full parser. File name matters to TXT/ZIP parsing.
+async function fileFingerprint(file){
+ if(file.size<512000||file.size>32000000||!globalThis.crypto?.subtle)return
+ try{
+   const bytes=await new Blob([file.name,'\0',file]).arrayBuffer()
+   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).join('.')
+ }catch{return}
+}
 async function readFile(el,backup=false){
  const f=el.files[0],out=$('#result')
  if(!f)return
  dlg.querySelectorAll('input[type=file]').forEach(x=>x.disabled=true)
  out.textContent='Проверяю…'
  try{
-   if(backup&&f.size>80000000)throw Error('Копия больше 80 МБ.')
-   if(!backup&&/\.json$/i.test(f.name)&&f.size<=80000000)backup=/^\s*\{\s*"format"\s*:\s*"likerx:1"/.test(await f.slice(0,128).text())
-   const data=backup?parseBackup(await f.text()):await readLikesFile(f,{personal:true})
-   if(out.isConnected)previewRows(out,data,backup?{}:readLikesFile.stats,!backup)
+   if(backup&&f.size>backupLimit)throw Error('Копия больше 80 МБ.')
+   if(!backup&&/\.json$/i.test(f.name)&&f.size<=backupLimit)backup=/^\s*\{\s*"format"\s*:\s*"likerx:[12]"/.test(await f.slice(0,128).text())
+   const fingerprint=backup?null:await fileFingerprint(f)
+   if(fingerprint&&!demo){
+     const last=await storage.receipt()
+     if(last?.fingerprint===fingerprint){
+       out.innerHTML='<p>Новых · 0<br>Повторов · '+last.duplicates+'<br>Пропущено ссылок · '+last.skipped+'</p><p>Лайки · '+last.likes+' · Избранное · '+last.favorites+'</p><p>Уже есть в библиотеке.</p>'
+       return
+     }
+   }
+   const data=backup?parseLibraryCopy(await f.text()):{rows:await readLikesFile(f,{personal:true})}
+   if(out.isConnected)previewRows(out,data.rows,backup?{}:readLikesFile.stats,!backup,data.profile,fingerprint)
  }catch(e){out.textContent=backup?'Не удалось прочитать копию Likerx. Выбери JSON, сохранённый из приложения.':e.message}
  finally{if(out.isConnected){dlg.querySelectorAll('input[type=file]').forEach(x=>x.disabled=false);el.value=''}}
 }
-function exportCopy(){
- if(demo)return
- const url=URL.createObjectURL(new Blob([JSON.stringify({format:'likerx:1',rows:records})],{type:'application/json'}))
- const a=document.createElement('a');a.href=url;a.download='Likerx-'+new Date().toISOString().slice(0,10)+'.json'
+const backupLimit=80000000
+async function exportCopy(){
+ try{
+   const {rows,...header}=await storage.snapshot()
+   const parts=[JSON.stringify(header).slice(0,-1)+',"rows":[']
+   for(let i=0;i<rows.length;i+=1000){
+     if(i)parts.push(',')
+     parts.push(JSON.stringify(rows.slice(i,i+1000)).slice(1,-1))
+   }
+   const blob=new Blob([...parts,']}'],{type:'application/json'})
+   if(blob.size>backupLimit||rows.length>150000)throw Error('Копия превышает 80 МБ или 150 000 карточек')
+   await saveBackup(blob,'Likerx-'+new Date().toISOString().slice(0,10)+'.json')
+ }catch(e){alert('Не удалось сохранить копию. '+e.message)}
+}
+function saveBackup(blob,name){
+ const url=URL.createObjectURL(blob)
+ const a=document.createElement('a');a.href=url;a.download=name
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 function sortBox(only){
@@ -172,7 +207,7 @@ async function boot(){
 boot()
 async function checkSession(){
  if(!loaded)return
- try{if(scope===await currentScope())return}catch{}
+ try{if(scope===await currentScope()){await storage.refresh();return}}catch{}
  location.reload()
 }
 addEventListener('pageshow',e=>{if(e.persisted)checkSession()})

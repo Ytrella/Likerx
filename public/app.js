@@ -41,22 +41,22 @@ function libraryView(){
  let queue=0
  for(const r of records){if(r.folder<0)queue++;else counts[r.folder]++}
  const extras=cats.map((_,i)=>i).filter(i=>i>5&&counts[i])
- const list=home?[]:selectRows(records,page,term,genre,stage)
+ const {items:list,total}=home?{items:[],total:0}:selectRows(records,page,term,genre,stage,limit,true)
  const name=home?'Мои папки':cats[page]||(term?'Результаты':page===-1?'Сортировка':'Библиотека')
- $('#title').innerHTML=(page>=0?'<button aria-label="Назад" onclick="go(-2)">'+icon(5)+'</button>':'')+'<h2>'+name+'</h2><span>'+String(home?6+extras.length:list.length).padStart(2,'0')+'</span><button aria-label="Поиск" onclick="search()">'+icon(q.hidden?3:4)+'</button>'
+ $('#title').innerHTML=(page>=0?'<button aria-label="Назад" onclick="go(-2)">'+icon(5)+'</button>':'')+'<h2>'+name+'</h2><span>'+String(home?6+extras.length:total).padStart(2,'0')+'</span><button aria-label="Поиск" onclick="search()">'+icon(q.hidden?3:4)+'</button>'
  if(home){
   main.innerHTML='<div class=grid>'+cats.slice(0,6).map((c,i)=>'<button class=tile onclick="go('+i+')">'+art(i)+'<footer><b>'+c+'</b><small>'+String(counts[i]).padStart(2,'0')+'</small></footer></button>').join('')+'</div>'+
     (extras.length?'<div class="morecats">'+extras.map(i=>'<button class="item" onclick="go('+i+')">'+cats[i]+'<small>'+counts[i]+'</small></button>').join('')+'</div>':'')
  }else{
    const showSort=page===-1&&!term&&queue&&!demo
    let html=page===0?filters():showSort?'<button class="action" onclick="sortBox()">Разобрать по подписям</button>':page===-1&&!term&&queue?'<p>Нажми на ролик и выбери одну папку.</p>':''
-   html+=list.slice(0,limit).map(({i,j,title})=>{
+   html+=list.map(({i,j,title})=>{
     const r=records[i]
     const sub=page<0?[cats[r.folder]||'Выбрать папку',sourceName(r),r.author?'@'+r.author:'',r.date].filter(Boolean).join(' · '):''
     return '<button class=item onclick="edit('+i+','+j+')">'+cover(i)+'<span>'+esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'+icon(6)+'</button>'
    }).join('')
    if(!list.length)html+=(term||genre||stage)?'<p>Совпадений нет.</p><button class=action onclick="resetFilters()">Сбросить фильтры</button>':'<p>'+(page===-1?'Все ролики разобраны ✓':'Папка пуста')+'</p>'
-   if(list.length>limit)html+='<button style="padding:18px" onclick="limit+=60;render()">Показать ещё ↓</button>'
+   if(total>limit)html+='<button style="padding:18px" onclick="limit+=60;render()">Показать ещё ↓</button>'
    main.innerHTML=html
  }
 }

@@ -135,6 +135,54 @@ try{
  await p.reload();await p.waitForFunction(()=>loaded)
  await count(11);await checkSaved()
  console.log('PASS rollback after transaction abort')
+ const recovered=await p.evaluate(async()=>{
+    // Create a throwaway v1 database with a collection in localStorage.
+    scope=':v1-test'
+    const short=parseShared('https://vt.tiktok.com/AbC123/')[0]
+    const before={...short,folder:1,locked:true,title:'original',added:3}
+    localStorage.setItem('studio1'+scope,JSON.stringify({...emptyProfile(),lists:[{name:'a',ids:[],sources:[short.id]}]}))
+    await new Promise((ok,fail)=>{
+      const req=indexedDB.open('Likerx'+scope,1)
+      req.onupgradeneeded=()=>{
+        req.result.createObjectStore('posts',{keyPath:'id'}).add(before)
+        req.result.createObjectStore('info').put(true,'migrated')
+      }
+      req.onsuccess=()=>{req.result.close();ok()}
+      req.onerror=()=>fail(req.error)
+    })
+    let original=await storage.open()
+    if(original[0].title!=='original'||state().lists[0].sources[0]!==short.id)return 'upgrade'
+    const batch=start=>Array.from({length:1024},(_,i)=>{
+      const id=String(7000000000000000000n+BigInt(i+start))
+      return {id,url:'https://www.tiktok.com/share/video/'+id+'/',folder:-1,sources:{like:''},date:''}
+    })
+    const initial=batch(0)
+    await storage.importRows(initial)
+    // Resolve a short link, then check it cannot reappear from a packed page.
+    const combined=mergeShort(initial[0],before)
+    await storage.merge(short.id,combined)
+    await storage.put({...initial[1],locked:true,folder:3,added:4},initial[1].id)
+    const first=await storage.snapshot()
+    if(first.rows.length!==1024||first.rows.some(r=>r.id===short.id))return 'stale short link'
+    const add=IDBObjectStore.prototype.add
+    let aborted=false
+    IDBObjectStore.prototype.add=function(...args){
+      if(this.name==='pages'&&args[1]===1)this.transaction.abort()
+      return add.apply(this,args)
+    }
+    try{await storage.importRows(batch(2000),{...emptyProfile(),stars:[2]})}
+    catch{aborted=true}finally{IDBObjectStore.prototype.add=add}
+    if(!aborted||JSON.stringify(await storage.snapshot())!==JSON.stringify(first))return 'rollback'
+    await storage.importRows(batch(2000))
+    const b=await storage.snapshot()
+    if(b.rows.length!==2048||!b.rows.some(r=>r.id===initial[1].id&&r.locked&&r.folder===3))return 'compaction'
+    const parsed=parseLibraryCopy(JSON.stringify(b))
+    const next=await storage.importRows(parsed.rows,parsed.profile)
+    if(next.added.length||next.updated.length||state().lists.length!==1)return 'repeat'
+    return 'ok'
+ })
+ assert.equal(recovered,'ok')
+ console.log('PASS v1 upgrade, legacy collection, aliases, edits, failed + successful compaction, repeat')
  assert.equal(errors,0)
  assert.equal(blocked,0)
  console.log('PASS no page errors, no external or lookup requests')
