@@ -21,7 +21,7 @@
  let dirty=false,alarm,running,queued=false,manual=false,summary='',opening=true
  const core=LikerxConnect.create({transaction:storage.connect,library:LikerxBridge.bridge(storage.connect),
    afterCommit(){dirty=true}})
- // The only currently shipped provider is the opted-in document.
+ // Android grants access to a single file or a dedicated export folder.
  LikerxBridge.install(core,{document:source})
  const local=core.get('document')
  const labels={disconnected:'Источник не подключён',pending:'Очередь сохранена',ready:'Проверка завершена',

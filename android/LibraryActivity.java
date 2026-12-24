@@ -12,18 +12,20 @@ import java.util.*;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 
-// Isolated, app-owned resources only. No INTERNET or filesystem permissions.
+// Local shell blocks network loads. Remote media never receives its JavaScript interfaces.
 public final class LibraryActivity extends Activity {
   private static final String HOME="https://appassets.androidplatform.net";
   private static final int OPEN=1,SAVE=2;
   private WebView web;
   private DocumentSource source;
+  private Publication media;
   private ValueCallback<Uri[]> chooser;
   private final BackupWriter writer=new BackupWriter();
   private boolean choosing;
   @Override public void onCreate(Bundle b){
     super.onCreate(b);
     source=new DocumentSource(this);
+    media=new Publication(this);
     web=new WebView(this);
     web.setBackgroundColor(0xff090a0d);
     setContentView(web);
@@ -38,6 +40,7 @@ public final class LibraryActivity extends Activity {
     CookieManager.getInstance().setAcceptCookie(false);
     web.addJavascriptInterface(writer,"LocalWriter");
     web.addJavascriptInterface(source,"LocalSource");
+    web.addJavascriptInterface(media,"Publication");
     web.setWebChromeClient(new WebChromeClient(){
       @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams params){
         if(chooser!=null)chooser.onReceiveValue(null);
@@ -54,6 +57,7 @@ public final class LibraryActivity extends Activity {
         if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&req.getUrl().toString().startsWith(HOME+"/connect/")&&
             req.getUrl().getPath().matches("/connect/(document|inbox(/[0-9a-f]{64})?)"))
           return source.document(req.getUrl().getPath());
+        if(!req.isForMainFrame()&&"GET".equals(req.getMethod())&&req.getUrl().toString().startsWith(HOME+"/public/")&&req.getUrl().getPath().matches("/public/[0-9]{5,24}"))return media.lookup(req.getUrl().getLastPathSegment());
         return serve(req.getUrl());
       }
       @Override public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail detail){
@@ -71,7 +75,7 @@ public final class LibraryActivity extends Activity {
         return true;
       }
       @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest req){
-        if(req.isForMainFrame())toast("В этой сборке доступна локальная библиотека");
+        if(req.isForMainFrame())media.external(req.getUrl().toString());
         return true;
       }
     });
@@ -88,6 +92,7 @@ public final class LibraryActivity extends Activity {
     super.onActivityResult(request,result,data);
     Uri uri=result==RESULT_OK&&data!=null?data.getData():null;
     if(uri!=null&&!"content".equals(uri.getScheme()))uri=null;
+    if(request==Publication.VIDEO){media.selected(uri);return;}
     if(request==DocumentSource.PICK){
       source.selected(uri);
     }else if(request==OPEN&&chooser!=null){
@@ -169,6 +174,7 @@ public final class LibraryActivity extends Activity {
   @Override protected void onPause(){source.pause();if(web!=null)web.onPause();super.onPause();}
   @Override protected void onResume(){super.onResume();source.check();if(web!=null)web.onResume();}
   @Override protected void onDestroy(){
+    media.close();
     if(chooser!=null)chooser.onReceiveValue(null);
     writer.finish();
     if(web!=null){

@@ -28,6 +28,8 @@ let body=archive?readFileSync(archive):Buffer.from(JSON.stringify({
  'Like List':Array.from({length:2050},(_,i)=>link(i)),'Favorite Videos':[link(2050)]
 }))
 const files=new Map()
+const upgrade=args.indexOf('--upgrade')
+const cardDir=upgrade>=0?args[upgrade+2]:null
 let ctx,reads=0,errors=0,outside=0
 async function open(epoch){
  ctx=await chromium.launchPersistentContext(profile,{executablePath:process.env.CHROMIUM||undefined,
@@ -40,6 +42,8 @@ async function open(epoch){
    const now=Date.now
    window.delta=0
    Date.now=()=>now()+window.delta
+   window.calls=[]
+   window.Publication={external:url=>calls.push(['open',url]),play:(id,online)=>calls.push(['play',id,online]),choose:id=>calls.push(['pick',id])}
    window.epoch=epoch
    window.LocalSource={folder:()=>folder,grant:()=>window.epoch,manage:()=>{window.menuSeen=true}}
    window.chunks=[]
@@ -49,6 +53,13 @@ async function open(epoch){
  await ctx.route('**/*',route=>{
    const u=new URL(route.request().url()),f=u.pathname.slice(1)||'index.html'
    if(u.origin!==root){outside++;return route.abort()}
+   if(cardDir&&f.startsWith('public/')){
+     const source=['card','card2'].map(n=>JSON.parse(readFileSync(join(cardDir,n)))).find(x=>x.id===f.split('/')[1])
+     if(!source)return route.fulfill({json:{error:'HTTP 404'}})
+     source.cover='data:image/jpeg;base64,'+readFileSync(join(cardDir,'cover')).toString('base64')
+     if(source.caption)delete source.cover
+     return route.fulfill({json:source})
+   }
    if(f==='auth/status')return route.fulfill({json:{account:null,ready:false}})
    if(f==='connect/inbox')return route.fulfill({json:[...files.keys()]})
    if(f.startsWith('connect/inbox/')){
@@ -114,8 +125,44 @@ async function folderTest(){
  assert.equal(outside+errors,0)
  console.log({counts,stable:true,reopen:true,duplicateSkipped:true,increment:1,revoked:true,errors,outside})
 }
+async function upgradeTest(){
+ const current=new Map(assets),old=args[upgrade+1]
+ assets.clear()
+ for(const path of execFileSync('unzip',['-Z1',old],{encoding:'utf8'}).split('\n').filter(x=>x.startsWith('assets/')))
+   assets.set(path.slice(7),execFileSync('unzip',['-p',old,path]))
+ let p=await open(123)
+ await finished(p)
+ await p.evaluate(async()=>{
+   await updateRow(0,{...records[0],folder:4,title:'Manual',locked:true})
+   await change(s=>{s.topic=1;s.lists.push({name:'A',ids:[],sources:[records[0].id]})})
+ })
+ await ctx.close();ctx=null
+ assets.clear();for(const [k,v] of current)assets.set(k,v)
+ p=await open(123)
+ await finished(p)
+ assert.ok(await p.evaluate(()=>records.length===2475&&state().topic===1&&state().lists[0].sources[0]===records[0].id&&records[0].locked))
+ for(const name of ['home','feed','learn','profile','library'])await p.evaluate(name=>route(name),name)
+ await p.evaluate(()=>libTab(3))
+ assert.equal(await p.locator('main .item').count(),26)
+ await p.locator('main .item').first().click()
+ const button=name=>p.locator('dialog').getByRole('button',{name,exact:true})
+ await button('Смотреть').click()
+ await button('В TikTok').click()
+ await button('Мой файл').click()
+ assert.ok(await p.evaluate(()=>calls.length===3&&calls[0][1]===records[0].id&&calls[1][1]===records[0].url&&calls[2][1]===records[0].id))
+ await button('Данные из TikTok').click()
+ await p.waitForFunction(()=>records[0].author&&records[0].cover)
+ await p.evaluate(()=>edit(1))
+ await button('Данные из TikTok').click()
+ await p.waitForFunction(()=>records[1].caption?.length>0)
+ await p.reload();await p.waitForFunction(()=>loaded)
+ assert.ok(await p.evaluate(()=>records[1].caption.length>0&&records[0].folder===4&&records[0].title==='Manual'&&records[0].cover.startsWith('data:image')&&state().lists.length===1))
+ assert.equal(errors+outside,0)
+ console.log('PASS 0.4 -> 0.5 real ZIP, 2475 rows, 26 favorites, 5 routes, controls, 2 metadata responses, persisted edits/profile')
+}
 try{
- if(folder)await folderTest()
+ if(upgrade>=0)await upgradeTest()
+ else if(folder)await folderTest()
  else{
  let p=await open(0)
  assert.equal(reads,0)
