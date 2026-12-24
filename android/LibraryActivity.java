@@ -19,6 +19,7 @@ public final class LibraryActivity extends Activity {
   private WebView web;
   private DocumentSource source;
   private Publication media;
+  private ShareQueue shares;
   private ValueCallback<Uri[]> chooser;
   private final BackupWriter writer=new BackupWriter();
   private boolean choosing;
@@ -38,6 +39,8 @@ public final class LibraryActivity extends Activity {
     s.setAllowFileAccess(false);s.setBlockNetworkLoads(true);
     s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
     CookieManager.getInstance().setAcceptCookie(false);
+    shares=new ShareQueue(this);
+    web.addJavascriptInterface(shares,"LocalShares");
     web.addJavascriptInterface(writer,"LocalWriter");
     web.addJavascriptInterface(source,"LocalSource");
     web.addJavascriptInterface(media,"Publication");
@@ -83,6 +86,12 @@ public final class LibraryActivity extends Activity {
   void deliver(int ticket,String json){
     runOnUiThread(()->{
       if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxAnswer&&window.lxAnswer("+ticket+","+org.json.JSONObject.quote(json)+")",null);
+    });
+  }
+  void resolved(String shortId,String dest,long retry){
+    runOnUiThread(()->{
+      if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxResolved&&window.lxResolved("+
+        org.json.JSONObject.quote(shortId)+","+org.json.JSONObject.quote(dest)+","+retry+")",null);
     });
   }
   void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
@@ -176,15 +185,20 @@ public final class LibraryActivity extends Activity {
     web.evaluateJavascript("window.localBack && localBack()",v->{if(!"true".equals(v))moveTaskToBack(true);});
   }
   @Override protected void onPause(){source.pause();if(web!=null)web.onPause();super.onPause();}
-  @Override protected void onResume(){super.onResume();source.check();if(web!=null)web.onResume();}
+  @Override protected void onResume(){super.onResume();source.check();if(web!=null){
+      web.onResume();
+      web.evaluateJavascript("window.lxShares&&window.lxShares()",null);
+    }}
   @Override protected void onDestroy(){
     media.shutdown();
     if(chooser!=null)chooser.onReceiveValue(null);
     writer.finish();
     if(web!=null){
       web.removeJavascriptInterface("LocalWriter");web.removeJavascriptInterface("LocalSource");
+      web.removeJavascriptInterface("LocalShares");
       web.destroy();web=null;
     }
+    shares.close();
     super.onDestroy();
   }
 }

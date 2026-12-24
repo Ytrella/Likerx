@@ -10,7 +10,8 @@ import {join} from 'node:path'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const [apk,...args]=process.argv.slice(2)
 const pilot=args[0]==='--pilot'?args[1]:null
-const folder=args.includes('--folder'),archive=pilot?null:args.find(x=>x!=='--folder')
+const share=args[0]==='--share'
+const folder=args.includes('--folder'),archive=pilot||share?null:args.find(x=>x!=='--folder')
 const root='https://appassets.androidplatform.net'
 const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
 const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:8000000})
@@ -31,7 +32,7 @@ assert.ok(![...assets.keys()].some(p=>/\.json$|\.zip$|fixture|benchmark|\.p12$|t
 const dex=zip('classes.dex')
 for(const name of ['Lapp/likerx/local/LibraryActivity;','Lapp/likerx/local/DocumentSource;','Lapp/likerx/local/GrantStore;','onRenderProcessGone','AndroidKeyStore'])assert.ok(dex.includes(name))
 const link=n=>'https://www.tiktok.com/share/video/'+(7000000000000000000n+BigInt(n))+'/'
-let body=pilot?Buffer.alloc(0):archive?readFileSync(archive):Buffer.from(JSON.stringify({
+let body=pilot||share?Buffer.alloc(0):archive?readFileSync(archive):Buffer.from(JSON.stringify({
  'Like List':Array.from({length:2050},(_,i)=>link(i)),'Favorite Videos':[link(2050)]
 }))
 const files=new Map()
@@ -176,7 +177,64 @@ async function upgradeTest(){
  console.log('PASS upgrade with offline bridge real ZIP, 2475 rows, 26 favorites, 5 routes, controls, 2 metadata responses, persisted edits/profile')
 }
 try{
- if(pilot){
+ if(share){
+   assert.ok(assets.get('share.js').equals(readFileSync('android/share.js')))
+   for(const cls of ['ShareQueue','ShareActivity','LinkKey'])assert.ok(dex.includes('Lapp/likerx/local/'+cls+';'))
+   const current=new Map(assets)
+   assets.clear()
+   for(const path of execFileSync('unzip',['-Z1',args[1]],{encoding:'utf8'}).split('\n').filter(x=>x.startsWith('assets/')))
+     assets.set(path.slice(7),execFileSync('unzip',['-p',args[1],path]))
+   const first=await open(0)
+   await first.evaluate(async raw=>{
+     const rows=parseBackup(raw)
+     rows[0].locked=true
+     rows[0].folder=4
+     await storage.importRows(rows)
+     await change(s=>s.lists.push({name:'QA',ids:[],sources:[rows[0].id]}))
+   },readFileSync(args[2],'utf8'))
+   await ctx.close();ctx=null
+   assets.clear();for(const [k,v] of current)assets.set(k,v)
+   const p=await open(0)
+   await p.evaluate(async()=>{
+     const before=await storage.snapshot()
+     const r=before.rows[0]
+     const q=[['1',r.url,Date.now()],['2','https://vm.tiktok.com/AbC123/',Date.now()]]
+     sessionStorage.setItem('inbox',JSON.stringify(q))
+     sessionStorage.setItem('previous',JSON.stringify({id:r.id,count:before.count,sources:r.sources}))
+   })
+   await p.addInitScript(()=>{
+     window.LocalShares={peek:()=>sessionStorage.inbox,ack:ids=>{
+       window.received=JSON.parse(ids)
+       if(!sessionStorage.replay)return false
+       sessionStorage.inbox='[]';return true
+     }}
+     window.addEventListener('DOMContentLoaded',()=>{
+       Publication.resolveShare=url=>{window.pendingShare='short:'+url}
+     })
+   })
+   await p.reload()
+   await p.waitForFunction(()=>window.received?.length===2)
+   assert.ok(await p.evaluate(async()=>{sessionStorage.replay='1';return (await storage.snapshot()).count===JSON.parse(sessionStorage.previous).count+1}))
+   await p.reload()
+   await p.waitForFunction(()=>window.pendingShare&&sessionStorage.inbox==='[]')
+   await p.evaluate(async()=>{
+     const {id}=JSON.parse(sessionStorage.previous)
+     await change(s=>s.lists.push({name:'Alias',ids:[],sources:[pendingShare]}))
+     await lxResolved(pendingShare,records.find(r=>r.id===id).url,0)
+   })
+   await p.reload()
+   await p.waitForFunction(()=>loaded)
+   const ok=await p.evaluate(async()=>{
+     const {id,count,sources}=JSON.parse(sessionStorage.previous)
+     const copy=parseLibraryCopy(JSON.stringify(await storage.snapshot()))
+     const r=copy.rows.find(row=>row.id===id)
+     return copy.rows.length===count&&r.locked&&r.folder===4&&r.sources.share&&
+       Object.entries(sources||{}).every(([k,v])=>r.sources[k]===v)&&
+       copy.profile.lists.some(l=>l.sources.includes(id))&&copy.profile.lists.some(l=>l.sources.includes(r.aliases[0]))
+   })
+   assert.equal(ok,true);assert.equal(errors+outside,0)
+   console.log('PASS offline 0.6 -> 0.7, interrupted ACK, replay, alias merge, sources, locked folder, collections and backup')
+ }else if(pilot){
    const read=name=>JSON.parse(readFileSync(join(pilot,name)))
    const p=await open(0)
    await p.evaluate(async ({rows,data})=>{

@@ -21,7 +21,7 @@ function titleOf(r){
 const indexedText=new WeakMap()
 const plainLabels=['tiktok ·','tiktok · лайк','tiktok · избранное','tiktok · лайк избранное']
 function matchesRow(r,words){
- if(r.folder===-1&&!r.caption&&!r.author&&!r.title&&!r.id.startsWith('short:')){
+ if(r.folder===-1&&r.sources?.share==null&&!r.caption&&!r.author&&!r.title&&!r.id.startsWith('short:')){
    const tags=plainLabels[(r.sources?.like!=null?1:0)+(r.sources?.favorite!=null?2:0)]
    for(const w of words)if(!tags.includes(w)&&!r.id.includes(w)&&!r.date?.includes(w))return false
    return true
@@ -83,7 +83,7 @@ function coverUrl(value){
  return ''
 }
 function sourceName(r){
- return [r.sources?.like!=null?'Лайк':'',r.sources?.favorite!=null?'Избранное':''].filter(Boolean).join(' · ')
+ return [r.sources?.like!=null?'Лайк':'',r.sources?.favorite!=null?'Избранное':'',r.sources?.share!=null?'Поделиться':''].filter(Boolean).join(' · ')
 }
 function cleanRecord(raw){
  if(!raw||typeof raw.url!=='string')return null
@@ -94,7 +94,7 @@ function cleanRecord(raw){
    title:chars(raw.title),locked:raw.locked===true,checked:raw.checked===true,added:Number.isSafeInteger(raw.added)?raw.added:0}
  for(const k of ['retryAt','failures'])if(Number.isSafeInteger(raw[k])&&raw[k]>=0)r[k]=raw[k]
  if(typeof raw.available==='boolean')r.available=raw.available
- if(raw.sources)r.sources=Object.fromEntries(['like','favorite'].filter(k=>typeof raw.sources[k]==='string').map(k=>[k,chars(raw.sources[k],20)]))
+ if(raw.sources)r.sources=Object.fromEntries(['like','favorite','share'].filter(k=>typeof raw.sources[k]==='string').map(k=>[k,chars(raw.sources[k],20)]))
  const cover=coverUrl(raw.cover)
  if(cover){
    r.cover=cover
@@ -169,7 +169,7 @@ function uniqueRows(rows,existing){
 // In v10 an empty date still denotes membership. Only a missing key means absent.
 function enrichImport(old,incoming){
  let next=old
- for(const name of ['like','favorite']){
+ for(const name of ['like','favorite','share']){
    const date=incoming.sources?.[name],known=old.sources?.[name]
    if(typeof date==='string'&&(known==null||(!known&&date))){
      next={...next,sources:{...next.sources,[name]:date}}
@@ -390,7 +390,7 @@ const storage=(()=>{
        try{
          const latest=read.result
          if(latest?.deleted)throw Error('Record changed')
-         if(latest?._cx){
+         if(latest?._cx||latest?.sources?.share!=null){
            const edits=Object.fromEntries(Object.entries(r).filter(([k,v])=>k!=='_cx'&&v!==base[k]))
            r={...latest,...edits}
          }

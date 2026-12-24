@@ -15,7 +15,6 @@ import android.util.Base64;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import org.json.JSONObject;
 
 public final class Publication {
@@ -188,6 +187,38 @@ public final class Publication {
   void shutdown(){worker.shutdownNow();close();}
   @JavascriptInterface public void inspect(String id,int ticket){
     if(valid(id)&&!worker.isShutdown())worker.execute(()->host.deliver(ticket,lookup(id)));
+  }
+  // Resolve only explicit TikTok redirects. Never load the target page or forward tracking data.
+  @JavascriptInterface public void resolveShare(String url){
+    LinkKey start=LinkKey.parse(url);
+    if(start==null||start.postId!=null||!url.equals(start.url)||worker.isShutdown())return;
+    worker.execute(()->{
+      long now=System.currentTimeMillis(),next=limits.getLong("next",0);
+      if(now<next){host.resolved(start.key,"",next);return;}
+      limits.edit().putLong("next",now+15000).apply();
+      LinkKey item=start;
+      try{
+        for(int hop=0;hop<3;hop++){
+          URI base=URI.create(item.url);
+          HttpURLConnection c=(HttpURLConnection)base.toURL().openConnection();
+          try{
+            c.setInstanceFollowRedirects(false);c.setConnectTimeout(4000);c.setReadTimeout(5000);
+            int code=c.getResponseCode();
+            if(code==403||code==429||code==401){
+              limits.edit().putLong("next",System.currentTimeMillis()+900000).apply();break;
+            }
+            if(code!=301&&code!=302&&code!=303&&code!=307&&code!=308)break;
+            URI target=base.resolve(c.getHeaderField("Location"));
+            if(!"https".equalsIgnoreCase(target.getScheme()))break;
+            LinkKey dest=LinkKey.parse(target.toString());
+            if(dest==null||dest.key.equals(item.key))break;
+            if(dest.postId!=null){host.resolved(start.key,dest.url,0);return;}
+            item=dest;
+          }finally{c.disconnect();}
+        }
+      }catch(Exception ignored){/* Keep the short link for a later retry. */}
+      host.resolved(start.key,"",System.currentTimeMillis()+3600000);
+    });
   }
   private String lookup(String id){
     JSONObject answer=new JSONObject();
