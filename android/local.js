@@ -105,3 +105,23 @@ function localBack(){
  }
  chooseSet=i=>{dlg.close();seeSet(i);tip('Добавляй публикации в коллекцию через их карточки')}
 })()
+
+// Add only an Android action to the existing import dialog. No URI crosses the bridge.
+;(()=>{
+ if(!window.LocalVideos)return
+ const original=importBox
+ importBox=()=>{
+   original()
+   const result=dlg.querySelector('#result')
+   if(!loaded||!result)return
+   const button=document.createElement('button')
+   button.className='action'
+   button.textContent='Папка MP4 · по ID в имени'
+   button.onclick=()=>{
+     const ids=records.filter(r=>/^[0-9]{5,24}$/.test(r.id)).map(r=>r.id)
+     dlg.close()
+     LocalVideos.choose(ids.join('\n'))
+   }
+   result.before(button)
+ }
+})()

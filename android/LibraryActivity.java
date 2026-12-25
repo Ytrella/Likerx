@@ -19,6 +19,7 @@ public final class LibraryActivity extends Activity {
   private WebView web;
   private DocumentSource source;
   private Publication media;
+  private VideoFolder videos;
   private ShareQueue shares;
   private ValueCallback<Uri[]> chooser;
   private final BackupWriter writer=new BackupWriter();
@@ -27,6 +28,7 @@ public final class LibraryActivity extends Activity {
     super.onCreate(b);
     source=new DocumentSource(this);
     media=new Publication(this);
+    videos=new VideoFolder(this);
     web=new WebView(this);
     web.setBackgroundColor(0xff090a0d);
     setContentView(web);
@@ -43,6 +45,7 @@ public final class LibraryActivity extends Activity {
     web.addJavascriptInterface(shares,"LocalShares");
     web.addJavascriptInterface(writer,"LocalWriter");
     web.addJavascriptInterface(source,"LocalSource");
+    web.addJavascriptInterface(videos,"LocalVideos");
     web.addJavascriptInterface(media,"Publication");
     web.setWebChromeClient(new WebChromeClient(){
       @Override public boolean onShowFileChooser(WebView w,ValueCallback<Uri[]> callback,FileChooserParams params){
@@ -105,6 +108,7 @@ public final class LibraryActivity extends Activity {
     super.onActivityResult(request,result,data);
     Uri uri=result==RESULT_OK&&data!=null?data.getData():null;
     if(uri!=null&&!"content".equals(uri.getScheme()))uri=null;
+    if(request==VideoFolder.PICK){videos.selected(uri);return;}
     if(request==Publication.VIDEO){media.selected(uri);return;}
     if(request==DocumentSource.PICK){
       source.selected(uri);
@@ -190,12 +194,14 @@ public final class LibraryActivity extends Activity {
       web.evaluateJavascript("window.lxShares&&window.lxShares()",null);
     }}
   @Override protected void onDestroy(){
+    videos.close();
     media.shutdown();
     if(chooser!=null)chooser.onReceiveValue(null);
     writer.finish();
     if(web!=null){
       web.removeJavascriptInterface("LocalWriter");web.removeJavascriptInterface("LocalSource");
       web.removeJavascriptInterface("LocalShares");
+      web.removeJavascriptInterface("LocalVideos");
       web.destroy();web=null;
     }
     shares.close();

@@ -50,7 +50,12 @@ final class DocumentSource {
     return false;
   }
   private void release(Uri uri){
-    if(uri!=null)try{host.getContentResolver().releasePersistableUriPermission(uri,READ);}catch(RuntimeException ignored){}
+    if(uri==null)return;
+    try{
+      // The same persisted tree permission may also back offline videos.
+      if(DocumentsContract.isTreeUri(uri)&&store.has("tree_"+Inbox.fingerprint(uri.toString())))return;
+      host.getContentResolver().releasePersistableUriPermission(uri,READ);
+    }catch(Exception ignored){}
   }
   private synchronized void clear(){
     pause();

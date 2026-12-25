@@ -10,7 +10,8 @@ import {join} from 'node:path'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const [apk,...args]=process.argv.slice(2)
 const pilot=args[0]==='--pilot'?args[1]:null
-const share=args[0]==='--share'
+const mp4=args[0]==='--mp4'
+const share=args[0]==='--share'||mp4
 const folder=args.includes('--folder'),archive=pilot||share?null:args.find(x=>x!=='--folder')
 const root='https://appassets.androidplatform.net'
 const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
@@ -51,6 +52,7 @@ async function open(epoch){
    window.delta=0
    Date.now=()=>now()+window.delta
    window.calls=[]
+   window.LocalVideos={choose:ids=>{window.videoIds=ids.split('\n')}}
    window.Publication={external:url=>calls.push(['open',url]),play:(id,online)=>calls.push(['play',id,online]),choose:id=>calls.push(['pick',id])}
    window.epoch=epoch
    window.LocalSource={folder:()=>folder,grant:()=>window.epoch,manage:()=>{window.menuSeen=true}}
@@ -195,6 +197,25 @@ try{
    await ctx.close();ctx=null
    assets.clear();for(const [k,v] of current)assets.set(k,v)
    const p=await open(0)
+   if(mp4){
+     assert.ok(assets.get('local.js').equals(readFileSync('android/local.js')))
+     for(const cls of ['VideoFolder','Mp4Batch'])assert.ok(dex.includes('Lapp/likerx/local/'+cls+';'))
+     await p.evaluate(async()=>{window.initial=JSON.stringify(await storage.snapshot())})
+     await p.locator('header .import').click()
+     await p.getByRole('button',{name:/Папка MP4/}).click()
+     const result=await p.evaluate(async()=>{
+       const copy=await storage.snapshot()
+       const ids=copy.rows.filter(r=>/^[0-9]{5,24}$/.test(r.id)).map(r=>r.id)
+       return [ids.length,new Set(videoIds).size,ids.every(id=>videoIds.includes(id)),initial===JSON.stringify(copy),
+         copy.rows[0].folder===4&&copy.rows[0].locked&&copy.profile.lists[0].sources.includes(copy.rows[0].id)]
+     })
+     assert.deepEqual(result,[2475,2475,true,true,true])
+     await p.evaluate(()=>edit(0))
+     await p.getByRole('button',{name:'Смотреть',exact:true}).click()
+     assert.ok(await p.evaluate(()=>calls[0][0]==='play'&&calls[0][1]===records[0].id&&!calls[0][2]))
+     assert.equal(errors+outside,0)
+     console.log('PASS APK upgrade, library unchanged, ID bridge and local play dispatch',result)
+   }else{
    await p.evaluate(async()=>{
      const before=await storage.snapshot()
      const r=before.rows[0]
@@ -234,6 +255,7 @@ try{
    })
    assert.equal(ok,true);assert.equal(errors+outside,0)
    console.log('PASS offline 0.6 -> 0.7, interrupted ACK, replay, alias merge, sources, locked folder, collections and backup')
+   }
  }else if(pilot){
    const read=name=>JSON.parse(readFileSync(join(pilot,name)))
    const p=await open(0)

@@ -22,7 +22,7 @@ final class GrantStore {
   private final SharedPreferences prefs;
   GrantStore(Context context){prefs=context.getSharedPreferences("connect",Context.MODE_PRIVATE);}
   private static byte[] identity(String slot){
-    if(!slot.matches("[a-z][a-z0-9_-]{0,47}"))throw new IllegalArgumentException();
+    if(!slot.matches("[a-z][a-z0-9_-]{0,47}|(?:mp4|tree)_[0-9a-f]{64}"))throw new IllegalArgumentException();
     return (ALIAS+"/"+slot).getBytes(StandardCharsets.UTF_8);
   }
   private static synchronized SecretKey key(boolean create)throws Exception{
@@ -47,18 +47,29 @@ final class GrantStore {
     cipher.updateAAD(auth);
     return new String(cipher.doFinal(raw,12,raw.length-12),StandardCharsets.UTF_8);
   }
+  boolean has(String slot){return prefs.contains(slot);}
   void write(String slot,String value)throws Exception{
+    writeBatch(java.util.Collections.singletonMap(slot,value));
+  }
+  void writeBatch(java.util.Map<String,String> values)throws Exception{
+    SharedPreferences.Editor edit=prefs.edit();
+    SecretKey secret=key(true);
+    for(java.util.Map.Entry<String,String> entry:values.entrySet())
+      edit.putString(entry.getKey(),seal(entry.getKey(),entry.getValue(),secret));
+    if(!edit.commit())throw new IOException();
+  }
+  private String seal(String slot,String value,SecretKey secret)throws Exception{
     byte[] auth=identity(slot),bytes=value.getBytes(StandardCharsets.UTF_8);
     if(bytes.length>16384)throw new IOException();
     Cipher cipher=Cipher.getInstance("AES/GCM/NoPadding");
-    cipher.init(Cipher.ENCRYPT_MODE,key(true));
+    cipher.init(Cipher.ENCRYPT_MODE,secret);
     cipher.updateAAD(auth);
     byte[] iv=cipher.getIV();
     if(iv.length!=12)throw new SecurityException();
     ByteArrayOutputStream out=new ByteArrayOutputStream();
     out.write(iv);out.write(cipher.doFinal(bytes));
     String box=Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP);
-    if(!prefs.edit().putString(slot,box).commit())throw new IOException();
+    return box;
   }
   void forget(String slot){identity(slot);prefs.edit().remove(slot).commit();}
 }

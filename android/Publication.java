@@ -67,6 +67,10 @@ public final class Publication {
     host.runOnUiThread(()->{
       if(!online)try{
         String raw=grants.read("video_"+id);
+        if(raw==null){
+          String hash=grants.read("auto_"+id);
+          if(hash!=null)raw=grants.read("mp4_"+hash);
+        }
         if(raw!=null){show(id,Uri.parse(raw));return;}
       }catch(Exception e){host.toast("Привязка файла недоступна. Выбери видео заново");return;}
       if(!online){
