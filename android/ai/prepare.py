@@ -28,6 +28,9 @@ for line in (base/'urls').read_text().splitlines():
             for cls in ('TokenizersLibrary','CharSpan'):
                 path='ai/djl/huggingface/tokenizers/jni/'+cls+'.class'
                 dst.writestr(path,z.read(path))
+    elif name.endswith('.traineddata'):
+        (data/'tessdata').mkdir(exist_ok=True)
+        shutil.copyfile(f,data/'tessdata'/name)
     elif name=='vosk.zip':
         with zipfile.ZipFile(f) as z:
             for path in z.namelist():

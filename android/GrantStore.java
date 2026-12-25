@@ -20,7 +20,8 @@ import javax.crypto.spec.GCMParameterSpec;
 final class GrantStore {
   private static final String ALIAS="likerx.sources.v1";
   private final SharedPreferences prefs;
-  GrantStore(Context context){prefs=context.getSharedPreferences("connect",Context.MODE_PRIVATE);}
+  private final Context app;
+  GrantStore(Context context){app=context.getApplicationContext();prefs=context.getSharedPreferences("connect",Context.MODE_PRIVATE);}
   private static byte[] identity(String slot){
     if(!slot.matches("[a-z][a-z0-9_-]{0,47}|(?:mp4|tree)_[0-9a-f]{64}"))throw new IllegalArgumentException();
     return (ALIAS+"/"+slot).getBytes(StandardCharsets.UTF_8);
@@ -46,6 +47,22 @@ final class GrantStore {
     cipher.init(Cipher.DECRYPT_MODE,key(false),new GCMParameterSpec(128,raw,0,12));
     cipher.updateAAD(auth);
     return new String(cipher.doFinal(raw,12,raw.length-12),StandardCharsets.UTF_8);
+  }
+  String revision(String id)throws Exception{
+    if(has("video_"+id))return Inbox.fingerprint(prefs.getString("video_"+id,""));
+    if(has("auto_"+id))return Inbox.fingerprint(prefs.getString("auto_"+id,""));
+    return "";
+  }
+  String video(String id)throws Exception{
+    String file=read("video_"+id);
+    if(file!=null){
+      if(!has("auto_"+id))return file;
+      try(android.os.ParcelFileDescriptor fd=app.getContentResolver().openFileDescriptor(android.net.Uri.parse(file),"r")){
+        if(fd!=null)return file;
+      }catch(Exception denied){/* Try the folder attachment. */}
+    }
+    String hash=read("auto_"+id);
+    return hash==null?null:read("mp4_"+hash);
   }
   boolean has(String slot){return prefs.contains(slot);}
   void write(String slot,String value)throws Exception{

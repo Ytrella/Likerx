@@ -59,18 +59,15 @@ public final class Publication {
       if(mime==null||!mime.startsWith("video/")){host.toast("Выбери видеофайл");return;}
       host.getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
       grants.write("video_"+id,uri.toString());
+      AnalysisJob.store(host).bind(id);
     }catch(Exception e){host.toast("Постоянный доступ не выдан. Файл откроется один раз");}
     show(id,uri);
   }
   @JavascriptInterface public void play(String id,boolean online){
     if(!valid(id))return;
     host.runOnUiThread(()->{
-      if(!online)try{
-        String raw=grants.read("video_"+id);
-        if(raw==null){
-          String hash=grants.read("auto_"+id);
-          if(hash!=null)raw=grants.read("mp4_"+hash);
-        }
+      try{
+        String raw=grants.video(id);
         if(raw!=null){show(id,Uri.parse(raw));return;}
       }catch(Exception e){host.toast("Привязка файла недоступна. Выбери видео заново");return;}
       if(!online){
@@ -110,7 +107,7 @@ public final class Publication {
               if(scale>0)surface.setLayoutParams(new FrameLayout.LayoutParams((int)(scale*size.width),(int)(scale*size.height),Gravity.CENTER));
             });
           }
-          public void onPlayerError(PlaybackException e){feedback.setText("Media3 · "+e.getErrorCodeName()+" · Выбери файл заново");}
+          public void onPlayerError(PlaybackException e){AnalysisJob.store(host).bind(id);feedback.setText("Media3 · "+e.getErrorCodeName()+" · Выбери файл заново");}
         });
         frame.setOnClickListener(v->{
           if(exo.getPlaybackState()==Player.STATE_ENDED)exo.seekTo(0);

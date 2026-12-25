@@ -39,7 +39,7 @@ function localBack(){
 ;(()=>{
  const originalTitle=titleOf,editor=edit,originalSort=assignCaption
  titleOf=r=>r.folder===0||r.title?originalTitle(r):r.caption?.slice(0,100)||
-   (r.author?'@'+r.author+(r.duration?' · '+r.duration+' с':''):originalTitle(r))
+   r.analysis?.title||(r.author?'@'+r.author+(r.duration?' · '+r.duration+' с':''):originalTitle(r))
  const numeric=r=>/^\d{5,24}$/.test(r.id)
  const action=(fn,label)=>'<button class=action onclick="'+fn+'">'+label+'</button>'
  const original=i=>action('Publication.external(records['+i+'].url)','В TikTok')
@@ -53,12 +53,18 @@ function localBack(){
  edit=(i,j=0,note='')=>{
    const r=records[i]
    if(!r)return
-   const info=[r.author?'@'+r.author:'',r.duration?r.duration+' с':'',sourceName(r),r.date].filter(Boolean).join(' · ')
+   const a=r.analysis||{}
+   const duration=a.duration||r.duration
+   const facts=[a.title,a.author,a.width&&a.height?a.width+' × '+a.height:'',a.ocr?'Текст кадра · '+a.ocr:'',a.speech?'Речь · '+a.speech:'',
+     a.frameError,a.analysisError,a.ocrError?'OCR · '+a.ocrError:'',a.speechError?'Речь · '+a.speechError:'',r.vectorError?'Поиск · '+r.vectorError:''].filter(Boolean)
+   const info=[r.author?'@'+r.author:'',duration?duration+' с':'',sourceName(r),r.date].filter(Boolean).join(' · ')
    const image=coverUrl(r.cover)
    modal('Публикация',(image.startsWith('data:')?'<img style="max-height:30vh;max-width:100%;object-fit:contain" src="'+image+'">':'')+
     '<p>'+esc(info)+'</p>'+(r.title||r.folder===0?'<h2>'+esc(originalTitle(r))+'</h2>':'')+
     '<p>'+esc(r.caption||(numeric(r)?'Описание пока недоступно.':'Короткая ссылка без ID. Открой оригинал в TikTok.'))+'</p>'+
-    controls(i)+(numeric(r)?'<div class=tools>'+action('detailsFor('+i+')','Проверить снова')+action('Publication.play(records['+i+'].id,true)','Плеер TikTok')+'</div>':'')+
+    (facts.length?'<details><summary>Из файла · распознавание может ошибаться</summary>'+facts.map(f=>'<p>'+esc(f)+'</p>').join('')+'</details>':'')+
+    ((a.local||a.fileError||r.vectorError)?action('lxRetry('+i+')','Повторить анализ'):'')+
+    controls(i)+(numeric(r)?'<div class=tools>'+action('detailsFor('+i+')','Проверить снова')+(a.local?'':action('Publication.play(records['+i+'].id,true)','Плеер TikTok'))+'</div>':'')+
     '<p id=lookup data-post="'+esc(r.id)+'" role=status>'+esc(note||publicStatus(r))+'</p>'+action('folderEditor('+i+','+j+')',cats[r.folder]||'Выбрать папку')+
     (r.caption&&!r.locked&&r.folder<0&&!lxHidden(r)?action('suggest('+i+')','Разобрать подпись'):'')+localMembership(i)+
     '<small>'+esc(r.id)+'</small>')

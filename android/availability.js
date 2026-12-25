@@ -4,13 +4,16 @@
  const labels={available:'Доступно · карточка',private:'Приватное',deleted:'Удалено',
    missing:'Публикация не найдена у TikTok',region:'Региональное ограничение',
    network:'Ошибка сети',temporary:'Временно недоступно',unchecked:'Не проверено'}
- const hidden=r=>['deleted','private','region','missing'].includes(r.availability?.state)
+ const hidden=r=>!r.analysis?.local&&['deleted','private','region','missing'].includes(r.availability?.state)
  window.lxHidden=hidden
  const key='availability-v6'
  const tx=fn=>storage.connect(key,false,fn)
  let busy=false,timer,seq=0,pending,until=0,progress=''
  const status=r=>[labels[r.availability?.state]||labels.unchecked,r.availability?.reason].filter(Boolean).join(' · ')
- window.publicStatus=status
+ window.publicStatus=r=>[
+   r.analysis?.local?'MP4 · файл прочитан':r.analysis?.fileError?'Файл не читается · '+r.analysis.fileError:'Нет проверенного локального файла',
+   'TikTok · '+status(r)
+ ].join(' · ')
  window.lxAnswer=(ticket,text)=>{
    if(!pending||ticket!==pending.ticket)return
    try{pending.done(JSON.parse(text))}catch{pending.done({error:'Некорректный ответ Android'})}
@@ -75,7 +78,7 @@
          if(data.author)next.author=chars(data.author,100)
          if(data.caption)next.caption=chars(data.caption,2000)
          if(data.duration>0)next.duration=data.duration
-         if(coverUrl(data.cover).startsWith('data:')){next.cover=data.cover;next.coverDeferred=false}
+         if(!row.analysis?.local&&coverUrl(data.cover).startsWith('data:')){next.cover=data.cover;next.coverDeferred=false}
        }
        if(state.ids.includes(id)&&!state.done.includes(id))state.done.push(id)
        state.until=until
@@ -84,6 +87,7 @@
      if(!result)return
      const i=records.findIndex(x=>x.id===id)
      if(i>=0)records[i]=result.next
+     window.lxSeed?.()
      const summary='Проверено '+result.count+' из '+s.ids.length
      message(summary+(until>Date.now()+20000?' · пауза TikTok':''))
      if(i>=0&&dlg.open&&dlg.querySelector('#lookup')?.dataset.post===id){

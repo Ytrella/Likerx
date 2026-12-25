@@ -84,7 +84,7 @@ public final class VideoFolder {
           String id=Mp4Batch.match(name,ids);
           if(id==null){unmatched++;continue;}
           if(id.isEmpty()){ambiguous++;continue;}
-          if(grants.has("video_"+id)){manual++;continue;}
+          if(grants.has("video_"+id)&&readable(grants.read("video_"+id))){manual++;continue;}
           try{
             Uri file=DocumentsContract.buildDocumentUriUsingTree(tree,c.getString(0));
             if(!hasVideo(file)){bad++;continue;}
@@ -124,6 +124,13 @@ public final class VideoFolder {
         grants.writeBatch(changes);
         keep=needsTree;
       }
+      AnalysisJob.Store queue=AnalysisJob.store(host);
+      for(String id:batch.links.keySet()){
+        String hash=batch.links.get(id);
+        if(changes.containsKey("auto_"+id)||changes.containsKey("mp4_"+hash))queue.submit(id,null,true);
+        else queue.submit(id,null,false);
+      }
+      queue.kick();
       return "Новых привязок · "+linked+"\nВосстановлен доступ · "+restored+"\nПовторы · "+batch.duplicates+
         "\nБез совпадения · "+unmatched+"\nКонфликты · "+(ambiguous+batch.conflicts.size())+
         "\nСохранены ручные привязки · "+manual+"\nОшибки чтения или формата · "+bad;

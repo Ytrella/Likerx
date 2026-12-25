@@ -45,6 +45,7 @@ public final class LibraryActivity extends Activity {
     web.addJavascriptInterface(shares,"LocalShares");
     web.addJavascriptInterface(writer,"LocalWriter");
     web.addJavascriptInterface(source,"LocalSource");
+    web.addJavascriptInterface(new AnalysisJob.Bridge(this),"LocalJobs");
     web.addJavascriptInterface(videos,"LocalVideos");
     web.addJavascriptInterface(media,"Publication");
     web.setWebChromeClient(new WebChromeClient(){
@@ -95,6 +96,11 @@ public final class LibraryActivity extends Activity {
     runOnUiThread(()->{
       if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxResolved&&window.lxResolved("+
         org.json.JSONObject.quote(shortId)+","+org.json.JSONObject.quote(dest)+","+retry+")",null);
+    });
+  }
+  void searchReply(int ticket,String answer){
+    runOnUiThread(()->{
+      if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxSearchReply&&window.lxSearchReply("+ticket+","+answer+")",null);
     });
   }
   void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
@@ -201,6 +207,7 @@ public final class LibraryActivity extends Activity {
     if(web!=null){
       web.removeJavascriptInterface("LocalWriter");web.removeJavascriptInterface("LocalSource");
       web.removeJavascriptInterface("LocalShares");
+      web.removeJavascriptInterface("LocalJobs");
       web.removeJavascriptInterface("LocalVideos");
       web.destroy();web=null;
     }
