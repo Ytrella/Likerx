@@ -1,0 +1,17 @@
+
+/* Android library: reuse the existing controls and typography. */
+.lxBar{margin:8px 0 12px}
+.lxCounts,.lxTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lxCounts{justify-content:space-between;font-size:14px;color:#c5c6cd}
+.lxCounts button{padding:9px 0;color:inherit;font:inherit}
+.lxCounts b{color:#fff;margin-left:2px}
+.lxTools{margin:8px 0}
+.lxTools .action{padding:10px 12px;min-height:44px;flex:auto}
+.lxBar small{display:block;color:#b9bac1}
+.lxCover{display:block;width:auto;max-width:100%;height:auto;max-height:24vh;margin:12px auto;object-fit:contain;border-radius:12px}
+#postPanel h3{margin:10px 0 4px;overflow-wrap:anywhere}
+#postPanel details{margin-top:14px}
+#postPanel summary{padding:8px 0}
+#postPanel small,#postPanel .muted,#lxHint{color:#b9bac1}
+.lxItem{width:100%;text-align:left}
+#aiPanel progress{accent-color:var(--acc)}

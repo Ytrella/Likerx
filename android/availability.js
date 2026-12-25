@@ -4,12 +4,13 @@
  const labels={available:'Доступно · карточка',private:'Приватное',deleted:'Удалено',
    missing:'Публикация не найдена у TikTok',region:'Региональное ограничение',
    network:'Ошибка сети',temporary:'Временно недоступно',unchecked:'Не проверено'}
- const hidden=r=>!r.analysis?.local&&['deleted','private','region','missing'].includes(r.availability?.state)
+ const hidden=r=>!(window.localReady?.(r)??r.analysis?.local)&&['deleted','private','region','missing'].includes(r.availability?.state)
  window.lxHidden=hidden
  const key='availability-v6'
  const tx=fn=>storage.connect(key,false,fn)
  let busy=false,timer,seq=0,pending,until=0,progress=''
  const status=r=>[labels[r.availability?.state]||labels.unchecked,r.availability?.reason].filter(Boolean).join(' · ')
+ window.remoteStatus=status
  window.publicStatus=r=>[
    r.analysis?.local?'MP4 · файл прочитан':r.analysis?.fileError?'Файл не читается · '+r.analysis.fileError:'Нет проверенного локального файла',
    'TikTok · '+status(r)
@@ -91,7 +92,7 @@
      const summary='Проверено '+result.count+' из '+s.ids.length
      message(summary+(until>Date.now()+20000?' · пауза TikTok':''))
      if(i>=0&&dlg.open&&dlg.querySelector('#lookup')?.dataset.post===id){
-       if(dlg.querySelector('#members')?.closest('details')?.open)dlg.querySelector('#lookup').textContent=status(result.next)
+       if(dlg.querySelector('details[open]'))dlg.querySelector('#lookup').textContent="TikTok · "+status(result.next)
        else edit(i)
      }else if(explicit)tip(status(result.next))
      if(page!==sections.feed)render()

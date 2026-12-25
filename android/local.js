@@ -42,8 +42,12 @@ function localBack(){
    r.analysis?.title||(r.author?'@'+r.author+(r.duration?' · '+r.duration+' с':''):originalTitle(r))
  const numeric=r=>/^\d{5,24}$/.test(r.id)
  const action=(fn,label)=>'<button class=action onclick="'+fn+'">'+label+'</button>'
- const original=i=>action('Publication.external(records['+i+'].url)','В TikTok')
- const controls=i=>'<div class=tools>'+(numeric(records[i])?action('play('+i+')','Смотреть')+action('Publication.choose(records['+i+'].id)','Мой файл'):'')+original(i)+'</div>'
+ window.openPost=i=>{
+   const r=records[i]
+   const author=(r.author||'').replace(/^@/,'')
+   const direct=numeric(r)&&/^[A-Za-z0-9._]{1,24}$/.test(author)&&!/\/photo\//.test(r.url)
+   Publication.external(direct?'https://www.tiktok.com/@'+author+'/video/'+r.id:r.url)
+ }
  play=i=>Publication.play(records[i].id,false)
  document.addEventListener('click',e=>{
    const a=e.target.closest('a[href]')
@@ -53,21 +57,7 @@ function localBack(){
  edit=(i,j=0,note='')=>{
    const r=records[i]
    if(!r)return
-   const a=r.analysis||{}
-   const duration=a.duration||r.duration
-   const facts=[a.title,a.author,a.width&&a.height?a.width+' × '+a.height:'',a.ocr?'Текст кадра · '+a.ocr:'',a.speech?'Речь · '+a.speech:'',
-     a.frameError,a.analysisError,a.ocrError?'OCR · '+a.ocrError:'',a.speechError?'Речь · '+a.speechError:'',r.vectorError?'Поиск · '+r.vectorError:''].filter(Boolean)
-   const info=[r.author?'@'+r.author:'',duration?duration+' с':'',sourceName(r),r.date].filter(Boolean).join(' · ')
-   const image=coverUrl(r.cover)
-   modal('Публикация',(image.startsWith('data:')?'<img style="max-height:30vh;max-width:100%;object-fit:contain" src="'+image+'">':'')+
-    '<p>'+esc(info)+'</p>'+(r.title||r.folder===0?'<h2>'+esc(originalTitle(r))+'</h2>':'')+
-    '<p>'+esc(r.caption||(numeric(r)?'Описание пока недоступно.':'Короткая ссылка без ID. Открой оригинал в TikTok.'))+'</p>'+
-    (facts.length?'<details><summary>Из файла · распознавание может ошибаться</summary>'+facts.map(f=>'<p>'+esc(f)+'</p>').join('')+'</details>':'')+
-    ((a.local||a.fileError||r.vectorError)?action('lxRetry('+i+')','Повторить анализ'):'')+
-    controls(i)+(numeric(r)?'<div class=tools>'+action('detailsFor('+i+')','Проверить снова')+(a.local?'':action('Publication.play(records['+i+'].id,true)','Плеер TikTok'))+'</div>':'')+
-    '<p id=lookup data-post="'+esc(r.id)+'" role=status>'+esc(note||publicStatus(r))+'</p>'+action('folderEditor('+i+','+j+')',cats[r.folder]||'Выбрать папку')+
-    (r.caption&&!r.locked&&r.folder<0&&!lxHidden(r)?action('suggest('+i+')','Разобрать подпись'):'')+localMembership(i)+
-    '<small>'+esc(r.id)+'</small>')
+   showPost(i,j,note)
  }
  window.suggest=async i=>{
    const row=records[i]
@@ -79,7 +69,7 @@ function localBack(){
  sortBox=async i=>{
    if(i!=null)return edit(i)
    const picks=records.map((r,n)=>r.caption&&!r.locked&&r.folder<0&&!lxHidden(r)?n:-1).filter(n=>n>=0)
-   if(!picks.length)return modal('Разбор по подписям','<p>В очереди пока нет описаний. Открой публикацию и нажми «Данные из TikTok».</p>')
+   if(!picks.length)return modal('Разбор по подписям','<p>В очереди пока нет описаний. Открой публикацию и нажми «Проверить публикацию».</p>')
    let count=0
    try{
      for(const n of picks.slice(0,50)){
@@ -110,24 +100,4 @@ function localBack(){
    }
  }
  chooseSet=i=>{dlg.close();seeSet(i);tip('Добавляй публикации в коллекцию через их карточки')}
-})()
-
-// Add only an Android action to the existing import dialog. No URI crosses the bridge.
-;(()=>{
- if(!window.LocalVideos)return
- const original=importBox
- importBox=()=>{
-   original()
-   const result=dlg.querySelector('#result')
-   if(!loaded||!result)return
-   const button=document.createElement('button')
-   button.className='action'
-   button.textContent='Папка MP4 · по ID в имени'
-   button.onclick=()=>{
-     const ids=records.filter(r=>/^[0-9]{5,24}$/.test(r.id)).map(r=>r.id)
-     dlg.close()
-     LocalVideos.choose(ids.join('\n'))
-   }
-   result.before(button)
- }
 })()

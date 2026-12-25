@@ -106,7 +106,7 @@ public final class AnalysisJob extends JobService {
           if(!data.has("cover"))data.put("frameError","Нет доступного кадра");
         }else if(phase==1){
           Uri uri=Uri.parse(grants.video(id));
-          try{data.put("ocr",ai.ocr(uri,data.optInt("duration",1)));}
+          try{data.put("ocr",ai.ocr(uri,data.optInt("duration",1))).put("filtered",true);}
           catch(Exception|LinkageError err){data.put("ocrError",err.getClass().getSimpleName());}
           if(data.optBoolean("audio")&&!paused()&&!Thread.currentThread().isInterrupted()){
             try{data.put("speech",ai.speech(uri));}
@@ -168,6 +168,18 @@ public final class AnalysisJob extends JobService {
         }catch(Exception e){s.note("Ошибка индексации · "+e.getClass().getSimpleName());}
       });
     }
+    @JavascriptInterface public void start(){
+      pause(false);
+      // Drain work immediately in the foreground on the same serialized worker.
+      // JobScheduler remains responsible for unattended continuation.
+      index.execute(()->work.execute(()->{
+        try{
+          while(!host.isDestroyed()&&!host.isFinishing()&&host.visible
+              &&!s.paused()&&!Thread.currentThread().isInterrupted()&&s.step()){}
+        }catch(Exception|LinkageError e){s.note("Ошибка анализа · "+e.getClass().getSimpleName());}
+        finally{s.kick();}
+      }));
+    }
     @JavascriptInterface public void retry(String id){
       if(Publication.valid(id))s.bind(id);
     }
@@ -184,8 +196,8 @@ public final class AnalysisJob extends JobService {
           c.moveToFirst();state.put("total",c.getInt(0)).put("done",c.getInt(1)).put("vectors",c.getInt(2));
         }
         JSONArray list=new JSONArray();
-        try(Cursor c=d.rawQuery("SELECT id,token,payload FROM task WHERE changed=1 LIMIT 8",null)){
-          while(c.moveToNext())list.put(new JSONObject(c.getString(2)).put("id",c.getString(0)).put("token",c.getString(1)));
+        try(Cursor c=d.rawQuery("SELECT id,token,payload,phase,vec IS NOT NULL FROM task WHERE changed=1 LIMIT 8",null)){
+          while(c.moveToNext())list.put(new JSONObject(c.getString(2)).put("id",c.getString(0)).put("token",c.getString(1)).put("phase",c.getInt(3)).put("indexed",c.getInt(4)!=0));
         }
         return state.put("rows",list).toString();
       }catch(Exception e){return "null";}

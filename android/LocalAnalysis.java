@@ -101,8 +101,8 @@ final class LocalAnalysis {
         if(b==null)continue;
         try{
           api.setImage(b);
-          String line=clean(api.getUTF8Text(),350);
-          if(api.meanConfidence()>=50&&!line.isEmpty())lines.add(line);
+          String line=clean(OcrFilter.accept(api.getUTF8Text(),api.meanConfidence(),api.wordConfidences()),350);
+          if(!line.isEmpty())lines.add(line);
         }finally{api.clear();b.recycle();}
       }
       return String.join(" ",lines);

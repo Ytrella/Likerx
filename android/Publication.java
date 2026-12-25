@@ -30,12 +30,32 @@ public final class Publication {
   }
   static boolean valid(String id){return id!=null&&id.matches("[0-9]{5,24}");}
   static String link(String id){return "https://www.tiktok.com/share/video/"+id+"/";}
-  void close(){if(dialog!=null)dialog.dismiss();}
-  @JavascriptInterface public void external(String url){
+  private ExoPlayer playing;
+  private void release(ExoPlayer player){
+    if(playing!=player)return;
+    playing=null;
+    try{player.clearVideoSurface();player.release();PlaybackTrace.stage("released");}
+    catch(RuntimeException|LinkageError err){PlaybackTrace.failure(err);}
+    finally{PlaybackTrace.finish();}
+  }
+  void close(){
+    if(playing!=null)release(playing);
+    if(dialog!=null){dialog.dismiss();dialog=null;}
+  }
+  @JavascriptInterface public void external(String url){openOriginal(url,false);}
+  @JavascriptInterface public void browser(String url){openOriginal(url,true);}
+  private void openOriginal(String url,boolean browserOnly){
     if(url==null||!url.matches("https://(www[.]|m[.]|vm[.]|vt[.])?tiktok[.]com/[^?#\\\\\\s]+"))return;
     host.runOnUiThread(()->{
+      if(browserOnly){
+        Intent view=new Intent(Intent.ACTION_VIEW,Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE);
+        view.setSelector(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_BROWSER));
+        try{host.startActivity(view);}
+        catch(ActivityNotFoundException|SecurityException e){host.toast("Браузер не найден");}
+        return;
+      }
       for(String pkg:new String[]{"com.zhiliaoapp.musically","com.ss.android.ugc.trill",null}){
-        try{host.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)).setPackage(pkg));return;}
+        try{host.startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE).setPackage(pkg));return;}
         catch(ActivityNotFoundException|SecurityException ignored){}
       }
       host.toast("Для открытия ссылки установи TikTok или браузер");
@@ -59,26 +79,35 @@ public final class Publication {
       if(mime==null||!mime.startsWith("video/")){host.toast("Выбери видеофайл");return;}
       host.getContentResolver().takePersistableUriPermission(uri,Intent.FLAG_GRANT_READ_URI_PERMISSION);
       grants.write("video_"+id,uri.toString());
-      AnalysisJob.store(host).bind(id);
+      AnalysisJob.store(host).bind(id);host.libraryEvent("null");
     }catch(Exception e){host.toast("Постоянный доступ не выдан. Файл откроется один раз");}
-    show(id,uri);
+    PlaybackTrace.begin();PlaybackTrace.stage("picker");show(id,uri);
   }
-  @JavascriptInterface public void play(String id,boolean online){
-    if(!valid(id))return;
-    host.runOnUiThread(()->{
+  @JavascriptInterface public void play(String id,boolean ignored){
+    if(!valid(id)||worker.isShutdown())return;
+    worker.execute(()->{
+      PlaybackTrace.begin();
       try{
         String raw=grants.video(id);
-        if(raw!=null){show(id,Uri.parse(raw));return;}
-      }catch(Exception e){host.toast("Привязка файла недоступна. Выбери видео заново");return;}
-      if(!online){
-        new AlertDialog.Builder(host).setTitle("Видео не привязано")
-          .setMessage("В библиотеке есть ссылка, но нет файла. Выбери видео на телефоне или открой оригинал.")
-          .setPositiveButton("В TikTok",(d,w)->external(link(id)))
-          .setNeutralButton("Мой файл",(d,w)->choose(id))
-          .setNegativeButton("Плеер TikTok",(d,w)->show(id,null)).show();
-        return;
-      }
-      show(id,null);
+        if(raw==null){PlaybackTrace.stage("no binding");PlaybackTrace.finish();missing(id,false);return;}
+        Uri file=Uri.parse(raw);
+        try(android.os.ParcelFileDescriptor fd=host.getContentResolver().openFileDescriptor(file,"r")){
+          if(fd==null)throw new IOException();
+          PlaybackTrace.stage("read permission OK");
+        }
+        host.runOnUiThread(()->{if(host.visible&&!host.isDestroyed()&&!host.isFinishing())show(id,file);});
+      }catch(Exception e){PlaybackTrace.failure(e);PlaybackTrace.finish();missing(id,true);}
+    });
+  }
+  private void missing(String id,boolean denied){
+    host.runOnUiThread(()->{
+      if(host.isDestroyed()||host.isFinishing())return;
+      host.libraryEvent("null");
+      new AlertDialog.Builder(host).setTitle(denied?"Файл не читается":"Видео не подключено")
+        .setMessage(denied?"Проверь, что файл на месте, и выбери его повторно.":"В библиотеке сохранена ссылка. Подключи MP4 с телефона или открой публикацию в TikTok.")
+        .setPositiveButton("Выбрать MP4",(d,w)->choose(id))
+        .setNeutralButton("В TikTok",(d,w)->external(link(id)))
+        .setNegativeButton("Закрыть",null).show();
     });
   }
   private void show(String id,Uri file){
@@ -86,7 +115,7 @@ public final class Publication {
     AlertDialog.Builder builder=new AlertDialog.Builder(host)
       .setPositiveButton("В TikTok",(d,w)->external(link(id)))
       .setNegativeButton("Закрыть",null)
-      .setNeutralButton("Мой файл",(d,w)->choose(id));
+      .setNeutralButton("Выбрать MP4",(d,w)->choose(id));
     if(file!=null){
       FrameLayout frame=new FrameLayout(host);
       SurfaceView surface=new SurfaceView(host);
@@ -96,18 +125,19 @@ public final class Publication {
       dialog=builder.setView(frame).create();
       dialog.show();dialog.getWindow().setLayout(-1,-1);
       try{
+        PlaybackTrace.stage("Media3 build");
         ExoPlayer exo=new ExoPlayer.Builder(host).build();
-        dialog.setOnDismissListener(d->exo.release());
+        playing=exo;dialog.setOnDismissListener(d->release(exo));
         exo.addListener(new Player.Listener(){
-          public void onRenderedFirstFrame(){feedback.setText("");}
+          public void onRenderedFirstFrame(){if(playing==exo){PlaybackTrace.stage("first frame");feedback.setText("");}}
           public void onVideoSizeChanged(VideoSize size){
             frame.post(()->{
-              if(size.height<=0||size.width<=0)return;
+              if(playing!=exo||size.height<=0||size.width<=0)return;
               float scale=Math.min((float)frame.getWidth()/size.width,(float)frame.getHeight()/size.height);
               if(scale>0)surface.setLayoutParams(new FrameLayout.LayoutParams((int)(scale*size.width),(int)(scale*size.height),Gravity.CENTER));
             });
           }
-          public void onPlayerError(PlaybackException e){AnalysisJob.store(host).bind(id);feedback.setText("Media3 · "+e.getErrorCodeName()+" · Выбери файл заново");}
+          public void onPlayerError(PlaybackException e){PlaybackTrace.stage(e.getErrorCodeName());PlaybackTrace.failure(e);feedback.setText("Файл подключён. Ошибка Media3 · "+e.getErrorCodeName()+" · Проверь формат и кодек.");}
         });
         frame.setOnClickListener(v->{
           if(exo.getPlaybackState()==Player.STATE_ENDED)exo.seekTo(0);
@@ -115,45 +145,19 @@ public final class Publication {
         });
         exo.setVideoSurfaceView(surface);
         exo.setMediaItem(MediaItem.fromUri(file));
-        exo.prepare();exo.play();
+        PlaybackTrace.stage("prepare");exo.prepare();exo.play();
       }catch(RuntimeException|LinkageError error){
-        dialog.dismiss();
+        PlaybackTrace.failure(error);close();
         VideoView fallback=new VideoView(host);
         dialog=builder.setView(fallback).create();
         dialog.setOnDismissListener(d->fallback.stopPlayback());
         dialog.show();dialog.getWindow().setLayout(-1,-1);
+        fallback.setOnErrorListener((mp,what,extra)->{host.toast("Ошибка системного плеера · "+what+" / "+extra);return true;});
         fallback.setVideoURI(file);fallback.start();
         host.toast("Media3 не запустился. Системный плеер");
       }
       return;
     }
-    // Separate remote player. No app bridge, local resources or authentication.
-    WebView player=new WebView(host);player.setBackgroundColor(Color.BLACK);
-    WebSettings s=player.getSettings();s.setAllowFileAccess(false);s.setAllowContentAccess(false);
-    s.setJavaScriptEnabled(true);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-    final String url="https://www.tiktok.com/player/v1/"+id+"?description=1&controls=1";
-    TextView message=new TextView(host);message.setText("Загружаю плеер TikTok…");
-    LinearLayout group=new LinearLayout(host);group.setOrientation(LinearLayout.VERTICAL);
-    group.addView(message);group.addView(player,new LinearLayout.LayoutParams(-1,(int)(host.getResources().getDisplayMetrics().heightPixels*0.65f)));
-    AlertDialog box=builder.setView(group).create();dialog=box;
-    box.setOnDismissListener(d->{group.removeView(player);player.destroy();});
-    player.setWebViewClient(new WebViewClient(){
-      @Override public boolean shouldOverrideUrlLoading(WebView w,WebResourceRequest r){return true;}
-      @Override public void onPageFinished(WebView w,String u){
-        if(message.getText().toString().startsWith("Загружаю"))message.setText("Если TikTok ограничил просмотр, открой оригинал или выбери файл");
-      }
-      @Override public void onReceivedError(WebView w,WebResourceRequest r,WebResourceError e){
-        if(r.isForMainFrame())message.setText("Ошибка загрузки TikTok · "+e.getDescription());
-      }
-      @Override public void onReceivedHttpError(WebView w,WebResourceRequest r,WebResourceResponse e){
-        if(r.isForMainFrame())message.setText("TikTok вернул HTTP "+e.getStatusCode());
-      }
-      @Override public boolean onRenderProcessGone(WebView w,RenderProcessGoneDetail e){
-        box.dismiss();host.toast("Сбой плеера Android WebView. Открой оригинал");return true;
-      }
-    });
-    box.show();box.getWindow().setLayout(-1,-1);
-    player.loadUrl(url);
   }
   private static byte[] read(String url,int max)throws Exception{
     HttpURLConnection c=(HttpURLConnection)new URI(url).toURL().openConnection();

@@ -16,6 +16,7 @@ import java.nio.charset.StandardCharsets;
 public final class LibraryActivity extends Activity {
   private static final String HOME="https://appassets.androidplatform.net";
   private static final int OPEN=1,SAVE=2;
+  volatile boolean visible;
   private WebView web;
   private DocumentSource source;
   private Publication media;
@@ -42,6 +43,7 @@ public final class LibraryActivity extends Activity {
     s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
     CookieManager.getInstance().setAcceptCookie(false);
     shares=new ShareQueue(this);
+    web.addJavascriptInterface(new PlaybackTrace(this),"PlaybackLog");
     web.addJavascriptInterface(shares,"LocalShares");
     web.addJavascriptInterface(writer,"LocalWriter");
     web.addJavascriptInterface(source,"LocalSource");
@@ -101,6 +103,11 @@ public final class LibraryActivity extends Activity {
   void searchReply(int ticket,String answer){
     runOnUiThread(()->{
       if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxSearchReply&&window.lxSearchReply("+ticket+","+answer+")",null);
+    });
+  }
+  void libraryEvent(String payload){
+    runOnUiThread(()->{
+      if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxInventory&&window.lxInventory("+payload+")",null);
     });
   }
   void toast(String msg){Toast.makeText(this,msg,Toast.LENGTH_SHORT).show();}
@@ -194,8 +201,9 @@ public final class LibraryActivity extends Activity {
     if(web==null){finish();return;}
     web.evaluateJavascript("window.localBack && localBack()",v->{if(!"true".equals(v))moveTaskToBack(true);});
   }
-  @Override protected void onPause(){source.pause();if(web!=null)web.onPause();super.onPause();}
-  @Override protected void onResume(){super.onResume();source.check();if(web!=null){
+  @Override protected void onStop(){media.close();super.onStop();}
+  @Override protected void onPause(){visible=false;source.pause();if(web!=null)web.onPause();super.onPause();}
+  @Override protected void onResume(){super.onResume();visible=true;source.check();if(web!=null){
       web.onResume();
       web.evaluateJavascript("window.lxShares&&window.lxShares()",null);
     }}

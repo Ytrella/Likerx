@@ -12,8 +12,8 @@ git ls-files -z public | while IFS= read -r -d '' source; do
   *.js|*.html|*.css|*.ttf|*.txt|*.png|*.webp|*.mp4|*.webmanifest) cp "$source" "$work/assets/";;
  esac
 done
-cp android/analysis.js android/share.js android/local.js android/connect.js android/availability.js connect/{dot-contract,engine,bridge,file-source,inbox}.js "$work/assets/"
-sed -i 's|</body>|<script src="/local.js"></script><script src="/dot-contract.js"></script><script src="/engine.js"></script><script src="/bridge.js"></script><script src="/file-source.js"></script><script src="/inbox.js"></script><script src="/connect.js"></script><script src="/availability.js"></script><script src="/share.js"></script><script src="/analysis.js"></script></body>|' "$work/assets/index.html"
+cp android/guide.js android/analysis.js android/share.js android/local.js android/connect.js android/availability.js connect/{dot-contract,engine,bridge,file-source,inbox}.js "$work/assets/"
+sed -i 's|</body>|<script src="/local.js"></script><script src="/dot-contract.js"></script><script src="/engine.js"></script><script src="/bridge.js"></script><script src="/file-source.js"></script><script src="/inbox.js"></script><script src="/connect.js"></script><script src="/availability.js"></script><script src="/share.js"></script><script src="/analysis.js"></script><script src="/guide.js"></script></body>|' "$work/assets/index.html"
 grep -q 'src="/local.js"' "$work/assets/index.html"
 # Same interface. Open the empty, isolated library without seeding sample rows.
 sed -i 's/let page=-10,/let page=-3,/' "$work/assets/app.js"
@@ -23,8 +23,18 @@ sed -i 's/for(const r of records){if(r.folder/for(const r of records){if(globalT
 sed -i 's/records.filter(r=>r.folder<0)/records.filter(r=>r.folder<0\&\&!globalThis.lxHidden?.(r))/' "$work/assets/studio.js"
 cp public/icon192.png "$work/res/drawable/icon.png"
 "$BUILD_TOOLS/aapt2" compile --dir "$work/res" -o "$work/res.zip"
-"$BUILD_TOOLS/aapt2" link -I "$ANDROID_JAR" --manifest android/AndroidManifest.xml -A "$work/assets" -o "$work/base.apk" "$work/res.zip"
+manifest=android/AndroidManifest.xml
+if [[ "${SIDE_BY_SIDE:-0}" == 1 ]]; then
+  sed -e 's/package="app.likerx.local"/package="app.likerx.review"/' \
+      -e 's/android:name="\./android:name="app.likerx.local./g' \
+      -e 's/app.likerx.local.share/app.likerx.review.share/' \
+      -e 's/android:label="Likerx[^"]*"/android:label="Likerx 0.12.1"/g' "$manifest" > "$work/AndroidManifest.xml"
+  manifest="$work/AndroidManifest.xml"
+fi
+cat android/guide.css >> "$work/assets/ui.css"
+"$BUILD_TOOLS/aapt2" link -I "$ANDROID_JAR" --manifest "$manifest" -A "$work/assets" -o "$work/base.apk" "$work/res.zip"
 python3 android/ai/prepare.py "${AI_CACHE:?private AI cache directory}" "$work"
+echo "16d77e8c443fa55fe9a6074d00445d520ca5c9f913cefdbf4828356255214e42  $MEDIA3/collection-1.2.0.jar.jar" | sha256sum -c -
 deps=("$work"/ai-jars/*.jar "${MEDIA3:?run android/media3.py and set MEDIA3}"/*.jar)
 cp3=$(IFS=:;echo "${deps[*]}")
 java -jar "$ECJ" -proc:none -source 1.8 -target 1.8 -encoding UTF-8 -classpath "$ANDROID_JAR:$cp3" -d "$work/classes" android/*.java android/ai/*.java

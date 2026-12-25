@@ -101,6 +101,15 @@ function cleanRecord(raw){
    // Restoring a backup must not contact a CDN on behalf of its author.
    if(cover.startsWith('https:'))r.coverDeferred=true
  }
+ // Preserve portable evidence only. A backup cannot prove an Android file grant.
+ if(raw.analysis&&typeof raw.analysis==='object'){
+   const a=raw.analysis
+   r.analysis={}
+   for(const k of ['title','author','width','height','speech'])if(typeof a[k]==='string')r.analysis[k]=chars(a[k],1400)
+   if(a.filtered===true&&typeof a.ocr==='string'){r.analysis.ocr=chars(a.ocr,1100);r.analysis.filtered=true}
+   if(Number.isSafeInteger(a.duration)&&a.duration>0)r.analysis.duration=a.duration
+   if(typeof a.audio==='boolean')r.analysis.audio=a.audio
+ }
  if(raw.author)r.author=chars(raw.author,100)
  if(raw.caption)r.caption=chars(raw.caption,2000)
  if(Number.isInteger(raw.duration)&&raw.duration>0)r.duration=raw.duration

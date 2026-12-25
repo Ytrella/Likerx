@@ -2,16 +2,16 @@
 ;(()=>{
  if(!window.LocalJobs)return
  let stats={},busy=false,last='',timer,serial=0,hits=[],asked='',ready=false
- const status=()=>stats.total?'Обработка · '+stats.done+' / '+stats.total+(stats.paused?' · пауза':'')+
-   ' · в поиске '+stats.vectors+(stats.note?' · '+stats.note:''):'Обработка · нет подписей или MP4'
+ window.jobStats=()=>stats
+ window.redo=new Set()
  function seed(){
    if(!loaded||demo)return
-   const json=JSON.stringify(records.filter(r=>/^\d+$/.test(r.id)).map(r=>[r.id,(r.caption||'').slice(0,1400)]))
+   const json=JSON.stringify(records.filter(r=>/^\d+$/.test(r.id)).map(r=>[r.id,[r.caption,...(!r.analysis?.local?[r.analysis?.speech,r.analysis?.ocr]:[])].filter(Boolean).join(' ').slice(0,1400)]))
    if(json!==last){last=json;LocalJobs.seed(json)}
  }
  window.lxSeed=seed
  function apply(row,x){
-   const next={...row}
+   const next={...row,indexed:x.indexed,analysisPhase:x.phase}
    const {token,id,cover,...fields}=x
    if('local' in x){
      next.analysis=fields
@@ -41,36 +41,42 @@
    try{
      const s=JSON.parse(LocalJobs.poll())
      if(!s)return
-     const pausedChanged=stats.paused!==s.paused
      stats=s
-     if(pausedChanged&&!dlg.open&&page!==sections.feed)render()
-     const meter=document.querySelector('#localMeter')
-     if(meter)meter.textContent=status()
-     if(!s.rows.length||dlg.open)return
+     window.updateJobs?.()
+     if(!s.rows.length||(dlg.open&&!dlg.querySelector('#aiPanel,#postPanel')))return
      const byId=new Map(s.rows.map(x=>[x.id,x]))
      const updated=await storage.connect('analysis12',true,(_,rows)=>{
        const writes=rows.filter(r=>byId.has(r.id)).map(r=>apply(r,byId.get(r.id)))
        return {writes,reply:writes}
      })
-     for(const x of s.rows)LocalJobs.ack(x.token)
+     for(const x of s.rows){
+       LocalJobs.ack(x.token)
+       if(x.phase===3&&redo.delete(x.id))tip('Повторный анализ завершён · открой результаты')
+     }
      for(const row of updated){
        const i=records.findIndex(r=>r.id===row.id)
        if(i>=0)records[i]=row
      }
-     if(!dlg.open&&page!==sections.feed)render()
+     if(page!==sections.feed)render()
+     window.updateJobs?.(updated)
    }catch{if(!dlg.open)tip('Обработка · проверь доступ к хранилищу')}
    finally{busy=false}
  }
- window.lxRetry=i=>{LocalJobs.retry(records[i].id);dlg.close();tip('Добавлено в очередь')}
- window.lxPause=()=>{LocalJobs.pause(!stats.paused);stats.paused=!stats.paused;render();void poll()}
- const draw=drawScreen
- drawScreen=()=>{
-   draw()
-   if(!searchMode&&[-1,-2,-3].includes(page)){
-     const bar=document.querySelector('.tabs')
-     if(bar)bar.insertAdjacentHTML('afterend','<div class=tools><small id=localMeter>'+esc(status())+'</small>'+
-      '<button class=action onclick="lxPause()">'+(stats.paused?'Продолжить':'Пауза')+'</button></div>')
-   }
+ window.lxRetry=i=>{
+   const id=records[i].id
+   redo.add(id)
+   LocalJobs.retry(id)
+   LocalJobs.start()
+   tip('Повторный анализ поставлен в очередь')
+   edit(i);postResults()
+   setTimeout(poll,400)
+ }
+ window.jobAction=action=>{
+   if(action==='pause')LocalJobs.pause(true)
+   else {last='';seed();LocalJobs.start()}
+   stats.paused=action==='pause'
+   window.updateJobs?.()
+   setTimeout(poll,350)
  }
  const select=selectRows
  selectRows=(rows,p,text='',g='',st='',take=Infinity,count=false)=>{
@@ -96,13 +102,14 @@
  q.addEventListener('input',()=>{
    clearTimeout(timer);const ticket=++serial
    asked=q.value.trim();hits=[];ready=false
+   window.searchHint?.()
    if(asked.length>1&&/\p{L}/u.test(asked)&&stats.vectors)
      timer=setTimeout(()=>LocalJobs.query(asked,ticket),380)
  })
  window.lxSearchReply=(ticket,ids)=>{
    if(ticket!==serial||q.value.trim()!==asked)return
    if(!ids){tip('Смысловой поиск недоступен. Показаны совпадения текста.');return}
-   hits=ids;ready=true;render()
+   hits=ids;ready=true;render();window.searchHint?.(hits.length)
  }
  const start=()=>{seed();void poll()}
  window.addEventListener('likerx-open',start)

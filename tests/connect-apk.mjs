@@ -24,6 +24,7 @@ for(const name of ['library.js','ui.css','studio.js','app.js']){
  if(name==='library.js')expected=expected.replace('const r=records[i]\n','const r=records[i]\n   if(globalThis.lxHidden?.(r))continue\n')
  expected=expected.replace('for(const r of records){if(r.folder','for(const r of records){if(globalThis.lxHidden?.(r))continue;if(r.folder')
    .replace('records.filter(r=>r.folder<0)','records.filter(r=>r.folder<0&&!globalThis.lxHidden?.(r))')
+ if(name==='ui.css')expected+=readFileSync('android/guide.css','utf8')
  assert.ok(assets.get(name).toString()===expected,name)
 }
 assert.ok(assets.get('availability.js').equals(readFileSync('android/availability.js')))
@@ -46,13 +47,15 @@ async function open(epoch){
    args:['--disable-background-networking']})
  const p=ctx.pages()[0]
  p.setDefaultTimeout(15000)
- p.on('pageerror',()=>{errors++})
+ p.on('pageerror',e=>{errors++;console.log(e.name,e.stack?.split('\n')[1])})
  await p.addInitScript(({epoch,folder})=>{
    const now=Date.now
    window.delta=0
    Date.now=()=>now()+window.delta
    window.calls=[]
    window.LocalJobs={
+     start:()=>{window.isPaused=false},
+     retry:id=>{window.retried=id},
      seed:json=>{window.seedRows=JSON.parse(json)},
      pause:flag=>{window.isPaused=flag},
      poll:()=>JSON.stringify({total:window.seedRows?.filter(x=>x[1]).length||0,paused:!!window.isPaused,done:0,vectors:0,rows:[]})
@@ -143,7 +146,7 @@ async function folderTest(){
 async function upgradeTest(){
  const current=new Map(assets),old=args[upgrade+1]
  assets.clear()
- for(const path of execFileSync('unzip',['-Z1',old],{encoding:'utf8'}).split('\n').filter(x=>x.startsWith('assets/')))
+ for(const path of execFileSync('unzip',['-Z1',old],{encoding:'utf8'}).split('\n').filter(x=>x.startsWith('assets/')&&!x.startsWith('assets/ai/')))
    assets.set(path.slice(7),execFileSync('unzip',['-p',old,path]))
  let p=await open(123)
  await finished(p)
@@ -189,7 +192,7 @@ try{
    for(const cls of ['ShareQueue','ShareActivity','LinkKey'])assert.ok(dex.includes('Lapp/likerx/local/'+cls+';'))
    const current=new Map(assets)
    assets.clear()
-   for(const path of execFileSync('unzip',['-Z1',args[1]],{encoding:'utf8'}).split('\n').filter(x=>x.startsWith('assets/')))
+   for(const path of execFileSync('unzip',['-Z1',args[1]],{encoding:'utf8'}).split('\n').filter(x=>x.startsWith('assets/')&&!x.startsWith('assets/ai/')))
      assets.set(path.slice(7),execFileSync('unzip',['-p',args[1],path]))
    const first=await open(0)
    await first.evaluate(async raw=>{
@@ -199,22 +202,31 @@ try{
      await storage.importRows(rows)
      await change(s=>s.lists.push({name:'QA',ids:[],sources:[rows[0].id]}))
    },readFileSync(args[2],'utf8'))
+   const backup=mp4?await first.evaluate(async()=>JSON.stringify(await storage.snapshot())):null
    await ctx.close();ctx=null
+   if(backup)rmSync(profile,{recursive:true,force:true})
    assets.clear();for(const [k,v] of current)assets.set(k,v)
    const p=await open(0)
    if(mp4){
      assert.ok(assets.get('local.js').equals(readFileSync('android/local.js')))
      for(const cls of ['VideoFolder','Mp4Batch'])assert.ok(dex.includes('Lapp/likerx/local/'+cls+';'))
      assert.ok(assets.get('analysis.js').equals(readFileSync('android/analysis.js')))
+     await p.getByRole('button',{name:'Восстановить JSON'}).click()
+     await p.getByLabel('Копия Likerx').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(backup)})
+     await p.locator('#result button').first().click()
      await p.waitForFunction(()=>window.seedRows?.length===2475)
      assert.equal(await p.evaluate(()=>seedRows.filter(x=>x[1]).length),30)
-     await p.getByRole('button',{name:'Пауза',exact:true}).click()
+     const click=name=>p.getByRole('button',{name,exact:true}).click()
+     await p.waitForFunction(()=>document.querySelector('.lxCounts')?.textContent.includes('2475'))
+     await click('ИИ и результаты')
+     await click('Пауза')
      await p.waitForFunction(()=>window.isPaused)
-     await p.getByRole('button',{name:'Продолжить',exact:true}).click()
+     await click('Продолжить ИИ')
      await p.waitForFunction(()=>!window.isPaused)
+     await click('Закрыть')
      await p.evaluate(async()=>{window.initial=JSON.stringify(await storage.snapshot())})
-     await p.locator('header .import').click()
-     await p.getByRole('button',{name:/Папка MP4/}).click()
+     await click('Добавить MP4')
+     await click('Выбрать папку MP4')
      const result=await p.evaluate(async()=>{
        const copy=await storage.snapshot()
        const ids=copy.rows.filter(r=>/^[0-9]{5,24}$/.test(r.id)).map(r=>r.id)
@@ -223,10 +235,34 @@ try{
      })
      assert.deepEqual(result,[2475,2475,true,true,true])
      await p.evaluate(()=>edit(0))
-     await p.getByRole('button',{name:'Смотреть',exact:true}).click()
-     assert.ok(await p.evaluate(()=>calls[0][0]==='play'&&calls[0][1]===records[0].id&&!calls[0][2]))
+     await click('Выбрать MP4')
+     await click('В TikTok')
+     assert.ok(await p.evaluate(()=>calls[0][0]==='pick'&&calls[0][1]===records[0].id&&calls[1][1].includes(records[0].id)))
+     await p.evaluate(()=>lxInventory({[records[0].id]:'ready'}))
+     await click('Смотреть')
+     assert.ok(await p.evaluate(()=>calls.at(-1)[0]==='play'&&calls.at(-1)[1]===records[0].id&&calls.at(-1)[2]===false))
+     await click('Результаты ИИ')
+     await click('Запустить ИИ')
+     assert.ok(await p.evaluate(()=>retried===records[0].id&&document.querySelector('#postPanel').innerText.includes('поставлен в очередь')))
+     await p.evaluate(()=>lxInventory({[records[0].id]:'lost'}))
+     await click('К публикации')
+     assert.ok(await p.evaluate(()=>document.querySelector('#postPanel').innerText.includes('доступ отозван')))
+     await click('Закрыть')
+     const photos=await p.evaluate(()=>records.filter(r=>r.cover?.startsWith('data:')).length)
+     assert.equal(photos,31)
+     await p.locator('.lxCounts button').last().click()
+     await p.waitForFunction(()=>Array.from(document.querySelectorAll('dialog .lxItem img')).filter(x=>x.naturalWidth>0).length>=1)
+     await p.locator('dialog .lxItem').first().click()
+     await p.waitForFunction(()=>document.querySelector('.lxCover')?.naturalWidth>0)
+     await click('Результаты ИИ')
+     assert.ok((await p.locator('#postPanel').innerText()).includes('Поиск по смыслу'))
+     await click('Закрыть')
+     await p.getByLabel('Поиск',{exact:true}).click()
+     await p.locator('#q').fill('книг')
+     assert.ok(await p.locator('#lxHint').isVisible())
+     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
      assert.equal(errors+outside,0)
-     console.log('PASS 0.12: 30 caption inputs, pause/resume dispatch, APK upgrade, library unchanged, ID bridge and local play dispatch',result)
+     console.log('PASS offline: JSON transfer, playback dispatch, retry, lost grant, 30 captions, pause/resume, library unchanged, folder ID bridge, missing source, external ID, cover decode, results and search',result)
    }else{
    await p.evaluate(async()=>{
      const before=await storage.snapshot()

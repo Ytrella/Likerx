@@ -40,6 +40,23 @@ public final class VideoFolder {
       }catch(ActivityNotFoundException e){pending=null;host.toast("Не найден системный проводник");}
     });
   }
+  @JavascriptInterface public void inventory(String lines){
+    if(lines==null||lines.length()>4000000||worker.isShutdown())return;
+    worker.execute(()->{
+      org.json.JSONObject states=new org.json.JSONObject();
+      Map<String,Boolean> checked=new HashMap<>();
+      for(String id:lines.split("\n")){
+        if(Thread.currentThread().isInterrupted())return;
+        if(!Publication.valid(id)||(!grants.has("video_"+id)&&!grants.has("auto_"+id)))continue;
+        try{
+          String raw=grants.video(id);
+          boolean ok=checked.computeIfAbsent(raw,this::readable);
+          states.put(id,ok?"ready":"lost");
+        }catch(Exception e){try{states.put(id,"lost");}catch(Exception ignored){}}
+      }
+      host.libraryEvent(states.toString());
+    });
+  }
   void selected(Uri tree){
     Set<String> ids=pending;pending=null;
     if(tree==null)return;
@@ -54,7 +71,7 @@ public final class VideoFolder {
       catch(Exception e){result="Проверка прервана. Проверь доступ и повтори импорт.";}
       final String message=result;
       host.runOnUiThread(()->{
-        scanning=false;
+        scanning=false;host.libraryEvent("null");
         if(!host.isDestroyed()&&!host.isFinishing())new AlertDialog.Builder(host)
           .setTitle("Локальные MP4").setMessage(message).setPositiveButton("Закрыть",null).show();
       });
