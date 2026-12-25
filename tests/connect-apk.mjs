@@ -15,9 +15,9 @@ const share=args[0]==='--share'||mp4
 const folder=args.includes('--folder'),archive=pilot||share?null:args.find(x=>x!=='--folder')
 const root='https://appassets.androidplatform.net'
 const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
-const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:8000000})
+const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:24000000})
 const assets=new Map(execFileSync('unzip',['-Z1',apk],{encoding:'utf8'}).split('\n')
- .filter(p=>p.startsWith('assets/')).map(p=>[p.slice(7),zip(p)]))
+ .filter(p=>p.startsWith('assets/')&&!p.startsWith('assets/ai/')).map(p=>[p.slice(7),zip(p)]))
 for(const path of ['engine','bridge','dot-contract','file-source'])assert.ok(assets.get(path+'.js').equals(readFileSync('connect/'+path+'.js')))
 for(const name of ['library.js','ui.css','studio.js','app.js']){
  let expected=readFileSync('public/'+name,'utf8').replace('let page=-10,','let page=-3,')
@@ -52,6 +52,11 @@ async function open(epoch){
    window.delta=0
    Date.now=()=>now()+window.delta
    window.calls=[]
+   window.LocalJobs={
+     seed:json=>{window.seedRows=JSON.parse(json)},
+     pause:flag=>{window.isPaused=flag},
+     poll:()=>JSON.stringify({total:window.seedRows?.filter(x=>x[1]).length||0,paused:!!window.isPaused,done:0,vectors:0,rows:[]})
+   }
    window.LocalVideos={choose:ids=>{window.videoIds=ids.split('\n')}}
    window.Publication={external:url=>calls.push(['open',url]),play:(id,online)=>calls.push(['play',id,online]),choose:id=>calls.push(['pick',id])}
    window.epoch=epoch
@@ -200,6 +205,13 @@ try{
    if(mp4){
      assert.ok(assets.get('local.js').equals(readFileSync('android/local.js')))
      for(const cls of ['VideoFolder','Mp4Batch'])assert.ok(dex.includes('Lapp/likerx/local/'+cls+';'))
+     assert.ok(assets.get('analysis.js').equals(readFileSync('android/analysis.js')))
+     await p.waitForFunction(()=>window.seedRows?.length===2475)
+     assert.equal(await p.evaluate(()=>seedRows.filter(x=>x[1]).length),30)
+     await p.getByRole('button',{name:'Пауза',exact:true}).click()
+     await p.waitForFunction(()=>window.isPaused)
+     await p.getByRole('button',{name:'Продолжить',exact:true}).click()
+     await p.waitForFunction(()=>!window.isPaused)
      await p.evaluate(async()=>{window.initial=JSON.stringify(await storage.snapshot())})
      await p.locator('header .import').click()
      await p.getByRole('button',{name:/Папка MP4/}).click()
@@ -214,7 +226,7 @@ try{
      await p.getByRole('button',{name:'Смотреть',exact:true}).click()
      assert.ok(await p.evaluate(()=>calls[0][0]==='play'&&calls[0][1]===records[0].id&&!calls[0][2]))
      assert.equal(errors+outside,0)
-     console.log('PASS APK upgrade, library unchanged, ID bridge and local play dispatch',result)
+     console.log('PASS 0.12: 30 caption inputs, pause/resume dispatch, APK upgrade, library unchanged, ID bridge and local play dispatch',result)
    }else{
    await p.evaluate(async()=>{
      const before=await storage.snapshot()
