@@ -1,0 +1,13 @@
+vosk.zip https://alphacephei.com/vosk/models/vosk-model-small-ru-0.22.zip
+vosk.aar https://repo.maven.apache.org/maven2/com/alphacephei/vosk-android/0.3.47/vosk-android-0.3.47.aar
+jna.aar https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.15.0/jna-5.15.0.aar
+tess.aar https://repo.maven.apache.org/maven2/com/rmtheis/tess-two/9.1.0/tess-two-9.1.0.aar
+rus.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata/3.04.00/rus.traineddata
+eng.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata/3.04.00/eng.traineddata
+ort.aar https://repo.maven.apache.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/1.23.2/onnxruntime-android-1.23.2.aar
+model_qint8_arm64.onnx https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/onnx/model_qint8_arm64.onnx
+tokenizer.json https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/resolve/e8f8c211226b894fcb81acc59f3b34ba3efd5f42/tokenizer.json
+tk.jar https://repo.maven.apache.org/maven2/ai/djl/huggingface/tokenizers/0.33.0/tokenizers-0.33.0.jar
+tk.aar https://repo.maven.apache.org/maven2/ai/djl/android/tokenizer-native/0.33.0/tokenizer-native-0.33.0.aar
+fb.aar https://repo.maven.apache.org/maven2/com/facebook/fbjni/fbjni/0.7.0/fbjni-0.7.0.aar
+ThirdPartyNotices.txt https://raw.githubusercontent.com/microsoft/onnxruntime/v1.23.2/ThirdPartyNotices.txt
