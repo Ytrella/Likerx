@@ -1,0 +1,40 @@
+name: Likerx source checks
+on:
+  push:
+    branches: [dev/local-merge]
+    paths: ['android/**', 'connect/**', 'public/**', 'tests/**', 'worker/**', 'build.mjs', '.github/workflows/likerx.yml']
+permissions: {}
+concurrency:
+  group: likerx-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.repository == 'Ytrella/Likerx' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact public revision without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 https://github.com/Ytrella/Likerx.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Offline core and regression notes
+        run: |
+          python3 tests/qa-report.py
+      - name: Attach redacted report
+        if: always()
+        run: |
+          if [ -f docs/QA_STATUS.md ]; then cat docs/QA_STATUS.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Verify signing recovery with a disposable key
+        run: bash tests/signing-check.sh
+      - name: Verify Media3 resources without building the app
+        run: |
+          export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          work=$(mktemp -d)
+          python3 android/media3.py "$work/cache" "$work/libs"
+          echo '<manifest package="test.resources"/>' > "$work/AndroidManifest.xml"
+          "$BUILD_TOOLS/aapt2" link --static-lib -I "$ANDROID_HOME/platforms/android-35/android.jar" --manifest "$work/AndroidManifest.xml" --java "$work/gen" --extra-packages "$(cat "$work/libs/packages")" -o "$work/resources.ap_" "$work/libs"/*.zip
+          javac -d "$work/classes" $(find "$work/gen" -name R.java)
+          python3 tests/dex-player.py "$work/classes" "$work/libs"/jars/*.jar
+          if test -r /dev/kvm && test -w /dev/kvm; then echo 'KVM available' >> "$GITHUB_STEP_SUMMARY"; fi
