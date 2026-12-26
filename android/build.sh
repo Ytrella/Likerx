@@ -1,8 +1,25 @@
 #!/bin/bash
 set -euo pipefail
 umask 077
+# Freeze until a permanent identity is restored from backup and verified.
+# These are PUBLIC release coordinates. Never commit the keystore or password.
+expected_package=''
+expected_cert_sha256=''
+last_version_code=13
+if [[ ! "$expected_cert_sha256" =~ ^[0-9a-f]{64}$ || -z "$expected_package" ]]; then
+  echo 'Release blocked: no verified signing identity. See BUGS.md.' >&2
+  exit 78
+fi
+export LC_ALL=C
 : "${ANDROID_JAR:?}" "${BUILD_TOOLS:?}" "${ECJ:?}" "${KEYSTORE:?}" "${STOREPASS:?}"
 out="${1:?absolute output .apk outside the repository}"
+case "$(realpath "$KEYSTORE")" in
+  "$(git rev-parse --show-toplevel)"/*) echo 'Keep the keystore outside Git' >&2; exit 78 ;;
+esac
+signing_pass=$STOREPASS
+unset STOREPASS
+actual_cert=$(STOREPASS="$signing_pass" keytool -exportcert -alias likerx -keystore "$KEYSTORE" -storepass:env STOREPASS | sha256sum | cut -d' ' -f1)
+[[ "$actual_cert" == "$expected_cert_sha256" ]] || { echo 'Signing certificate mismatch' >&2; exit 78; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work"/{classes,res/drawable,assets}
@@ -41,6 +58,11 @@ java -jar "$ECJ" -proc:none -source 1.8 -target 1.8 -encoding UTF-8 -classpath "
 "$BUILD_TOOLS/d8" --min-api 28 --lib "$ANDROID_JAR" --output "$work" "$work/classes/app/likerx/local/"*.class "$work/classes/lab/likerx/tok/"*.class "${deps[@]}"
 (cd "$work"; zip -q -r base.apk classes*.dex lib assets/ai)
 "$BUILD_TOOLS/zipalign" -f -p 4 "$work/base.apk" "$work/aligned.apk"
-"$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-pass env:STOREPASS --v4-signing-enabled false --out "$out" "$work/aligned.apk"
-"$BUILD_TOOLS/apksigner" verify --verbose "$out"
-"$BUILD_TOOLS/aapt2" dump permissions "$out"
+STOREPASS="$signing_pass" "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" --ks-key-alias likerx --ks-pass env:STOREPASS --v4-signing-enabled false --out "$work/signed.apk" "$work/aligned.apk"
+signers=$("$BUILD_TOOLS/apksigner" verify --print-certs "$work/signed.apk" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p')
+[[ "$signers" == "$expected_cert_sha256" ]] || { echo 'Unexpected APK signer' >&2; exit 78; }
+identity=$("$BUILD_TOOLS/aapt2" dump badging "$work/signed.apk" | sed -n '1p')
+[[ "$identity" == "package: name='$expected_package' "* ]] || { echo 'Package mismatch' >&2; exit 78; }
+version=$(sed -n "s/.*versionCode='\\([0-9]*\\)'.*/\\1/p" <<< "$identity")
+[[ "$version" =~ ^[0-9]+$ && "$version" -gt "$last_version_code" ]] || { echo 'Increase versionCode' >&2; exit 78; }
+mv "$work/signed.apk" "$out"
