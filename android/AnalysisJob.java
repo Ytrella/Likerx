@@ -77,12 +77,15 @@ public final class AnalysisJob extends JobService {
         boolean old=c.moveToFirst();
         if(text==null)text=old?c.getString(1):"";
         text=LocalAnalysis.clean(text,1400);
-        if(version.isEmpty()&&text.isEmpty()&&!old)return;
+        if(version.isEmpty()&&text.isEmpty()&&!old){
+          if(force)throw new IllegalStateException("Missing analysis source");
+          return;
+        }
         if(!old||force||!version.equals(c.getString(0))){
           d.execSQL("INSERT OR REPLACE INTO task(id,rev,caption,phase,payload,token) VALUES(?,?,?,?,?,?)",
             new Object[]{id,version,text,version.isEmpty()?2:0,"{}",UUID.randomUUID().toString()});
         }else if(!text.equals(c.getString(1))){
-          d.execSQL("UPDATE task SET caption=?, phase=min(phase,2),token=? WHERE id=?",new Object[]{text,UUID.randomUUID().toString(),id});
+          d.execSQL("UPDATE task SET caption=?, phase=min(phase,2),vec=NULL,changed=1,token=? WHERE id=?",new Object[]{text,UUID.randomUUID().toString(),id});
         }
         d.setTransactionSuccessful();
       }finally{d.endTransaction();}
@@ -113,6 +116,7 @@ public final class AnalysisJob extends JobService {
             catch(Exception|LinkageError err){data.put("speechError",err.getClass().getSimpleName());}
           }
         }else{
+          data.remove("vectorError");
           String text=caption+" "+data.optString("title")+" "+data.optString("ocr")+" "+data.optString("speech");
           if(!LocalEncoder.evidence(text).isEmpty()){
             float[] values=ai.vector(text);
@@ -181,7 +185,16 @@ public final class AnalysisJob extends JobService {
       }));
     }
     @JavascriptInterface public void retry(String id){
-      if(Publication.valid(id))s.bind(id);
+      if(!Publication.valid(id))return;
+      index.execute(()->{
+        try{
+          s.submit(id,null,true);
+          host.retryResult(id,true);
+        }catch(Exception e){
+          s.note("Ошибка регистрации повтора");
+          host.retryResult(id,false);
+        }
+      });
     }
     @JavascriptInterface public void pause(boolean flag){
       s.prefs.edit().putBoolean("paused",flag).commit();

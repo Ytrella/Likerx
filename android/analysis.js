@@ -4,6 +4,16 @@
  let stats={},busy=false,last='',timer,serial=0,hits=[],asked='',ready=false
  window.jobStats=()=>stats
  window.redo=new Set()
+ const registering=new Set()
+ window.lxRetried=(id,ok)=>{
+   registering.delete(id)
+   if(!ok){
+     redo.delete(id)
+     tip('Не удалось поставить анализ в очередь')
+     window.updateJobs?.([{id}])
+   }
+   setTimeout(poll,0)
+ }
  function seed(){
    if(!loaded||demo)return
    const json=JSON.stringify(records.filter(r=>/^\d+$/.test(r.id)).map(r=>[r.id,[r.caption,...(!r.analysis?.local?[r.analysis?.speech,r.analysis?.ocr]:[])].filter(Boolean).join(' ').slice(0,1400)]))
@@ -39,19 +49,26 @@
    if(busy||document.hidden||!loaded||demo)return
    busy=true
    try{
+     const activeAtPoll=new Set(redo)
      const s=JSON.parse(LocalJobs.poll())
      if(!s)return
      stats=s
      window.updateJobs?.()
      if(!s.rows.length||(dlg.open&&!dlg.querySelector('#aiPanel,#postPanel')))return
-     const byId=new Map(s.rows.map(x=>[x.id,x]))
+     // Do not mistake a previous, unacknowledged result for the new run.
+     const rowsToApply=s.rows.filter(x=>!registering.has(x.id))
+     if(!rowsToApply.length)return
+     const byId=new Map(rowsToApply.map(x=>[x.id,x]))
      const updated=await storage.connect('analysis12',true,(_,rows)=>{
        const writes=rows.filter(r=>byId.has(r.id)).map(r=>apply(r,byId.get(r.id)))
        return {writes,reply:writes}
      })
-     for(const x of s.rows){
+     for(const x of rowsToApply){
        LocalJobs.ack(x.token)
-       if(x.phase===3&&redo.delete(x.id))tip('Повторный анализ завершён · открой результаты')
+       if(x.phase===3&&activeAtPoll.has(x.id)&&!registering.has(x.id)&&redo.delete(x.id)){
+         const failed=x.fileError||x.analysisError||x.speechError||x.ocrError||x.vectorError
+         tip(failed?'Анализ завершён с ошибкой · открой результаты':'Повторный анализ завершён · открой результаты')
+       }
      }
      for(const row of updated){
        const i=records.findIndex(r=>r.id===row.id)
@@ -64,6 +81,8 @@
  }
  window.lxRetry=i=>{
    const id=records[i].id
+   if(redo.has(id))return tip('Анализ уже в очереди')
+   registering.add(id)
    redo.add(id)
    LocalJobs.retry(id)
    LocalJobs.start()

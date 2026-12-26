@@ -2,8 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import '../public/import.js'
-const {parseLibraryCopy,mergeProfile,emptyProfile,selectRows}=Function('films','people','programs',readFileSync('public/library.js','utf8')+
-  ';return {parseLibraryCopy,mergeProfile,emptyProfile,selectRows}')([0,1],[0,1],[[0,0,0,[1,2]]])
+const {parseLibraryCopy,mergeProfile,emptyProfile,selectRows,planImport}=Function('films','people','programs',readFileSync('public/library.js','utf8')+
+  ';return {parseLibraryCopy,mergeProfile,emptyProfile,selectRows,planImport}')([0,1],[0,1],[[0,0,0,[1,2]]])
 const record={...parseShared('https://www.tiktok.com/share/video/7000000000000000000/')[0],
   folder:0,title:'T',date:'',sources:{favorite:'',like:''},added:10,locked:true,retryAt:100,failures:1,available:false,
   books:[{name:'N',author:'A',stage:'Читаю',genre:'G'}]}
@@ -40,4 +40,33 @@ test('Bounded search keeps the total, includes undated flags and invalidates aft
  assert.equal(selectRows(rows,-3,'еж').length,1)
  rows[12]={...rows[12],title:'Книга'}
  assert.equal(selectRows(rows,-3,'еж').length,0)
+})
+test('Restore category origin and last TikTok status, never copy device grants or index',()=>{
+ const row={...record,locked:false,autoFolder:true,indexed:true,analysisPhase:3,
+   availability:{state:'temporary',at:10,reason:'HTTP 503'},
+   analysis:{local:true,filtered:true,ocr:'',audio:false}}
+ const out=parse({...base,rows:[row]}).rows[0]
+ assert.deepEqual(out.availability,row.availability)
+ assert.equal(out.autoFolder,true)
+ assert.equal(out.indexed,undefined)
+ assert.equal(out.analysisPhase,undefined)
+ assert.deepEqual(out.analysis,{filtered:true,ocr:'',audio:false})
+})
+test('Dot QA 0121: restore existing ID, preview and commit agree, preserve local edits',()=>{
+ const old={...record,folder:-1,title:'',locked:false,books:undefined}
+ const incoming=parse({...base,rows:[{...record,analysis:{filtered:true,ocr:'OCR',speech:'ASR',local:true}}]}).rows
+ const preview=planImport([old],incoming,0,{restore:true,preview:true})
+ const merged=planImport([old],incoming,0,{restore:true})
+ assert.equal(preview.updated.length,1)
+ assert.deepEqual(merged.rows,preview.updated)
+ const [out]=merged.rows
+ assert.equal(out.folder,0)
+ assert.equal(out.locked,true)
+ assert.equal(out.title,record.title)
+ assert.deepEqual(out.books,record.books)
+ assert.deepEqual(out.analysis,{filtered:true,ocr:'OCR',speech:'ASR'})
+ assert.equal(planImport(merged.rows,incoming,0,{restore:true}).updated.length,0)
+ const manual={...old,locked:true,folder:4,title:'Local',analysis:{local:true,speech:'Existing'}}
+ assert.deepEqual(planImport([manual],incoming,0,{restore:true}).rows,[manual])
+ assert.equal(planImport([old],incoming).updated.length,0)
 })

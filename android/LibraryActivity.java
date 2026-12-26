@@ -105,6 +105,12 @@ public final class LibraryActivity extends Activity {
       if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxSearchReply&&window.lxSearchReply("+ticket+","+answer+")",null);
     });
   }
+  void retryResult(String id,boolean ok){
+    runOnUiThread(()->{
+      if(web!=null&&!isDestroyed())web.evaluateJavascript(
+        "window.lxRetried&&window.lxRetried("+org.json.JSONObject.quote(id)+","+ok+")",null);
+    });
+  }
   void libraryEvent(String payload){
     runOnUiThread(()->{
       if(web!=null&&!isDestroyed())web.evaluateJavascript("window.lxInventory&&window.lxInventory("+payload+")",null);

@@ -11,6 +11,7 @@ const {chromium}=createRequire(import.meta.url)('playwright')
 const [apk,...args]=process.argv.slice(2)
 const pilot=args[0]==='--pilot'?args[1]:null
 const mp4=args[0]==='--mp4'
+const overlay=mp4&&args.includes('--source-ui')
 const share=args[0]==='--share'||mp4
 const folder=args.includes('--folder'),archive=pilot||share?null:args.find(x=>x!=='--folder')
 const root='https://appassets.androidplatform.net'
@@ -18,6 +19,10 @@ const profile=mkdtempSync(join(tmpdir(),'connect-check-'))
 const zip=path=>execFileSync('unzip',['-p',apk,path],{maxBuffer:24000000})
 const assets=new Map(execFileSync('unzip',['-Z1',apk],{encoding:'utf8'}).split('\n')
  .filter(p=>p.startsWith('assets/')&&!p.startsWith('assets/ai/')).map(p=>[p.slice(7),zip(p)]))
+if(overlay){
+ console.log('SOURCE UI ONLY: baseline APK with JS overrides, no native execution')
+ for(const name of ['guide.js','analysis.js'])assets.set(name,readFileSync('android/'+name))
+}
 for(const path of ['engine','bridge','dot-contract','file-source'])assert.ok(assets.get(path+'.js').equals(readFileSync('connect/'+path+'.js')))
 for(const name of ['library.js','ui.css','studio.js','app.js']){
  let expected=readFileSync('public/'+name,'utf8').replace('let page=-10,','let page=-3,')
@@ -25,9 +30,11 @@ for(const name of ['library.js','ui.css','studio.js','app.js']){
  expected=expected.replace('for(const r of records){if(r.folder','for(const r of records){if(globalThis.lxHidden?.(r))continue;if(r.folder')
    .replace('records.filter(r=>r.folder<0)','records.filter(r=>r.folder<0&&!globalThis.lxHidden?.(r))')
  if(name==='ui.css')expected+=readFileSync('android/guide.css','utf8')
+ if(overlay&&name==='library.js')assets.set(name,Buffer.from(expected))
  assert.ok(assets.get(name).toString()===expected,name)
 }
 assert.ok(assets.get('availability.js').equals(readFileSync('android/availability.js')))
+if(overlay)assets.set('intake.js',Buffer.from(readFileSync('public/intake.js','utf8').replaceAll('demo=!records.length','demo=false')))
 assert.ok(assets.get('intake.js').toString()===readFileSync('public/intake.js','utf8').replaceAll('demo=!records.length','demo=false'))
 assert.ok(assets.get('connect.js').equals(readFileSync('android/connect.js')))
 assert.ok(![...assets.keys()].some(p=>/\.json$|\.zip$|fixture|benchmark|\.p12$|tests\//.test(p)))
@@ -244,6 +251,20 @@ try{
      await click('Результаты ИИ')
      await click('Запустить ИИ')
      assert.ok(await p.evaluate(()=>retried===records[0].id&&document.querySelector('#postPanel').innerText.includes('поставлен в очередь')))
+     // A completed result can already be waiting when the user requests a retry.
+     await p.evaluate(()=>{
+       window.response={id:retried,phase:3,token:'previous',indexed:true}
+       LocalJobs.poll=()=>{window.reads=(window.reads||0)+1;return JSON.stringify({total:1,done:1,vectors:1,rows:response?[response]:[]})}
+       LocalJobs.ack=t=>{window.acked=t;window.response=null}
+     })
+     await p.waitForFunction(()=>window.reads>0)
+     assert.ok(await p.evaluate(()=>redo.has(retried)&&!window.acked))
+     await p.evaluate(()=>{response.token='new';lxRetried(retried,true)})
+     await p.waitForFunction(()=>window.acked==='new'&&!redo.has(retried))
+     assert.ok(await p.evaluate(async()=>{
+       const record=(await storage.snapshot()).rows.find(r=>r.id===retried)
+       return record.indexed&&record.locked&&record.folder===4
+     }))
      await p.evaluate(()=>lxInventory({[records[0].id]:'lost'}))
      await click('К публикации')
      assert.ok(await p.evaluate(()=>document.querySelector('#postPanel').innerText.includes('доступ отозван')))

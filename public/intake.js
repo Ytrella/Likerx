@@ -31,7 +31,7 @@ function inspectLinks(){
  previewRows($('#result'),rows,parseShared.stats)
 }
 function previewRows(out,rows,stats={},verify=false,profile,fingerprint){
- const {added,updated}=demo&&verify?{added:rows,updated:[]}:planImport(demo?[]:records,rows,0,{preview:true})
+ const {added,updated}=demo&&verify?{added:rows,updated:[]}:planImport(demo?[]:records,rows,0,{preview:true,restore:!!profile})
  const profileChanged=profile&&JSON.stringify(state())!==JSON.stringify(mergeProfile(state(),profile))
  const incoming=added.concat(updated)
  const duplicates=rows.length-incoming.length+(stats.duplicates||0)

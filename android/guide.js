@@ -28,7 +28,7 @@
  }
  const photo=r=>!r.coverDeferred&&coverUrl(r.cover).startsWith('data:')
  const linked=r=>inventory?.[r.id]==='lost'||localReady(r)
- const data=r=>linked(r)||r.caption||r.analysis||r.indexed
+ const data=r=>linked(r)||r.caption||r.analysis||r.indexed||r.analysisPhase||r.vectorError
  const fileLabel=r=>localReady(r)?'Видео на телефоне':inventory?.[r.id]==='lost'?'Доступ потерян':'Только ссылка'
  const counts=()=>records.reduce((a,r)=>{
    if(linked(r))a.bound++
@@ -96,7 +96,7 @@
  }
  function aiBody(){
    const s=jobStats()
-   const enabled=records.some(r=>localReady(r)||r.caption)
+   const enabled=records.some(r=>/^\d{5,24}$/.test(r.id)&&(localReady(r)||r.caption||r.analysis?.speech||r.analysis?.ocr))
    return '<p role=status>'+esc(progress())+'</p>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+
     (s.total?'<progress style="width:100%" value="'+s.done+'" max="'+s.total+'"></progress>':'')+
     '<p>Подписи подходят для сортировки и поиска. Обложка, распознавание текста в кадре и речи требуют файла.</p>'+
@@ -139,10 +139,10 @@
      line('Категория',(cats[r.folder]||'Не определена')+(r.locked?' · вручную':r.autoFolder?' · автоматически':''))+
      (a.fileError||a.analysisError?line('Ошибка анализа',a.fileError||a.analysisError):'')+line('Текст в кадре · OCR',error('ocrError')||a.ocr||(a.ocr===''?'Уверенно прочитать текст не удалось':empty))+
      line('Русская речь',error('speechError')||a.speech||(a.audio===false?'Нет аудиодорожки':a.speech===''?'Речь не распознана':empty))+
-     line('Поиск по смыслу',r.vectorError?'Ошибка · '+r.vectorError:r.indexed?'В индексе':pending?'Обрабатывается':'В индексе пока нет')+
+     line('Поиск по смыслу',pending?'Обрабатывается':r.vectorError?'Ошибка · '+r.vectorError:r.indexed?'В индексе':'В индексе пока нет')+
      '<p class=muted>Проверяются три кадра и до 30 секунд речи. Возможны ошибки.</p>'+
      (pending?'<p role=status>Анализ поставлен в очередь · '+esc(progress())+'</p>':'')+
-     tools((ok||r.caption?btn('lxRetry('+i+')',r.analysisPhase?'Повторить анализ':'Запустить ИИ'):'')+btn('aiPanel()','Очередь ИИ')+btn('edit('+i+')','К публикации'))+'</div>')
+     tools((numeric&&!pending&&(ok||r.caption||a.ocr||a.speech)?btn('lxRetry('+i+')',r.analysisPhase?'Повторить анализ':'Запустить ИИ'):'')+btn('aiPanel()','Очередь ИИ')+btn('edit('+i+')','К публикации'))+'</div>')
  }
  window.addEventListener('likerx-open',()=>refresh(true))
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(true)})

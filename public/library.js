@@ -94,6 +94,12 @@ function cleanRecord(raw){
    title:chars(raw.title),locked:raw.locked===true,checked:raw.checked===true,added:Number.isSafeInteger(raw.added)?raw.added:0}
  for(const k of ['retryAt','failures'])if(Number.isSafeInteger(raw[k])&&raw[k]>=0)r[k]=raw[k]
  if(typeof raw.available==='boolean')r.available=raw.available
+ if(!r.locked&&r.folder>=0&&raw.autoFolder===true)r.autoFolder=true
+ const status=raw.availability
+ if(status&&['available','private','deleted','missing','region','network','temporary','unchecked'].includes(status.state)&&
+    Number.isSafeInteger(status.at)&&status.at>0){
+   r.availability={state:status.state,at:status.at,reason:chars(status.reason,200)}
+ }
  if(raw.sources)r.sources=Object.fromEntries(['like','favorite','share'].filter(k=>typeof raw.sources[k]==='string').map(k=>[k,chars(raw.sources[k],20)]))
  const cover=coverUrl(raw.cover)
  if(cover){
@@ -193,6 +199,31 @@ function enrichImport(old,incoming){
  }
  return next
 }
+// Only fill gaps on a matching original ID from a validated v2 backup.
+// Never bind a device URI, reuse an index or mix evidence from a local MP4.
+function restoreMissing(old,row){
+ let next=old
+ if(!old.locked&&old.folder<0&&!old.title&&!old.books?.length&&row.folder>=0){
+   next={...next,folder:row.folder,title:row.title,locked:row.locked,checked:old.checked||row.checked}
+   if(row.autoFolder)next.autoFolder=true
+   if(row.folder===0&&row.books?.length)next.books=row.books
+ }
+ if(!old.availability&&row.availability)next={...next,availability:row.availability}
+ if(!old.analysis?.local&&row.analysis){
+   const evidence={...old.analysis}
+   let changed=false
+   for(const k of ['title','author','duration','width','height','speech','audio','ocr']){
+     if(k==='ocr'&&row.analysis.filtered!==true)continue
+     if((evidence[k]==null||evidence[k]==='')&&row.analysis[k]!=null&&row.analysis[k]!==evidence[k]){
+       evidence[k]=row.analysis[k]
+       if(k==='ocr')evidence.filtered=true
+       changed=true
+     }
+   }
+   if(changed)next={...next,analysis:evidence}
+ }
+ return next
+}
 function planImport(existing,incoming,start=Date.now()*1000,{preview=false,restore=false}={}){
  const byId=new Map()
  const aliases=new Map()
@@ -210,7 +241,8 @@ function planImport(existing,incoming,start=Date.now()*1000,{preview=false,resto
      added.set(row.id,fresh);byId.set(row.id,fresh);remember(fresh)
      continue
    }
-   const old=byId.get(id),next=enrichImport(old,row)
+   const old=byId.get(id),basic=enrichImport(old,row)
+   const next=restore&&id===row.id?restoreMissing(basic,row):basic
    if(next===old)continue
    byId.set(id,next)
    if(added.has(id))added.set(id,next)
