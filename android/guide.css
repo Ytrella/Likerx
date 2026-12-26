@@ -15,3 +15,5 @@
 #postPanel small,#postPanel .muted,#lxHint{color:#b9bac1}
 .lxItem{width:100%;text-align:left}
 #aiPanel progress{accent-color:var(--acc)}
+#lxLibrary .lxTools button[onclick="aiPanel()"]{min-height:48px;flex:1 0 auto;background:var(--acc);color:#101115;font-weight:700}
+#aiPanel [role=status]{font-size:18px;font-weight:600}

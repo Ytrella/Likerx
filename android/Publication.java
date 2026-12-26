@@ -40,7 +40,7 @@ public final class Publication {
   }
   void close(){
     if(playing!=null)release(playing);
-    if(dialog!=null){dialog.dismiss();dialog=null;}
+    if(dialog!=null){dialog.dismiss();dialog=null;PlaybackTrace.finish();}
   }
   @JavascriptInterface public void external(String url){openOriginal(url,false);}
   @JavascriptInterface public void browser(String url){openOriginal(url,true);}
@@ -81,22 +81,21 @@ public final class Publication {
       grants.write("video_"+id,uri.toString());
       AnalysisJob.store(host).bind(id);host.libraryEvent("null");
     }catch(Exception e){host.toast("Постоянный доступ не выдан. Файл откроется один раз");}
-    PlaybackTrace.begin();PlaybackTrace.stage("picker");show(id,uri);
+    show(id,uri,"picker");
   }
   @JavascriptInterface public void play(String id,boolean ignored){
     if(!valid(id)||worker.isShutdown())return;
     worker.execute(()->{
-      PlaybackTrace.begin();
       try{
         String raw=grants.video(id);
-        if(raw==null){PlaybackTrace.stage("no binding");PlaybackTrace.finish();missing(id,false);return;}
+        if(raw==null){PlaybackTrace.begin();PlaybackTrace.stage("no binding");PlaybackTrace.finish();missing(id,false);return;}
         Uri file=Uri.parse(raw);
         try(android.os.ParcelFileDescriptor fd=host.getContentResolver().openFileDescriptor(file,"r")){
           if(fd==null)throw new IOException();
-          PlaybackTrace.stage("read permission OK");
+
         }
-        host.runOnUiThread(()->{if(host.visible&&!host.isDestroyed()&&!host.isFinishing())show(id,file);});
-      }catch(Exception e){PlaybackTrace.failure(e);PlaybackTrace.finish();missing(id,true);}
+        host.runOnUiThread(()->{if(host.visible&&!host.isDestroyed()&&!host.isFinishing())show(id,file,"read permission OK");});
+      }catch(Exception e){PlaybackTrace.begin();PlaybackTrace.failure(e);PlaybackTrace.finish();missing(id,true);}
     });
   }
   private void missing(String id,boolean denied){
@@ -110,8 +109,11 @@ public final class Publication {
         .setNegativeButton("Закрыть",null).show();
     });
   }
-  private void show(String id,Uri file){
+  private void show(String id,Uri file,String source){
     close();
+    PlaybackTrace.begin();
+    PlaybackTrace.stage(source);
+    PlaybackTrace.stage("dialog");
     AlertDialog.Builder builder=new AlertDialog.Builder(host)
       .setPositiveButton("В TikTok",(d,w)->external(link(id)))
       .setNegativeButton("Закрыть",null)
@@ -127,7 +129,7 @@ public final class Publication {
       try{
         PlaybackTrace.stage("Media3 build");
         ExoPlayer exo=new ExoPlayer.Builder(host).build();
-        playing=exo;dialog.setOnDismissListener(d->release(exo));
+        PlaybackTrace.stage("Media3 constructed");playing=exo;dialog.setOnDismissListener(d->release(exo));
         exo.addListener(new Player.Listener(){
           public void onRenderedFirstFrame(){if(playing==exo){PlaybackTrace.stage("first frame");feedback.setText("");}}
           public void onVideoSizeChanged(VideoSize size){
@@ -137,22 +139,22 @@ public final class Publication {
               if(scale>0)surface.setLayoutParams(new FrameLayout.LayoutParams((int)(scale*size.width),(int)(scale*size.height),Gravity.CENTER));
             });
           }
-          public void onPlayerError(PlaybackException e){PlaybackTrace.stage(e.getErrorCodeName());PlaybackTrace.failure(e);feedback.setText("Файл подключён. Ошибка Media3 · "+e.getErrorCodeName()+" · Проверь формат и кодек.");}
+          public void onPlayerError(PlaybackException e){if(playing!=exo)return;PlaybackTrace.stage(e.getErrorCodeName());PlaybackTrace.failure(e);feedback.setText("Файл подключён. Ошибка Media3 · "+e.getErrorCodeName()+" · Проверь формат и кодек.");}
         });
         frame.setOnClickListener(v->{
           if(exo.getPlaybackState()==Player.STATE_ENDED)exo.seekTo(0);
           if(exo.isPlaying())exo.pause();else exo.play();
         });
-        exo.setVideoSurfaceView(surface);
-        exo.setMediaItem(MediaItem.fromUri(file));
+        PlaybackTrace.stage("surface");exo.setVideoSurfaceView(surface);
+        PlaybackTrace.stage("media item");exo.setMediaItem(MediaItem.fromUri(file));
         PlaybackTrace.stage("prepare");exo.prepare();exo.play();
       }catch(RuntimeException|LinkageError error){
-        PlaybackTrace.failure(error);close();
+        PlaybackTrace.failure(error);close();PlaybackTrace.begin();PlaybackTrace.stage("system fallback");
         VideoView fallback=new VideoView(host);
         dialog=builder.setView(fallback).create();
-        dialog.setOnDismissListener(d->fallback.stopPlayback());
+        dialog.setOnDismissListener(d->{fallback.stopPlayback();if(dialog==d)PlaybackTrace.finish();});
         dialog.show();dialog.getWindow().setLayout(-1,-1);
-        fallback.setOnErrorListener((mp,what,extra)->{host.toast("Ошибка системного плеера · "+what+" / "+extra);return true;});
+        fallback.setOnErrorListener((mp,what,extra)->{PlaybackTrace.stage("system error "+what+"/"+extra);host.toast("Ошибка системного плеера · "+what+" / "+extra);return true;});
         fallback.setVideoURI(file);fallback.start();
         host.toast("Media3 не запустился. Системный плеер");
       }

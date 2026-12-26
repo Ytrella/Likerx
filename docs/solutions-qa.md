@@ -1,0 +1,22 @@
+# Likerx Local · приёмка Android 0.12.1
+
+Обзор от 27.12.2026. Даты в таблице относятся к открытию задач. Записи в трекерах не доказывают причину сбоя Likerx.
+
+**Сначала получить причину падения «Смотреть» на существующей сборке.** По [плану Dot](https://github.com/Ytrella/Likerx/blob/research/specs/QA_GATE_LATEST.md) проверяем пакет app.likerx.review v13, а не стандартное имя из манифеста. Оставить данные и старую установку. Сопоставить APK и ревизию с [аудитом](https://github.com/Ytrella/Likerx/blob/research/research/QA_0121_INDEPENDENT_AUDIT.md). Новую сборку и выпуск отложить до диагностики.
+
+| Проект и лицензия | Зависимости и назначение | Открытый вопрос и решение |
+|---|---|---|
+| [Media3 ExoPlayer](https://github.com/androidx/media) · [Apache 2.0](https://github.com/androidx/media/blob/release/LICENSE) | Уже используется 1.5.1. В [скрипте](../android/media3.py) вручную извлекаются classes.jar. Проверить транзитивные зависимости, ресурсы и R-классы по стеку. | [#3634](https://github.com/androidx/media/issues/3634), 13.12.2026, перенос поверхности на Fire TV. Проверить закрытие и повторный запуск. Сохранить основной плеер до диагноза. |
+| [LibVLC Android](https://github.com/videolan/vlc-android#license) · LGPLv2 для движка, GPL для приложения | [libvlc-all AAR](https://central.sonatype.com/artifact/org.videolan.android/libvlc-all), JNI, нативные библиотеки. Проверить ABI arm64, страницы 16 КБ, размер и состав лицензий конкретной версии. | [Трекер VideoLAN](https://code.videolan.org/videolan/vlc-android/-/issues) закрыл доступ, открытый дефект не подтверждён. Только сравнительная проба при доказанной проблеме декодера. |
+| [Maestro](https://github.com/mobile-dev-inc/Maestro/blob/main/LICENSE) · Apache 2.0 | [CLI](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli), Java 17+, ADB, устройство. Начать с коротких YAML-сценариев без изменения APK. | [#3859](https://github.com/mobile-dev-inc/Maestro/issues/3859), 20.12.2026, иерархия свыше 4 МБ. Сначала проверить видимость кнопок WebView и системного выбора файла. |
+| [Appium](https://github.com/appium/appium/blob/master/LICENSE) + [UiAutomator2](https://github.com/appium/appium-uiautomator2-driver) · Apache 2.0 | Node.js, npm, JDK, Android SDK, ADB. Для DOM нужны отладочный WebView и совместимый ChromeDriver. Драйвер 9+ требует Appium 4. Закрепить совместимую пару, не включать отладку в релизе. | [#1139](https://github.com/appium/appium-uiautomator2-driver/issues/1139), 23.12.2026, одновременные сессии устройства. Одна сессия на устройство. Использовать при нехватке возможностей Maestro. |
+| [AndroidX Test](https://github.com/android/android-test/blob/main/LICENSE) · Apache 2.0 | [UI Automator](https://developer.android.com/training/testing/other-components/ui-automator), инструментальные тесты и отдельный тестовый пакет. Для системного проводника и разрешений. | [#1015](https://github.com/android/android-test/issues/1015), 17.07.2021, WebView на API 26–27. Ниже минимума Likerx API 28. Проверить видимость элементов на целевом устройстве. |
+| [fastlane](https://github.com/fastlane/fastlane/blob/master/LICENSE) · MIT | [Ruby и Bundler](https://docs.fastlane.tools/getting-started/android/setup/). Может запускать существующие команды CI. Для Play нужен отдельный доступ. | [#20892](https://github.com/fastlane/fastlane/issues/20892), 28.11.2022, зависание supply. Отложить до решения о распространении. |
+
+## Минимальная проверка
+
+1. На физическом ARM64 собрать локально [Logcat](https://developer.android.com/tools/logcat) с AndroidRuntime, цепочкой исключений, сигналами и причиной завершения процесса. При падении остановиться. Не отправлять исходные логи, пути и личные файлы в GitHub. Для ADB и CLI нужен отдельный стенд с подключённым телефоном.
+2. Один разрешённый локальный MP4 H.264/AAC без сети, сначала ИИ остановлен, затем работает. Разделить автоматический старт после привязки и повторное «Смотреть». Проверить возврат из фона, повтор, отзыв доступа. Фиксировать первый кадр, продвижение позиции и звук раздельно. Успешный клик ничего не говорит о декодировании.
+3. Повторить восстановление копии в пустую базу и при совпадающем ID. Проверить сохранность OCR, категории и ручной правки. Локальная синхронизация выбранного документа не подтверждает интернет-доступ к лайкам. Онлайн-видео остаётся у Dot.
+
+Обзор документов и кода. Запуск инструментов и аппаратная приёмка не проводились.

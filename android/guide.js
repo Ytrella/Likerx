@@ -44,32 +44,36 @@
  const tools=body=>'<div class="tools lxTools">'+body+'</div>'
  const draw=drawScreen
  drawScreen=()=>{
+   document.getElementById('lxLibrary')?.remove()
    draw()
    if(!loaded||demo)return
    if(searchMode){window.searchHint?.();return}
-   if(![-3,-2,-1,-15,-14].includes(page))return
-   const bar=document.querySelector('.tabs')
-   if(!bar)return
+   if(page<0&&![-3,-2,-1,-15,-14,-20].includes(page))return
+   const bar=document.querySelector('#title .tabs, main .tabs')
    const c=counts()
-   const panel='<div class="lxBar"><div class="lxCounts"><span>Публикаций <b>'+records.length+'</b></span>'+
+   const panel='<div id="lxLibrary" class="lxBar"><div class="lxCounts"><span>Публикаций <b>'+records.length+'</b></span>'+
      '<button onclick="lxList(1)">С видео <b>'+c.ready+'</b></button><button onclick="lxList(2)">С обложкой <b>'+c.photos+'</b></button></div>'+
-     (records.length?tools(btn('videoHelp()','Добавить MP4')+btn('aiPanel()','ИИ и результаты')+btn('lxFind()','Поиск'))+
+     tools(btn('aiPanel()','ИИ и результаты',true)+(records.length?btn('videoHelp()','Добавить MP4')+btn('lxFind()','Поиск'):''))+
+     (records.length?
       '<small id="lxMeter">'+esc(progress())+'</small>':
       '<p>Перенеси библиотеку из 0.12. В старом приложении выбери «Импорт» → «Резервная копия» → «Скачать копию».</p>'+tools(btn('restoreBox()','Восстановить JSON',true)+btn('importBox()','Импорт TikTok')))+'</div>'
-   bar.insertAdjacentHTML('beforebegin',panel)
+   if(bar)bar.insertAdjacentHTML('beforebegin',panel)
+   else main.insertAdjacentHTML('beforebegin',panel)
  }
+ const failed=r=>r.vectorError||['fileError','frameError','analysisError','ocrError','speechError'].some(k=>r.analysis?.[k])
+ window.lxResult=i=>{edit(i);postResults()}
  window.lxList=(type,more=false)=>{
    if(!more)listSize=30;else listSize+=30
-   const rows=records.flatMap((r,i)=>(type===1?linked(r):type===2?photo(r):data(r)||r.autoFolder)?[i]:[])
+   const rows=records.flatMap((r,i)=>(type===1?linked(r):type===2?photo(r):type===3?failed(r):data(r)||r.autoFolder)?[i]:[])
    const c=counts()
-   modal(['Результаты ИИ','Видео на телефоне','Обложки'][type],
+   modal(['Результаты ИИ','Видео на телефоне','Обложки','Ошибки обработки'][type],
      '<p>'+(type===1?'Подключено к публикациям · '+c.bound+' · читаются '+c.ready:type===2?'Обложек · '+c.photos:esc(progress()))+'</p>'+
      (!rows.length?'<p>Подключи локальный файл в карточке или выбери папку MP4.</p>':'')+
      tools(btn('videoHelp()','Добавить MP4')+(type===0?btn('lxFind()','Поиск по смыслу'):''))+
      rows.slice(0,listSize).map(i=>{
        const r=records[i],a=r.analysis||{}
-       const info=[fileLabel(r),cats[r.folder],a.ocr?'OCR':'',a.speech?'Речь':'',r.indexed?'В поиске':''].filter(Boolean).join(' · ')
-       return '<button class="item lxItem" onclick="edit('+i+')">'+cover(i)+'<span>'+esc(titleOf(r))+'<small>'+esc(info)+'</small></span></button>'
+       const info=[failed(r)?'Ошибка':'',fileLabel(r),cats[r.folder],a.ocr?'OCR':'',a.speech?'Речь':'',r.indexed?'В поиске':''].filter(Boolean).join(' · ')
+       return '<button class="item lxItem" onclick="'+(type===0||type===3?'lxResult':'edit')+'('+i+')">'+cover(i)+'<span>'+esc(titleOf(r))+'<small>'+esc(info)+'</small></span></button>'
      }).join('')+(rows.length>listSize?btn('lxList('+type+',true)','Ещё'):''))
  }
  window.restoreBox=()=>{
@@ -100,10 +104,13 @@
    return '<p role=status>'+esc(progress())+'</p>'+(s.note?'<p>'+esc(s.note)+'</p>':'')+
     (s.total?'<progress style="width:100%" value="'+s.done+'" max="'+s.total+'"></progress>':'')+
     '<p>Подписи подходят для сортировки и поиска. Обложка, распознавание текста в кадре и речи требуют файла.</p>'+
-    (!enabled?'<p>Пока нет доступного видео или подписи.</p>'+btn('videoHelp()','Добавить MP4'):
-      tools(btn('startAnalysis()',s.paused?'Продолжить ИИ':'Запустить ИИ',true)+
-       (s.total>s.done&&!s.paused?btn('jobAction(&quot;pause&quot;)','Пауза'):'')+btn('lxList(0)','Результаты ИИ')+btn('lxFind()','Поиск по смыслу'))) +
-    tools(btn('diagnostic()','Диагностика просмотра'))+'<p class=muted>Готовые записи пропускаются. Чтобы пересчитать одну публикацию, открой её карточку.</p>'
+    (!enabled?'<p>Пока нет доступного видео или подписи.</p>'+btn('videoHelp()','Добавить MP4'):'')+
+    tools((enabled||s.total>s.done?btn('startAnalysis()',s.paused?'Продолжить ИИ':'Запустить ИИ',true):'')+
+      (s.total>s.done&&!s.paused?btn('jobAction(&quot;pause&quot;)','Пауза'):'')+
+      btn('lxList(0)','Результаты ИИ')+btn('lxFind()','Поиск по смыслу'))+
+    tools((records.some(failed)?btn('lxList(3)','Ошибки обработки · '+records.filter(failed).length):'')+
+      btn('diagnostic()','Диагностика просмотра'))+
+    '<p class=muted>Категория, текст, речь и повторный анализ доступны в «Результаты ИИ» при выборе публикации.</p>'
  }
  window.startAnalysis=()=>{const s=jobStats();jobAction('start');tip(s.total&&s.done===s.total?'Готовые результаты сохранены. Проверяю новые файлы.':'Очередь запущена')}
  window.aiPanel=()=>modal('ИИ-обработка','<div id=aiPanel>'+aiBody()+'</div>')
@@ -115,7 +122,7 @@
    if(post&&rows?.some(r=>r.id===post.dataset.id)&&!dlg.querySelector('details[open]'))refreshPost(post)
  }
  window.pickFile=i=>Publication.choose(records[i].id)
- window.diagnostic=()=>modal('Диагностика просмотра','<p>Этапы запуска и коды ошибок без ссылок, имён файлов и текста публикаций. Если был вылет, сделай скриншот.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">'+esc(window.PlaybackLog?.report?.()||'Запусков пока нет')+'</pre>')
+ window.diagnostic=()=>modal('Диагностика просмотра','<p>Этапы запуска и коды ошибок без ссылок, имён файлов и текста публикаций. Если был вылет, сделай скриншот.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">'+esc(window.PlaybackLog?.report?.()||'Запусков пока нет')+'</pre>'+tools(btn('aiPanel()','К обработке ИИ')))
  window.showPost=(i,j,note)=>{
    const r=records[i],a=r.analysis||{},ok=localReady(r),lost=inventory?.[r.id]==='lost',numeric=/^\d+$/.test(r.id)
    const info=[r.author?'@'+r.author:a.author,(a.duration||r.duration)?(a.duration||r.duration)+' с':'',a.width&&a.height?a.width+' × '+a.height:'',sourceName(r)].filter(Boolean)
@@ -137,7 +144,7 @@
      btn('Publication.browser(records['+i+'].url)','Оригинал в браузере')+(numeric?btn('detailsFor('+i+')','Проверить публикацию'):'')+btn('diagnostic()','Диагностика просмотра'))+localMembership(i)+'</details></div>')
    window.postResults=()=>modal('Результаты ИИ','<div id=postPanel data-result="1" data-id="'+esc(r.id)+'" data-index="'+i+'">'+
      line('Категория',(cats[r.folder]||'Не определена')+(r.locked?' · вручную':r.autoFolder?' · автоматически':''))+
-     (a.fileError||a.analysisError?line('Ошибка анализа',a.fileError||a.analysisError):'')+line('Текст в кадре · OCR',error('ocrError')||a.ocr||(a.ocr===''?'Уверенно прочитать текст не удалось':empty))+
+     (a.fileError||a.analysisError?line('Ошибка анализа',a.fileError||a.analysisError):'')+(a.frameError?line('Обложка',a.frameError):'')+line('Текст в кадре · OCR',error('ocrError')||a.ocr||(a.ocr===''?'Уверенно прочитать текст не удалось':empty))+
      line('Русская речь',error('speechError')||a.speech||(a.audio===false?'Нет аудиодорожки':a.speech===''?'Речь не распознана':empty))+
      line('Поиск по смыслу',pending?'Обрабатывается':r.vectorError?'Ошибка · '+r.vectorError:r.indexed?'В индексе':'В индексе пока нет')+
      '<p class=muted>Проверяются три кадра и до 30 секунд речи. Возможны ошибки.</p>'+
