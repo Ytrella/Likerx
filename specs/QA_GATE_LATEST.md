@@ -1,0 +1,34 @@
+# Likerx — QA gate / handoff to Astra (27.12.2026)
+ 
+**Release blocked (0.12.1 physical crash, root cause unknown).** Pin developer commit 71dcd426f613365d94daa80c07f5552631070e76 and APK SHA256 dbce1d25f9a4c9d23cb93cb02ddf05be26845aa257972a69d63081cec074c02e. Side-by-side package app.likerx.review v13; cert SHA256 acb11e9973ce017b8cb82cfe7d4b8fe0488a44ec6cb55bcd85953d05623c10d5. Preserve old package and data; no new build before crash trace.
+ 
+## 1. Before fixing P0
+1. Retrieve actual Logcat for the existing crash; preserve AndroidRuntime full stack and causes, native fault signals/tombstone or OS kill; process/activity/last stage + API/ABI/WebView/codec. No user file names/URLs in GitHub or external sharing. If only Java trace from PlaybackLog, distinguish previous/current attempt and incomplete stage.
+2. Run isolated Android QA same MP4 H.264/AAC without network, first with AI paused and idle then concurrently. Single attach (which tries to play immediately) vs explicit Смотреть; close/reopen, seek/replay, background and foreground, permission revocation/move. Check first frame AND advancing video; audio evidence separate. If process dies stop and capture. If emu API30 passes, physical API34 async path still unverified.
+3. DEX confirmed collection class present yet AAR closure incomplete. See detailed list. Use official dependency graph and full resource merge if stack indicates; fix only actual observed blocker. No guessing. 
+4. Ensure durable signing key outside Git; pin expected package and certificate, verify APK hashes and update in isolated previous-version copy. Side-by-side cannot update main. Never delete old app to install a candidate.
+ 
+## 2. Independent regression suite (candidate, actual runtime still pending)
+Scripts in [experiments/qa-0121](../experiments/qa-0121/). Host commands from pinned dev checkout (no APK builds):
+- `npm test` (confirmed 60/60 + standalone PASS).
+- `python3 experiments/qa-0121/apk-verify.py APK` (cryptography dependency, current v2/v3 RSA PKCS1-SHA256 subset); also official apksigner on release pipeline.
+- `python3 experiments/qa-0121/apk_inventory.py APK` (readelf; list linkage risks including optional missing refs, not blanket crash assertions).
+- `node experiments/qa-0121/backup-audit.mjs /path/to/pinned-dev` (confirmed current empty-target and v2 validation, merge limitation).
+- `python3 experiments/qa-0121/make_fixture.py /private/fixture` (FFmpeg and font with Cyrillic; generated H264/AAC test fixture only, no music/source content).
+- `python3 experiments/qa-0121/adb_regression.py --serial emulator-5554 --apk /path/0.12.1.apk --sha256 <verifiedhash> --fixtures /private/fixture --out /private/run-01`. Use existing isolated emulator, no data clear; --launch-only for install/UI gate and --reuse ONLY on known test emulator after backup. Logs private. UIAutomator runner may stop on unobserved picker labels; inspect and adapt to actual UI rather than blind taps. Syntax verified; not run on emulator yet. `--open-screen analysis|search|backup` separate checks, see --help; use unique output dir and `--query`, `--backup-file` when needed. These are check-point helpers, not complete native automation.
+ 
+| Gate | Evidence to collect | Acceptance |
+|---|---|---|
+| Install/update | signed artifact fingerprint, package/version, pm install Success, app opens | no process crash/ANR, previous copy intact |
+| UX restore | accessible empty library controls, two QA IDs, duplicate import | counts 2, both flags, locked auto category remains, QA collection; no demo/remote calls |
+| Local file | SAF single file + folder full ID, grant after restart; moved/missing case | read access; correct ID, lost state, reselect without losing row |
+| Media3 | logcat, attempt first frame, motion, audio, pause/replay/close and app reopen | actual frame progression and audio where track exists, no fatal/ANR. Never infer from command dispatch |
+| OCR | generated clip text with two phrases, negative/no text variant | readable phrase(s), no hallucinated text; real noisy bilingual quality separate |
+| ASR | approved Russian speech with reference transcript, tone-only control | transcript and WER measured, no speech claimed on tone; no claim other languages |
+| Category | actual OCR evidence in fixture, one locked Auto row and multi-topic negative | perfume rule, unknown for no evidence, manual remains |
+| Semantic | actual MiniLM vector count AND natural query absent literal terms, rank for expected ID | semantic hit with marker, false positive/negative set; no claim from indexed count |
+| Backup | export through SAF, reopen valid JSON, assert exact IDs, flags, locked field, collection, then separate empty profile restore | count/fields match, idempotent repeat; corrupt/truncated rejected, old copy untouched; media files kept separately and reselect; prove with updated volume test |
+| Regression | force stop, reboot, resume queue, data survives; new signer/update verification | same state, no duplicates or lost data; physical target platform still required for codec |
+ 
+Statuses: host, emulator API/ABI, physical independently reported. All traces only QA fixtures and redacted excerpts in public repo. Do not label PENDING/UNVERIFIED as PASS. HushFeed frozen and no TikTok requests/network. 
+Detailed [independent audit](../research/QA_0121_INDEPENDENT_AUDIT.md).
