@@ -6,3 +6,13 @@
 *.apk
 *.p12
 .env
+*.pfx
+*.jks
+*.keystore
+*.key
+*.pem
+*.pass
+*.pkcs12
+key.properties
+keystore.properties
+signing.properties
