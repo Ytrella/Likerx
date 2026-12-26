@@ -38,3 +38,33 @@ jobs:
           javac -d "$work/classes" $(find "$work/gen" -name R.java)
           python3 tests/dex-player.py "$work/classes" "$work/libs"/jars/*.jar
           if test -r /dev/kvm && test -w /dev/kvm; then echo 'KVM available' >> "$GITHUB_STEP_SUMMARY"; fi
+  android-host:
+    if: github.repository == 'Ytrella/Likerx' && github.event.repository.private == false && startsWith(github.event.head_commit.message, '[avd]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    needs: verify
+    steps:
+      - name: Boot the dedicated Android 14 test image without APK or signing credentials
+        run: |
+          set -eu
+          git init -q
+          git fetch -q --depth=1 https://github.com/Ytrella/Likerx.git "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -c /dev/kvm || { echo 'No KVM device'; exit 78; }
+          if ! test -w /dev/kvm; then
+            sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          fi
+          export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          # Only pre-accepted SDK licenses. Never pipe yes into sdkmanager.
+          sdkmanager --install 'emulator' 'system-images;android-34;google_apis;x86_64' </dev/null > "$RUNNER_TEMP/sdk.log" || { tail -c 500 "$RUNNER_TEMP/sdk.log"; exit 1; }
+          export ANDROID_SERIAL=emulator-5564
+          bash tests/android-qa.sh
+          adb shell getprop ro.build.version.sdk | grep -w 34
+          adb shell getprop ro.product.cpu.abilist
+          adb shell am start -W -a android.settings.SETTINGS | grep 'Status: ok'
+          adb shell uiautomator dump /data/local/tmp/qa-window.xml
+          adb exec-out cat /data/local/tmp/qa-window.xml | python3 -c 'import sys,xml.etree.ElementTree as ET; assert any(n.get("package")=="com.android.settings" for n in ET.parse(sys.stdin).iter("node"))'
+          adb shell rm -f /data/local/tmp/qa-window.xml
+          echo 'Android 14 / ARM64 translation advertised / ADB and UIAutomator verified. No Likerx installation.' >> "$GITHUB_STEP_SUMMARY"
+          adb emu kill
